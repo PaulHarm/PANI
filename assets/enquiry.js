@@ -81,7 +81,7 @@
   const value = (name) =>
     form.querySelector(`input[name="${name}"]:checked`)?.value || "";
   const labelFor = (input) =>
-    input.closest(".choice")?.querySelector("strong")?.textContent.trim() ||
+    input.closest(".choice")?.querySelector("strong")?.textContent.replace(/\u00ad/g, "").trim() ||
     input.value;
   const answers = (name) =>
     Array.from(form.querySelectorAll(`input[name="${name}"]:checked`)).map(

@@ -31,9 +31,9 @@ const CARDS = {
 // ---------------------------------------------------------------------------
 const decode = (text) =>
   text.replace(
-    /&(amp|lt|gt|quot|nbsp);/g,
+    /&(amp|lt|gt|quot|nbsp|shy);/g,
     (match, name) =>
-      ({ amp: "&", lt: "<", gt: ">", quot: '"', nbsp: "\u00a0" })[name],
+      ({ amp: "&", lt: "<", gt: ">", quot: '"', nbsp: "\u00a0", shy: "\u00ad" })[name],
   );
 
 function compile(selector) {

@@ -456,6 +456,9 @@
   }
 }
 @media (max-width: 1000px) {
+  .home-properties {
+    padding-top: 30px;
+  }
   .property-explorer {
     grid-template-columns: minmax(0, 1.1fr) minmax(300px, 1fr);
     gap: 20px;
@@ -571,6 +574,11 @@
   .home-enquiry {
     margin-top: 36px;
   }
+  .home-enquiry-alt .text-link {
+    display: flex;
+    width: fit-content;
+    margin-left: 0;
+  }
   .home-switch h2,
   .home-contact h2 {
     font-size: 28px;
@@ -595,6 +603,13 @@
   }
   .property-controls h2 {
     font-size: 26px;
+  }
+  .property-choice {
+    padding-inline: 4px;
+    gap: 6px;
+  }
+  .property-choice strong {
+    font-size: 13px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

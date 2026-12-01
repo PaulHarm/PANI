@@ -1271,6 +1271,9 @@ summary:focus-visible {
   :root {
     --gutter: 18px;
   }
+  .footer-links {
+    gap: 2px 14px;
+  }
   .header-actions {
     gap: 6px;
   }
