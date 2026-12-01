@@ -856,14 +856,6 @@ body {
   max-width: 290px;
   justify-self: center;
 }
-.portal-label {
-  display: inline-block;
-  padding: 6px 10px;
-  background: #f2e6dd;
-  color: #753f34;
-  font-size: 12px;
-  margin-bottom: 24px;
-}
 .portal-copy {
   max-width: 650px;
 }

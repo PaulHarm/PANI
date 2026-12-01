@@ -17,8 +17,8 @@
     <link rel="manifest" href="site.webmanifest?v=c8bea46b5a">
     <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="stylesheet" href="assets/site.css?v=1bbe7bd776">
-    <link rel="stylesheet" href="assets/pages.css?v=56e64efe87">
-    <link rel="stylesheet" href="assets/refined-pages.css?v=53f41157d8">
+    <link rel="stylesheet" href="assets/pages.css?v=e8c9b9dc4c">
+    <link rel="stylesheet" href="assets/refined-pages.css?v=e45bd4b673">
     <script src="assets/site.js?v=0df8006524" defer></script>
     <script src="assets/energy-model.js?v=26b29e3952" defer></script>
     <script src="assets/experience.js?v=2cedf462b6" defer></script>
@@ -62,7 +62,7 @@
       }
     </script>
   </head>
-  <body>
+  <body class="detail-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-inner">
@@ -98,20 +98,37 @@
       </nav>
     </header>
     <main class="renovation-page" id="main">
-      <header class="page-intro" id="top">
-        <div class="wrap">
+      <section class="hero detail-hero" id="top" aria-labelledby="page-title">
+        <picture><source sizes="(max-width: 800px) 100vw, max(48vw, min(90vh, 960px))" srcset="
+              assets/sanierung-geruest-wohnhaus-480.webp 480w,
+              assets/sanierung-geruest-wohnhaus-800.webp 800w,
+              assets/sanierung-geruest-wohnhaus-1280.webp 1280w,
+              assets/sanierung-geruest-wohnhaus-1920.webp 1920w
+            " type="image/webp">
+          <img fetchpriority="high" class="hero-photo" src="assets/sanierung-geruest-wohnhaus.jpg" alt="Berlin apartment building with scaffolding and a hoist during facade work, spring trees in front" width="1280" height="960" decoding="async" style="object-position: center 40%"></picture>
+        <div class="wrap hero-content">
           <nav class="breadcrumbs" aria-label="Breadcrumb">
             <a href="en.html">Home</a><span aria-hidden="true">/</span><a href="en-services.html">Services</a><span aria-hidden="true">/</span><span aria-current="page">Energy renovation</span>
           </nav>
-          <h1>Energy renovation.</h1>
+          <h1 id="page-title">Energy renovation.</h1>
           <p>
             PANI supports and coordinates your energy renovation. Qualified
             specialists handle planning and technical checks. As the owner, you
             decide which measures to take, which contracts to award and what to
             spend.
           </p>
+          <div class="hero-actions">
+            <a class="button button-light" href="en-enquiry.html?type=sanierung">Request management<svg class="icon" aria-hidden="true">
+                <use href="assets/icons.svg?v=a8d8815284#arrow-right" /></svg></a>
+          </div>
         </div>
-      </header>
+        <span class="hero-caption">Construction site, not a managed property</span>
+      </section>
+      <nav class="detail-nav" aria-label="Project services">
+        <div class="wrap">
+          <span aria-current="page" class="active">Energy renovation</span><a href="en-construction-support.html">Construction support</a>
+        </div>
+      </nav>
       <section class="detail-section renovation-process" aria-labelledby="process-title">
         <div class="wrap">
           <h2 id="process-title">How we support your renovation.</h2>
@@ -256,6 +273,8 @@
         </div>
         <div class="footer-bottom">
           <span>© PANI Hausverwaltung, Berlin</span>
+          <span class="footer-credit">Photo:
+            <a href="https://commons.wikimedia.org/wiki/File:Berlin_-_April_2018_(9860).jpg" target="_blank" rel="noopener">Gregory Varnum</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, modified</span>
         </div>
       </div>
     </footer>

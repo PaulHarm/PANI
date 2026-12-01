@@ -782,12 +782,6 @@ body:not(.detail-page) .tenant-hero h1 {
   padding-block: 64px;
 }
 
-.portal-page .portal-label {
-  color: var(--green);
-  background: #eef3ed;
-  border-color: #d7e2d6;
-}
-
 .tenant-main {
   padding-block: 54px;
 }
@@ -800,8 +794,8 @@ body:not(.detail-page) .tenant-hero h1 {
 .tenant-emergency {
   margin-top: 28px;
   padding: 18px 20px;
-  border-left: 3px solid var(--accent);
-  background: #f7f8f5;
+  border: 1px solid var(--accent);
+  background: #f8f1ef;
 }
 
 .tenant-emergency strong,

@@ -17,8 +17,8 @@
     <link rel="manifest" href="site.webmanifest?v=c8bea46b5a">
     <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="stylesheet" href="assets/site.css?v=1bbe7bd776">
-    <link rel="stylesheet" href="assets/pages.css?v=56e64efe87">
-    <link rel="stylesheet" href="assets/refined-pages.css?v=53f41157d8">
+    <link rel="stylesheet" href="assets/pages.css?v=e8c9b9dc4c">
+    <link rel="stylesheet" href="assets/refined-pages.css?v=e45bd4b673">
     <script src="assets/site.js?v=0df8006524" defer></script>
     <script src="assets/experience.js?v=2cedf462b6" defer></script>
     <!-- kopf:ende -->
@@ -34,6 +34,26 @@
     <meta content="630" property="og:image:height">
     <meta content="Berliner Stadtansicht, kein Referenzobjekt" property="og:image:alt">
     <meta content="summary_large_image" name="twitter:card">
+    <script type="application/ld+json" data-gen="breadcrumb">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Startseite",
+            "item": "https://www.pani-hv.de/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Reporting",
+            "item": "https://www.pani-hv.de/reporting.html"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Zum Inhalt</a>
@@ -73,7 +93,9 @@
     <main id="main">
       <header class="page-intro" id="top">
         <div class="wrap">
-          <span class="eyebrow">Unsere Arbeitsweise</span>
+          <nav class="breadcrumbs" aria-label="Brotkrumennavigation">
+            <a href="index.html">Startseite</a><span aria-hidden="true">/</span><span aria-current="page">Reporting</span>
+          </nav>
           <h1>Reporting, das Entscheidungen trägt.</h1>
           <p>
             Vorgänge, Maßnahmen und Kosten gehören in einen nachvollziehbaren

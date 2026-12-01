@@ -119,6 +119,6 @@ Quellen und Lizenzen der Fotos (der sichtbare Nachweis steht jeweils im Footer d
 | `zinshaus-gruenderzeit-fassade` | Zinshaus | Jörg Zägel | CC BY-SA 3.0 | [Inselstraße 12](https://commons.wikimedia.org/wiki/File:Berlin,_Mitte,_Inselstrasse_12,_Mietshaus_06.jpg) |
 | `nachfolge-altbau-treppenhaus` | Nachfolge | Bodo Kubrak | CC0 | [Meinekestraße 25](https://commons.wikimedia.org/wiki/File:Meinekestra%C3%9Fe_25_Treppenhaus_(Berlin-Charlottenburg).JPG) |
 | `baubetreuung-geruest-altbau` | Baubetreuung, Leistungsübersicht | Singlespeedfahrer | CC0 | [Stuttgarter Platz 17](https://commons.wikimedia.org/wiki/File:Happygolucky_Hotel_%2B_Hostel_am_Stuttgarter_Platz_17_Berlin-Charlottenburg_02.jpg), unterer Rand beschnitten |
-| `sanierung-geruest-wohnhaus` | Leistungsübersicht | Gregory Varnum | CC BY-SA 4.0 | [Berlin, April 2018](https://commons.wikimedia.org/wiki/File:Berlin_-_April_2018_(9860).jpg), Ausschnitt im Querformat |
+| `sanierung-geruest-wohnhaus` | Sanierung, Leistungsübersicht | Gregory Varnum | CC BY-SA 4.0 | [Berlin, April 2018](https://commons.wikimedia.org/wiki/File:Berlin_-_April_2018_(9860).jpg), Ausschnitt im Querformat |
 
-Die drei Motive für Sondereigentum, Baubetreuung und Sanierung sind seit Dezember 2026 neu; die Umstellung der Bildblöcke steht in `_tools/einmal/titelbilder.py`.
+Die drei Motive für Sondereigentum, Baubetreuung und Sanierung sind seit Dezember 2026 neu; die Umstellung der Bildblöcke steht in `_tools/einmal/titelbilder.py`, der Titelbereich der Sanierungsseite in `_tools/einmal/feinschliff.py`.
