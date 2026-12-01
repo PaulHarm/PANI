@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Erzeugt fehlende Bildvarianten in assets/.
 
-Rezept (damit sind die vorhandenen baubetreuung-baustelle-*.webp bytegenau
-entstanden): Pillow, LANCZOS, WEBP mit quality=80 und method=6.
+Rezept: Pillow, LANCZOS, WEBP mit quality=80 und method=6. Die Fotos der
+Seiten erzeugt seit Dezember 2026 _tools/varianten.py mit demselben Rezept aus
+den großen Originalen; hier bleibt nur das Siegel.
 Das IHK-Siegel wird auf ein Fünftel verkleinert und als Paletten-PNG mit
 128 Farben gespeichert.
 
@@ -26,10 +27,9 @@ from PIL import Image
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # Quelle, Zielbreiten. Der Zielname ist <stamm>-<breite>.webp.
-WEBP = [
-    ("sanierung-baustelle.jpg", (480, 800, 1066)),
-    ("baubetreuung-baustelle.jpg", (1280,)),
-]
+# Seit Dezember 2026 leer: Die Fotos entstehen mit _tools/varianten.py aus den
+# großen Originalen, die nicht im Repository liegen (Quellen in README.md).
+WEBP = []
 WEBP_QUALITAET = 80
 WEBP_METHODE = 6
 

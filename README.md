@@ -23,7 +23,7 @@ node _tools/linkcheck.cjs
 
 Nach jeder Änderung an HTML, CSS, JS, SVG, Icons oder Manifest `build.py` laufen lassen, und zwar vor dem Commit. Einzelheiten stehen in `_tools/LIESMICH.md`. Der Ordner `_tools/` beginnt mit einem Unterstrich und wird deshalb nicht veröffentlicht; dasselbe gilt für `_illus/`. Die Datei `_config.yml` hält außerdem `README.md`, `PLATZHALTER.md`, `RECHTSSICHERHEIT.md` und `tests/` von der Website fern. Es gibt bewusst kein `.nojekyll`.
 
-Weitere Helfer in `_tools/`: `bilder.py` (WebP-Varianten und kleines Siegel), `css_tot.py` (findet ungenutzte CSS-Regeln), `shot.cjs`, `shots.cjs` und `shotdiff.py` (Aufnahmen und Bildvergleich), `mobile-audit.cjs`, `measure.cjs`, `eval.cjs`, `ashot.cjs`. Unter `_tools/einmal/` liegen die Umstellungsskripte der Runde vom November 2026 (`cta.py`, `titel.py`); sie sind wiederholbar, werden aber im Alltag nicht gebraucht.
+Weitere Helfer in `_tools/`: `varianten.py` (WebP-Varianten der Fotos aus den großen Originalen), `bilder.py` (kleines Siegel), `css_tot.py` (findet ungenutzte CSS-Regeln), `shot.cjs`, `shots.cjs` und `shotdiff.py` (Aufnahmen und Bildvergleich), `mobile-audit.cjs`, `measure.cjs`, `eval.cjs`, `ashot.cjs`. Unter `_tools/einmal/` liegen die Umstellungsskripte der Runde vom November 2026 (`cta.py`, `titel.py`); sie sind wiederholbar, werden aber im Alltag nicht gebraucht.
 
 ## Aufbau
 
@@ -103,10 +103,22 @@ Die Startseite zeigt eine eigens erstellte, schematische Hausillustration als In
 
 Die Stadtansicht der Oderberger Straße dient nur noch als Vorschaubild für geteilte Links. Quelle: [Franz Richter / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Oderberger_Stra%C3%9Fe_1941.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), vorhandener Ausschnitt. Der sichtbare Nachweis steht im Footer der Zinshaus-Seiten. Quellen und Lizenzen der weiteren Bilder sind auf den jeweiligen Unterseiten dokumentiert.
 
-Fünf Titelbilder (WEG, Miethaus, Sondereigentum, Zinshaus, Nachfolge) besitzen je drei WebP-Varianten mit Breitenangabe im Dateinamen, das Baubetreuungsfoto vier und das Sanierungsfoto drei. Die originalen JPEGs bleiben als Rückfall erhalten. Neue Varianten erzeugt `python _tools/bilder.py` (Pillow, Qualität 80). Bildqualität hat Vorrang vor einer starren Dateigrößengrenze. Dateien in `assets/`, auf die nichts mehr verweist, meldet der Test als verwaist; sie werden gelöscht, nicht aufgehoben.
+Die sieben Fotos der Leistungsseiten stammen von Wikimedia Commons und liegen als WebP-Varianten mit Breitenangabe im Dateinamen vor (480 bis 1920 Pixel, die Querformate bis 2560), dazu je ein JPEG mit 1280 Pixeln Breite als Rückfall. Die großen Originale liegen nicht im Repository. Neue Varianten erzeugt `python _tools/varianten.py <original> <stamm> <breiten> [zuschnitt]` (Pillow, Qualität 80). Bildqualität hat Vorrang vor einer starren Dateigrößengrenze. Dateien in `assets/`, auf die nichts mehr verweist, meldet der Test als verwaist; sie werden gelöscht, nicht aufgehoben. Ab 801 Pixeln Breite sind die Titelbilder der Leistungsseiten gleich hoch (Fensterhöhe minus Kopfzeile und Sprungmenü); der sichtbare Ausschnitt folgt `object-position` am Bild.
 
 Unter `assets/social/` liegen sieben 1200 × 630 Pixel große Ableitungen der Stadtansichten für geteilte Links. Alle Seiten außer den Weiterleitungsseiten und der Fehlerseite tragen Open-Graph-Angaben.
 
 Das IHK-Siegel wird als `assets/ihk-26a-weg-siegel-388.png` ausgeliefert; das große Original liegt in `_illus/quellen/`.
 
-Für Sanierung und Baubetreuung liegen zwei Baustellenfotos im Repository: `sanierung-baustelle.jpg` stammt von Andrew Dunn und ist auf [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:BuildingSite.jpg) unter [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) veröffentlicht; `baubetreuung-baustelle.jpg` zeigt eine Backsteinreparatur von David E. Lucas, bereitgestellt über die Columbus Metropolitan Library / DPLA und auf [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brickwork_renovation_-_DPLA_-_9e450b5aad67bc2b358d0b20ea59f8fc.jpg) als Public Domain (US) ausgewiesen.
+Quellen und Lizenzen der Fotos (der sichtbare Nachweis steht jeweils im Footer der Seite):
+
+| Datei | Seite | Urheber | Lizenz | Original |
+|---|---|---|---|---|
+| `weg-hauseingang-portal` | WEG | Joe Mabel | CC BY-SA 4.0 | [Bleibtreustraße 14](https://commons.wikimedia.org/wiki/File:Berlin_-_Bleibtreustra%C3%9Fe_14_-_01.jpg) |
+| `miethaus-hinterhof-kopenhagener` | Miethaus | Ansgar Koreng | CC BY 3.0 DE | [Kopenhagener Straße 16](https://commons.wikimedia.org/wiki/File:Hinterhof_Kopenhagener_Stra%C3%9Fe_16,_Berlin-Prenzlauer_Berg,_150913,_ako.jpg) |
+| `sondereigentum-fenster-balkon` | Sondereigentum | GFreihalter | CC BY-SA 4.0 | [Goethestraße 81](https://commons.wikimedia.org/wiki/File:Berlin-Charlottenburg_Goethestra%C3%9Fe_81_Fenster_489.jpg) |
+| `zinshaus-gruenderzeit-fassade` | Zinshaus | Jörg Zägel | CC BY-SA 3.0 | [Inselstraße 12](https://commons.wikimedia.org/wiki/File:Berlin,_Mitte,_Inselstrasse_12,_Mietshaus_06.jpg) |
+| `nachfolge-altbau-treppenhaus` | Nachfolge | Bodo Kubrak | CC0 | [Meinekestraße 25](https://commons.wikimedia.org/wiki/File:Meinekestra%C3%9Fe_25_Treppenhaus_(Berlin-Charlottenburg).JPG) |
+| `baubetreuung-geruest-altbau` | Baubetreuung, Leistungsübersicht | Singlespeedfahrer | CC0 | [Stuttgarter Platz 17](https://commons.wikimedia.org/wiki/File:Happygolucky_Hotel_%2B_Hostel_am_Stuttgarter_Platz_17_Berlin-Charlottenburg_02.jpg), unterer Rand beschnitten |
+| `sanierung-geruest-wohnhaus` | Leistungsübersicht | Gregory Varnum | CC BY-SA 4.0 | [Berlin, April 2018](https://commons.wikimedia.org/wiki/File:Berlin_-_April_2018_(9860).jpg), Ausschnitt im Querformat |
+
+Die drei Motive für Sondereigentum, Baubetreuung und Sanierung sind seit Dezember 2026 neu; die Umstellung der Bildblöcke steht in `_tools/einmal/titelbilder.py`.

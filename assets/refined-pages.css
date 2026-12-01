@@ -91,6 +91,24 @@ body:not(.home-page) .site-footer .footer-bottom a:hover {
   z-index: 0;
 }
 
+/* Ab Tablet-Breite füllt das Titelbild das Fenster unter der Kopfzeile,
+   unabhängig vom Seitenverhältnis des Fotos. 136 px sind Kopfzeile und
+   Sprungmenü. */
+@media (min-width: 801px) {
+  .detail-page .detail-hero picture {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: calc(100svh - 136px);
+  }
+
+  .detail-page .detail-hero .hero-photo {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+  }
+}
+
 .detail-page .detail-hero::after {
   display: none;
 }
@@ -670,7 +688,7 @@ body:not(.detail-page) .tenant-hero h1 {
 }
 
 .development-photo-construction img {
-  object-position: center 38%;
+  object-position: 62% center;
 }
 
 .development-card:hover .development-photo img,

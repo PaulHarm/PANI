@@ -81,7 +81,8 @@ Sie brauchen einen lokalen Server, zum Beispiel `python -m http.server 8765 --bi
 
 Die Bedienung steht jeweils im Kopf der Datei.
 
-- `bilder.py`: legt fehlende Bildvarianten in `assets/` an und überschreibt nichts.
+- `varianten.py`: erzeugt aus einem großen Originalfoto die WebP-Varianten und das Rückfall-JPEG in `assets/`.
+- `bilder.py`: legt das kleine IHK-Siegel an und überschreibt nichts.
 - `css_tot.py`: findet CSS-Regeln ohne Treffer; mit `--apply` löscht es sie.
 - `shots.cjs` und `shotdiff.py`: nehmen alle Seiten gegen zwei Server auf und vergleichen die Bilder Pixel für Pixel.
 - `einmal/`: Skripte für einmalige Umstellungen. Sie bleiben zum Nachlesen im Repository.
