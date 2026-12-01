@@ -17,7 +17,7 @@
     <link rel="manifest" href="site.webmanifest?v=c8bea46b5a">
     <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="stylesheet" href="assets/site.css?v=1bbe7bd776">
-    <link rel="stylesheet" href="assets/pages.css?v=e8c9b9dc4c">
+    <link rel="stylesheet" href="assets/pages.css?v=36bf75f87b">
     <link rel="stylesheet" href="assets/refined-pages.css?v=e45bd4b673">
     <script src="assets/site.js?v=0df8006524" defer></script>
     <!-- kopf:ende -->
@@ -119,7 +119,7 @@
       }
     </script>
   </head>
-  <body>
+  <body class="detail-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-inner">
@@ -155,12 +155,19 @@
       </nav>
     </header>
     <main class="about-page switch-page succession-page" id="main">
-      <header class="page-intro" id="top">
-        <div class="wrap">
+      <section class="hero detail-hero" id="top" aria-labelledby="page-title">
+        <picture><source sizes="(max-width: 800px) 100vw, max(48vw, min(90vh, 960px))" srcset="
+              assets/verkaufen-altbau-carmerstrasse-480.webp 480w,
+              assets/verkaufen-altbau-carmerstrasse-800.webp 800w,
+              assets/verkaufen-altbau-carmerstrasse-1280.webp 1280w,
+              assets/verkaufen-altbau-carmerstrasse-1920.webp 1920w
+            " type="image/webp">
+          <img fetchpriority="high" class="hero-photo" src="assets/verkaufen-altbau-carmerstrasse.jpg" alt="Ornate pale period facade with balconies against a blue sky, Carmerstrasse, Berlin-Charlottenburg" width="1280" height="853" decoding="async" style="object-position: 45% center"></picture>
+        <div class="wrap hero-content">
           <nav class="breadcrumbs" aria-label="Breadcrumb">
             <a href="en.html">Home</a><span aria-hidden="true">/</span><a href="en-services.html">Services</a><span aria-hidden="true">/</span><span aria-current="page">Sell your property management firm</span>
           </nav>
-          <h1>Your property management business in good hands.</h1>
+          <h1 id="page-title">Your property management business in good hands.</h1>
           <p>
             You have built up a property management company over many years
             and are now thinking about succession. PANI buys property
@@ -171,15 +178,15 @@
             first call.
           </p>
           <div class="hero-actions">
-            <a class="button" href="#kontakt-nachfolge">Confidential first conversation<svg class="icon" aria-hidden="true">
+            <a class="button button-light" href="#kontakt-nachfolge">Confidential first conversation<svg class="icon" aria-hidden="true">
                 <use href="assets/icons.svg?v=a8d8815284#arrow-down" /></svg></a>
           </div>
         </div>
-      </header>
+        <span class="hero-caption">Berlin city view, not a managed property</span>
+      </section>
       <section class="detail-section" aria-labelledby="why-title">
         <div class="wrap about-switch-grid">
           <div>
-            <span class="eyebrow">Why PANI</span>
             <h2 id="why-title">It is about more than a number.</h2>
           </div>
           <div class="about-switch-copy">
@@ -200,7 +207,6 @@
       <section class="detail-section" aria-labelledby="who-title">
         <div class="wrap about-switch-grid">
           <div>
-            <span class="eyebrow">Who you will be dealing with</span>
             <h2 id="who-title">Property managers ourselves, not an anonymous buyer.</h2>
           </div>
           <div class="about-switch-copy">
@@ -226,12 +232,10 @@
       <section class="detail-section" aria-labelledby="promise-title">
         <div class="wrap">
           <div class="about-facts-head">
-            <span class="eyebrow">What you can expect</span>
             <h2 id="promise-title">Three commitments for the transition.</h2>
           </div>
           <ul class="about-facts-list">
             <li class="about-fact">
-              <span class="about-fact-label">Communication</span>
               <p class="about-fact-value">Open and transparent</p>
               <p>
                 At every stage, you know where we stand, how we calculate and
@@ -240,7 +244,6 @@
               </p>
             </li>
             <li class="about-fact">
-              <span class="about-fact-label">Attitude</span>
               <p class="about-fact-value">Respect for what you built</p>
               <p>
                 Your company has a history. We listen before we change
@@ -249,7 +252,6 @@
               </p>
             </li>
             <li class="about-fact">
-              <span class="about-fact-label">Outlook</span>
               <p class="about-fact-value">Carrying on, not winding down</p>
               <p>
                 We take over in order to stay. We continue portfolios,
@@ -264,7 +266,6 @@
         <div class="wrap">
           <div class="about-switch-grid">
             <div>
-              <span class="eyebrow">Valuation and structure</span>
               <h2 id="valuation-title">Fairly valued, individually structured.</h2>
             </div>
             <div class="about-switch-copy">
@@ -306,7 +307,6 @@
       </section>
       <section class="detail-section" aria-labelledby="steps-title">
         <div class="wrap">
-          <span class="eyebrow">The process</span>
           <h2 id="steps-title">How the handover works.</h2>
           <div class="steps steps-plain">
             <div class="step">
@@ -350,7 +350,6 @@
       <section class="detail-section" aria-labelledby="faq-title">
         <div class="wrap about-faq">
           <div>
-            <span class="eyebrow">Before the first conversation</span>
             <h2 id="faq-title">Common questions about selling.</h2>
           </div>
           <div>
@@ -416,7 +415,6 @@
       <section class="detail-section switch-contact" id="kontakt-nachfolge" aria-labelledby="switch-contact-title">
         <div class="wrap switch-contact-grid">
           <div class="switch-contact-copy">
-            <span class="eyebrow">Get in touch</span>
             <h2 id="switch-contact-title">Speak directly with the owners.</h2>
             <p>
               Give us a call or send us an email. Your enquiry goes straight
@@ -487,6 +485,8 @@
         </div>
         <div class="footer-bottom">
           <span>© PANI Hausverwaltung, Berlin</span>
+          <span class="footer-credit">City view:
+            <a href="https://commons.wikimedia.org/wiki/File:Berlin_-_Mietshaus_Carmerstra%C3%9Fe_2.jpg" target="_blank" rel="noopener">Fred Romero</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, modified</span>
         </div>
       </div>
     </footer>

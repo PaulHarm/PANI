@@ -373,6 +373,15 @@
 .detail-section:nth-of-type(even) {
   background: var(--wash);
 }
+/* Auf der Seite "Hausverwaltung verkaufen" ist der getönte Titelbereich
+   selbst der erste Abschnitt und es folgt kein Sprungmenü. Die Abwechslung
+   der Flächen beginnt deshalb mit Weiß. */
+.succession-page .detail-section:nth-of-type(even) {
+  background: transparent;
+}
+.succession-page .detail-section:nth-of-type(odd) {
+  background: var(--wash);
+}
 .detail-section h2 {
   font-size: var(--heading-section);
   margin-bottom: 30px;
