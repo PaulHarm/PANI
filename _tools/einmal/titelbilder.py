@@ -25,7 +25,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 HOCH = "(max-width: 800px) max(100vw, 500px), 48vw"
-QUER = "(max-width: 800px) 100vw, (max-width: 1100px) 110vw, 85vw"
+QUER = "(max-width: 800px) 100vw, max(48vw, min(90vh, 960px))"
 KARTE = "(max-width: 800px) 100vw, (max-width: 1336px) 50vw, 601px"
 KARTE_BREIT = "(max-width: 800px) 115vw, (max-width: 1336px) 58vw, 700px"
 
@@ -67,14 +67,14 @@ TEXTE = {
         ('<meta content="Zweiflügelige Jugendstil-Wohnungstür mit geschnitzten Ornamenten und ovalen Fenstern in einem Berliner Altbau" property="og:image:alt">',
          '<meta content="Fenster mit bepflanztem, schmiedeeisernem Balkongitter an einem Altbau in Berlin-Charlottenburg" property="og:image:alt">'),
         ('<a href="https://commons.wikimedia.org/wiki/File:T%C3%BCr_berliner_altbau_2018-04-23_-_1.jpg" target="_blank" rel="noopener">Z thomas, CC BY-SA 3.0</a>',
-         f'<a href="{SEV_SEITE}" target="_blank" rel="noopener">GFreihalter, CC BY-SA 4.0</a>'),
+         f'<a href="{SEV_SEITE}" target="_blank" rel="noopener">GFreihalter</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, bearbeitet'),
     ],
     "en-sondereigentum.html": [
         ("assets/social/sondereigentum-fluegeltuer-altbau.jpg", "assets/social/sondereigentum-fenster-balkon.jpg"),
         ('<meta content="Art Nouveau double apartment door with carved ornaments and oval windows in a Berlin period building" property="og:image:alt">',
          '<meta content="Window with a planted wrought-iron balcony railing on a period building in Berlin-Charlottenburg" property="og:image:alt">'),
         ('<a href="https://commons.wikimedia.org/wiki/File:T%C3%BCr_berliner_altbau_2018-04-23_-_1.jpg" target="_blank" rel="noopener">Z thomas, CC BY-SA 3.0</a>',
-         f'<a href="{SEV_SEITE}" target="_blank" rel="noopener">GFreihalter, CC BY-SA 4.0</a>'),
+         f'<a href="{SEV_SEITE}" target="_blank" rel="noopener">GFreihalter</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, modified'),
     ],
     "baubetreuung.html": [
         ("assets/social/baubetreuung-geruest.jpg", "assets/social/baubetreuung-geruest-altbau.jpg"),
@@ -92,13 +92,13 @@ TEXTE = {
     ],
     "leistungen.html": [
         ('<a href="https://commons.wikimedia.org/wiki/File:BuildingSite.jpg" target="_blank" rel="noopener">Andrew Dunn</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a><br>',
-         f'<a href="{SAN_SEITE}" target="_blank" rel="noopener">Gregory Varnum</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (Ausschnitt)<br>'),
+         f'<a href="{SAN_SEITE}" target="_blank" rel="noopener">Gregory Varnum</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, bearbeitet<br>'),
         ('<a href="https://commons.wikimedia.org/wiki/File:Brickwork_renovation_-_DPLA_-_9e450b5aad67bc2b358d0b20ea59f8fc.jpg" target="_blank" rel="noopener">David E. Lucas, Columbus Metropolitan Library / DPLA, Public Domain</a>',
          f'<a href="{BAU_SEITE}" target="_blank" rel="noopener">Singlespeedfahrer, CC0 (Ausschnitt)</a>'),
     ],
     "en-services.html": [
         ('<a href="https://commons.wikimedia.org/wiki/File:BuildingSite.jpg" target="_blank" rel="noopener">Andrew Dunn</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a><br>',
-         f'<a href="{SAN_SEITE}" target="_blank" rel="noopener">Gregory Varnum</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (cropped)<br>'),
+         f'<a href="{SAN_SEITE}" target="_blank" rel="noopener">Gregory Varnum</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, modified<br>'),
         ('<a href="https://commons.wikimedia.org/wiki/File:Brickwork_renovation_-_DPLA_-_9e450b5aad67bc2b358d0b20ea59f8fc.jpg" target="_blank" rel="noopener">David E. Lucas, Columbus Metropolitan Library / DPLA, Public Domain</a>',
          f'<a href="{BAU_SEITE}" target="_blank" rel="noopener">Singlespeedfahrer, CC0 (cropped)</a>'),
     ],
