@@ -97,12 +97,6 @@
   flex-direction: column;
   align-items: flex-start;
 }
-.catalog-kicker {
-  display: block;
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 16px;
-}
 .catalog-art {
   display: flex;
   align-items: center;
@@ -229,9 +223,6 @@
   width: 100%;
   height: 100%;
 }
-.catalog-types .catalog-kicker {
-  margin-bottom: 10px;
-}
 .catalog-types .catalog-item h3 {
   color: var(--green-dark);
 }
@@ -271,18 +262,14 @@
   }
   .catalog-types .type-art {
     grid-column: 1;
-    grid-row: 1 / span 2;
+    grid-row: 1;
     height: 80px;
     margin: 0;
     padding: 6px 8px 0;
   }
-  .catalog-types .catalog-kicker {
-    grid-column: 2;
-    align-self: end;
-    margin-bottom: 6px;
-  }
   .catalog-types .catalog-item h3 {
     grid-column: 2;
+    align-self: center;
     font-size: 22px;
     margin-bottom: 0;
   }
@@ -444,6 +431,13 @@
 .detail-section .step .d {
   font-size: var(--text-secondary);
   color: var(--muted);
+}
+.detail-section .steps-plain .step {
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.detail-section .steps-plain .step .t {
+  margin-top: 0;
 }
 .detail-section .note {
   margin-top: 26px;
@@ -1047,6 +1041,13 @@ body {
   .detail-section .step .d {
     margin-top: 0;
   }
+  .detail-section .steps-plain {
+    gap: 0;
+  }
+  .detail-section .steps-plain .step {
+    display: block;
+    padding-block: 18px 20px;
+  }
   .renovation-copy h2,
   .experience-copy h2,
   .tenant-main h2 {
@@ -1102,11 +1103,6 @@ body {
   }
 }
 
-.catalog-kicker {
-  font-size: var(--text-label);
-  font-weight: 600;
-  letter-spacing: 0;
-}
 .scope-intro {
   max-width: 760px;
   margin-bottom: 26px;
