@@ -348,9 +348,9 @@ def build(fn, s, stand):
         f'                <div class="nav-menu-group"><span class="nav-menu-label">{L["group_label"]}</span>{manage}</div>\n'
         f'                <div class="nav-menu-group"><span class="nav-menu-label">{L["more_label"]}</span>{more}</div>\n'
         f'                <div class="nav-menu-cta">{house}<strong>{cta_title}</strong><p>{cta_text}</p>'
-        f'<a class="button" href="{p}{cta_href}">{cta_button}{icon("arrow-up-right")}</a></div>\n'
+        f'<a class="button" href="{p}{cta_href}">{cta_button}{icon("arrow-right")}</a></div>\n'
         f'              </div>\n'
-        f'              <a class="nav-menu-all" href="{p}{services_href}">{L["all"]}{icon("arrow-right")}</a>\n'
+        f'              <a class="nav-menu-all" href="{p}{services_href}">{L["all"]}</a>\n'
         f'            </div>\n'
         f'          </div>'
         + "".join(f'<a href="{p}{h}"{cur(fn, h)}>{t}</a>' for h, t in L["top"][1:])

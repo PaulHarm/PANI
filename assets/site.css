@@ -390,10 +390,6 @@ summary:focus-visible {
   font-size: 14px;
   font-weight: 500;
 }
-.nav-menu-all .icon {
-  width: 17px;
-  height: 17px;
-}
 .mobile-sub summary {
   display: flex;
   align-items: center;
@@ -490,13 +486,14 @@ summary:focus-visible {
   font-size: 14px;
   font-weight: 500;
   min-height: 44px;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  text-decoration-color: #b2beb5;
 }
 .text-link:hover {
   color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-color: #b2beb5;
+  text-decoration-color: currentColor;
 }
 .menu-toggle {
   display: none;
@@ -1076,9 +1073,6 @@ summary:focus-visible {
     min-height: 40px;
     padding: 9px 13px;
     font-size: 12px;
-  }
-  .header-actions > .button .icon {
-    display: none;
   }
   .language {
     font-size: 12px;

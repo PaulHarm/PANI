@@ -1619,11 +1619,6 @@ body {
   margin-top: 8px;
   color: var(--green);
 }
-.switch-contact .switch-contact-item .text-link .icon {
-  width: 16px;
-  height: 16px;
-  margin-top: 0;
-}
 @media (max-width: 800px) {
   .switch-contact-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1724,11 +1719,6 @@ body {
 .about-fact-links .text-link {
   color: var(--green);
 }
-.detail-section .about-fact-links .text-link .icon {
-  width: 16px;
-  height: 16px;
-  margin-top: 0;
-}
 .about-switch {
   position: relative;
 }
@@ -1749,10 +1739,6 @@ body {
 .about-switch-copy .text-link {
   margin-top: 10px;
   color: var(--green);
-}
-.about-switch-copy .text-link .icon {
-  width: 16px;
-  height: 16px;
 }
 @media (max-width: 1050px) {
   .about-facts-list {

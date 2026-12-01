@@ -127,18 +127,6 @@
   font-size: 13px;
   color: var(--muted);
 }
-.property-caption span::before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 9px;
-  border-radius: 50%;
-  background: #75916a;
-}
-.property-caption [data-scope="wohnung"]::before {
-  background: #b58333;
-}
 .property-controls {
   min-width: 0;
   width: 100%;
@@ -184,7 +172,6 @@
 }
 .property-choice:has(input:checked) {
   background: #edf2eb;
-  box-shadow: inset 3px 0 var(--green);
 }
 .property-choice input {
   appearance: none;
