@@ -1,6 +1,9 @@
 # Illustrationen des Anfrage-Fragebogens
 
 Quelle der kleinen Karten-Illustrationen auf `anfrage.html` und `en-enquiry.html`.
+Die Schritte „objekt“ und „groesse“ zeigen seit Dezember 2026 gerenderte Häuser
+(`assets/bau-*.webp`, eingesetzt von `_tools/einmal/haeuser3d.py`); ihre früheren
+Zeichnungen liegen zum Nachlesen in `abgeloest/` und werden nicht mehr eingesetzt.
 Der Ordner beginnt mit einem Unterstrich und wird von GitHub Pages (Jekyll) nicht
 veröffentlicht; er dient nur als Werkstatt.
 

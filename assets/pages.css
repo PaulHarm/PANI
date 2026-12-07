@@ -218,8 +218,17 @@
   border: 1px solid var(--line);
   overflow: hidden;
 }
-.catalog-types .type-art svg {
+/* Das gerenderte Haus: unten blass, darueber in Farbe, was verwaltet wird
+   (eingesetzt von _tools/einmal/haeuser3d.py). */
+.catalog-types .type-house {
+  position: relative;
   display: block;
+  height: 100%;
+  margin-inline: auto;
+}
+.catalog-types .type-house img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
 }

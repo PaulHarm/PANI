@@ -175,6 +175,83 @@
   color: var(--green);
   background: #e4ece2;
 }
+/* Karten mit Haus (Schritte "objekt" und "groesse"): gerenderte Haeuser statt
+   Zeichnung, eingesetzt von _tools/einmal/haeuser3d.py. Unten steht das Haus
+   ohne Sonne, darueber dasselbe Haus in der Sonne mit Licht in den Fenstern;
+   es erscheint mit der Auswahl vom Dach abwaerts. --b ist die Breite des
+   Hauses in der Karte. */
+.choice-house {
+  position: relative;
+  display: block;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+}
+.choice-house img {
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  width: var(--b);
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+}
+.choice-house .house-lit {
+  opacity: 0;
+  -webkit-mask: linear-gradient(to bottom, #000 40%, transparent 60%) 0 100% /
+    100% 300% no-repeat;
+  mask: linear-gradient(to bottom, #000 40%, transparent 60%) 0 100% / 100%
+    300% no-repeat;
+  transition:
+    opacity 0.5s ease,
+    -webkit-mask-position 0s linear 0.5s,
+    mask-position 0s linear 0.5s;
+}
+.choice:hover .house-lit {
+  opacity: 0.5;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  transition: opacity 0.25s ease;
+}
+.choice:has(input:checked) .house-lit {
+  opacity: 1;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  transition:
+    opacity 0.3s ease,
+    -webkit-mask-position 0.9s cubic-bezier(0.22, 0.61, 0.36, 1),
+    mask-position 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+/* Erste Frage: das Lichtbild zeigt, was verwaltet wird, und ist deshalb
+   immer zu sehen. */
+.choice-house.is-part .house-lit {
+  opacity: 1;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+}
+/* "Noch offen" und "Weiss ich nicht": blasses Haus mit Fragezeichen. */
+.choice-house.is-open .house-base {
+  opacity: 0.55;
+}
+.choice-house.is-open::after {
+  content: "?";
+  position: absolute;
+  left: calc(50% + var(--b) * 0.3);
+  top: 14%;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--green);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--green);
+  font: 500 20px/1 var(--serif);
+}
+.choice:has(input:checked) .choice-house.is-open::after {
+  background: var(--green);
+  color: #fff;
+}
 .choice-text {
   display: block;
   padding: 14px 16px 16px;
@@ -389,6 +466,25 @@
     border-bottom: 0;
     border-right: 1px solid var(--line);
     border-radius: 4px 0 0 4px;
+  }
+  .choice-house {
+    aspect-ratio: auto;
+    min-height: 96px;
+    padding: 0;
+  }
+  .choice-house img {
+    top: 50%;
+    bottom: auto;
+    width: min(calc(var(--b) * 1.25), 94%);
+    transform: translate(-50%, -50%);
+  }
+  .choice-house.is-open::after {
+    left: auto;
+    right: 6px;
+    top: 8px;
+    width: 24px;
+    height: 24px;
+    font-size: 15px;
   }
   .choice-text {
     padding: 12px 42px 12px 14px;

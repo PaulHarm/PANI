@@ -1,6 +1,8 @@
 """Setzt Baukasten (kit.html) und Motive (_illus/<step>.json) in anfrage.html und
 en-enquiry.html ein. Idempotent: ersetzt vorhandenen Kit-Block und die inneren
-SVG-Inhalte der Karten je (name, value)."""
+SVG-Inhalte der Karten je (name, value). Die Schritte "objekt" und "groesse"
+zeigen gerenderte Haeuser (_tools/einmal/haeuser3d.py); ihre frueheren Motive
+liegen in _illus/abgeloest/ und werden hier nicht mehr eingesetzt."""
 import glob
 import json
 import os

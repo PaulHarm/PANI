@@ -403,11 +403,50 @@ body:not(.detail-page) .tenant-hero h1 {
   overflow: hidden;
 }
 
-.services-page .special-slide .catalog-art svg {
+/* Szenen der Slideshow: das gerenderte Haus als Bild, darueber die
+   gezeichneten Einzelheiten. Beide teilen die Zeichenflaeche 760 x 590;
+   --x, --y und --w legen das Haus darin fest (eingesetzt von
+   _tools/einmal/haeuser3d.py). */
+.services-page .special-slide .scene {
+  position: relative;
+  width: 100%;
+  max-width: 489px;
+  aspect-ratio: 760 / 590;
+}
+
+.services-page .special-slide .scene-house {
+  position: absolute;
+  left: calc(var(--x) / 760 * 100%);
+  top: calc(var(--y) / 590 * 100%);
+  width: calc(var(--w) / 760 * 100%);
+  max-width: none;
+  height: auto;
+}
+
+.services-page .special-slide .scene svg {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  max-width: 650px;
+  max-width: none;
   height: 100%;
+}
+
+.scene-card {
+  filter: drop-shadow(0 10px 16px rgba(25, 56, 45, 0.16));
+}
+
+/* Das Licht geht an, sobald die Folie erscheint: das Haus in der Sonne legt
+   sich vom Dach abwaerts ueber das Haus ohne Sonne. */
+.scene-lit {
+  -webkit-mask: linear-gradient(to bottom, #000 40%, transparent 60%) 0 0 /
+    100% 300% no-repeat;
+  mask: linear-gradient(to bottom, #000 40%, transparent 60%) 0 0 / 100% 300%
+    no-repeat;
+}
+
+.special-carousel.is-revealed .is-active .scene-lit {
+  animation: scene-lights 1500ms var(--motion-ease) 260ms both;
 }
 
 .special-slide .catalog-item-copy {
@@ -511,17 +550,8 @@ body:not(.detail-page) .tenant-hero h1 {
   background: var(--green);
 }
 
-.special-carousel.is-revealed .is-active .scene-detail,
-.special-carousel.is-revealed .is-active .scene-property {
+.special-carousel.is-revealed .is-active .scene-detail {
   animation: service-rise 900ms var(--motion-ease) 160ms both;
-}
-
-.special-carousel.is-revealed .is-active .scene-property-2 {
-  animation-delay: 240ms;
-}
-
-.special-carousel.is-revealed .is-active .scene-property-3 {
-  animation-delay: 340ms;
 }
 
 .special-carousel.is-revealed .is-active .scene-stroke {
@@ -544,10 +574,6 @@ body:not(.detail-page) .tenant-hero h1 {
 
 .special-carousel.is-revealed .is-active .scene-bar-3 {
   animation-delay: 400ms;
-}
-
-.special-carousel.is-revealed .is-active .scene-windows {
-  animation: scene-lights 1300ms ease 200ms both;
 }
 
 .special-carousel.is-revealed .is-active .scene-paper {
@@ -608,9 +634,11 @@ body:not(.detail-page) .tenant-hero h1 {
 @keyframes scene-lights {
   from {
     opacity: 0;
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
   }
-  to {
-    opacity: 0.85;
+  20% {
+    opacity: 1;
   }
 }
 
@@ -891,8 +919,10 @@ body:not(.detail-page) .tenant-hero h1 {
     max-height: 380px;
   }
 
-  .services-page .special-slide .catalog-art svg {
-    height: 100%;
+  /* Das Feld ist hier breiter als die Zeichenflaeche: die Szene so schmal,
+     dass sie in der Hoehe passt. */
+  .services-page .special-slide .scene {
+    width: 84.7%;
   }
 
   .development-grid {
