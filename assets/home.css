@@ -47,77 +47,34 @@
   align-self: center;
 }
 .property-house {
+  /* Gerendertes 3D-Haus, vier Bilder aus derselben Kamera, übereinander gelegt:
+     das blasse Haus mit seinem Schatten, das Haus in Sonne und Farbe, die
+     erleuchteten Fenster und die eine Wohnung. Die Auswahl schaltet das Licht. */
+  position: relative;
   width: 100%;
-  height: auto;
-  aspect-ratio: 760 / 590;
-  max-height: 420px;
-  overflow: visible;
-  --glass: #e1e9e5;
-  --light-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  aspect-ratio: 1447 / 1247;
+  max-height: 440px;
 }
-.house-common {
-  fill: #eef1eb;
-  stroke: #93a496;
-  transition:
-    fill 0.8s ease,
-    stroke 0.8s ease;
+.house-layer,
+.house-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
-.house-roof {
-  fill: #c3d0c3;
-}
-.house-side {
-  fill: #e0e7dd;
-}
-.house-roof-side {
-  fill: #afbfad;
-}
-.house-stair,
-.house-door {
-  fill: #d4dfd0;
-}
-.house-apartment {
-  fill: transparent;
-  transition: fill 0.45s ease;
-}
-.window-glass {
-  /* Animate each real <use> element; its panes inherit the interpolated fill. */
-  fill: inherit;
-}
-.house-windows use {
-  fill: var(--glass);
-}
-.side-glass {
-  fill: var(--side-glass, #dae4db);
-}
-.stair-glass,
-.entry-glass {
-  fill: var(--shared-glass, #d4dfd0);
-}
-.house-windows use,
-.side-glass,
-.stair-glass,
-.entry-glass {
-  transition: fill 420ms ease;
-}
-.property-house [data-light-step="1"] {
-  --light-delay: 80ms;
-}
-.property-house [data-light-step="2"] {
-  --light-delay: 160ms;
-}
-.property-house [data-light-step="3"] {
-  --light-delay: 240ms;
-}
-.property-house [data-light-step="4"] {
-  --light-delay: 320ms;
-}
-.property-house [data-light-step="5"] {
-  --light-delay: 400ms;
-}
-.property-house [data-light-step="6"] {
-  --light-delay: 480ms;
+/* Ohne :has bleibt das Haus im Licht stehen. */
+.house-layer[data-house="miethaus"],
+.house-layer[data-house="wohnung"] {
+  opacity: 0;
 }
 .single-outline {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.5px;
+  stroke-dasharray: 5 4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
   opacity: 0;
   transition: opacity 0.45s ease;
 }
@@ -242,62 +199,73 @@
   .property-explorer:has([value="wohnung"]:checked) [data-scope="wohnung"] {
     visibility: visible;
   }
-  .property-explorer:has([value="weg"]:checked) .house-common {
-    fill: #cfddc6;
-    stroke: #627f56;
+  /* Hausgrafik: Licht zeigt, was verwaltet wird. */
+  .property-explorer .house-layer[data-house="weg"] {
+    /* Ausschalten: Licht und Farbe blenden aus, erst danach fährt die Maske zurück. */
+    opacity: 0;
+    -webkit-mask: linear-gradient(to bottom, #000 40%, transparent 60%) 0 100% / 100% 300% no-repeat;
+    mask: linear-gradient(to bottom, #000 40%, transparent 60%) 0 100% / 100% 300% no-repeat;
+    transition:
+      opacity 0.7s ease,
+      -webkit-mask-position 0s linear 0.7s,
+      mask-position 0s linear 0.7s;
   }
-  .property-explorer:has([value="weg"]:checked) .house-roof {
-    fill: #9fb695;
+  .property-explorer:has([value="weg"]:checked) .house-layer[data-house="weg"],
+  .property-explorer:has([value="miethaus"]:checked) .house-layer[data-house="weg"] {
+    /* Einschalten: das Licht fällt vom Dach über die Fassade nach unten. */
+    opacity: 1;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    transition:
+      opacity 0.4s ease,
+      -webkit-mask-position 1.2s cubic-bezier(0.22, 0.61, 0.36, 1),
+      mask-position 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
-  .property-explorer:has([value="weg"]:checked) .house-roof-side {
-    fill: #849f78;
+  .property-explorer .house-layer[data-house="miethaus"] {
+    -webkit-mask: linear-gradient(to top, #000 40%, transparent 60%) 0 0 / 100% 300% no-repeat;
+    mask: linear-gradient(to top, #000 40%, transparent 60%) 0 0 / 100% 300% no-repeat;
+    transition:
+      opacity 0.5s ease,
+      -webkit-mask-position 0s linear 0.5s,
+      mask-position 0s linear 0.5s;
   }
-  .property-explorer:has([value="weg"]:checked) .house-stair,
-  .property-explorer:has([value="weg"]:checked) .house-door {
-    fill: #a9c09b;
+  .property-explorer:has([value="miethaus"]:checked) .house-layer[data-house="miethaus"] {
+    /* Die Wohnungen gehen von unten nach oben an, Geschoss für Geschoss. */
+    opacity: 1;
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+    transition:
+      opacity 0.35s ease,
+      -webkit-mask-position 1.3s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s,
+      mask-position 1.3s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s;
   }
-  .property-explorer:has([value="miethaus"]:checked) .property-house {
-    --glass: #f3d68e;
-    --side-glass: #e7ca84;
+  .property-explorer .house-layer[data-house="wohnung"] {
+    transition: opacity 0.5s ease;
   }
-  .property-explorer:has([value="weg"]:checked) .property-house,
-  .property-explorer:has([value="miethaus"]:checked) .property-house {
-    --shared-glass: #f1d696;
-  }
-  .property-explorer:has([value="miethaus"]:checked) .house-windows use,
-  .property-explorer:has([value="miethaus"]:checked) .side-glass,
-  .property-explorer:has([value="miethaus"]:checked) .stair-glass,
-  .property-explorer:has([value="miethaus"]:checked) .entry-glass,
-  .property-explorer:has([value="weg"]:checked) .stair-glass,
-  .property-explorer:has([value="weg"]:checked) .entry-glass,
-  .property-explorer:has([value="wohnung"]:checked) .single-windows use {
-    transition: fill 1300ms var(--light-ease) var(--light-delay, 0ms);
-  }
-  .property-explorer:has([value="wohnung"]:checked) .single-windows use:first-child {
-    --light-delay: 0ms;
-  }
-  .property-explorer:has([value="wohnung"]:checked) .single-windows use:last-child {
-    --light-delay: 120ms;
-  }
-  .property-explorer:has([value="miethaus"]:checked) .house-common {
-    fill: #d0dfc9;
-    stroke: #627f56;
-  }
-  .property-explorer:has([value="miethaus"]:checked) .house-roof,
-  .property-explorer:has([value="miethaus"]:checked) .house-roof-side {
-    fill: #a2b69b;
-  }
-  .property-explorer:has([value="miethaus"]:checked) .house-apartment {
-    fill: #dae6d5;
-  }
-  .property-explorer:has([value="wohnung"]:checked) .single-apartment {
-    fill: #f5e7c8;
-  }
-  .property-explorer:has([value="wohnung"]:checked) .single-windows {
-    --glass: #f4ce77;
+  .property-explorer:has([value="wohnung"]:checked) .house-layer[data-house="wohnung"] {
+    opacity: 1;
+    transition: opacity 0.9s ease 0.25s;
   }
   .property-explorer:has([value="wohnung"]:checked) .single-outline {
     opacity: 1;
+    transition-delay: 0.6s;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Beim Öffnen der Seite geht das Licht einmal an. Die Bewegung endet im Zustand
+       der Auswahl; ist die einzelne Wohnung gewählt, bleibt das Haus blass. */
+    .property-explorer .house-layer[data-house="weg"] {
+      animation: haus-licht-an 1.5s cubic-bezier(0.22, 0.61, 0.36, 1) 0.45s backwards;
+    }
+  }
+  @keyframes haus-licht-an {
+    from {
+      opacity: 0;
+      -webkit-mask-position: 0 100%;
+      mask-position: 0 100%;
+    }
+    20% {
+      opacity: 1;
+    }
   }
 }
 .home-switch {

@@ -99,7 +99,7 @@ Keine Energieberatung, Wirtschaftlichkeitsrechnung oder Einspargarantie. Investi
 
 ## Bilder
 
-Die Startseite zeigt eine eigens erstellte, schematische Hausillustration als Inline-SVG, kein behauptetes Referenzobjekt. Personenfotos gibt es auf der Website nicht.
+Die Startseite zeigt ein eigens erstelltes, gerendertes Hausmodell (`assets/haus-*.webp`), kein behauptetes Referenzobjekt. Es liegt in vier Bildern übereinander: das blasse Haus, das Haus in Sonne und Farbe, die erleuchteten Fenster und die einzelne Wohnung; die Auswahl der Verwaltungsart schaltet sie rein über CSS. Die Bilder und der Block in `index.html`, `en.html` und `home.css` entstehen mit `_tools/einmal/haus3d.py` aus Renderings, die nicht im Repository liegen. Personenfotos gibt es auf der Website nicht.
 
 Die Stadtansicht der Oderberger Straße dient nur noch als Vorschaubild für geteilte Links. Quelle: [Franz Richter / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Oderberger_Stra%C3%9Fe_1941.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), vorhandener Ausschnitt. Der sichtbare Nachweis steht im Footer der Zinshaus-Seiten. Quellen und Lizenzen der weiteren Bilder sind auf den jeweiligen Unterseiten dokumentiert.
 
