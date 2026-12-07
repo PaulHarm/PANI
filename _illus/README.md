@@ -1,22 +1,18 @@
-# Illustrationen des Anfrage-Fragebogens
+# Werkstatt der Zeichnungen
 
-Quelle der kleinen Karten-Illustrationen auf `anfrage.html` und `en-enquiry.html`.
-Die Schritte „objekt“ und „groesse“ zeigen seit Dezember 2026 gerenderte Häuser
-(`assets/bau-*.webp`, eingesetzt von `_tools/einmal/haeuser3d.py`); ihre früheren
-Zeichnungen liegen zum Nachlesen in `abgeloest/` und werden nicht mehr eingesetzt.
 Der Ordner beginnt mit einem Unterstrich und wird von GitHub Pages (Jekyll) nicht
 veröffentlicht; er dient nur als Werkstatt.
 
-- `kit.html`: SVG-Baukasten mit dem Haus der Startseite (Symbole `#hk-scene`,
+- `kit.html`: SVG-Baukasten mit dem gezeichneten Haus (Symbole `#hk-scene`,
   `#hk-building`, `#hk-shadow`, `#hk-trees`, `#hk-window`, `#hk-attic`),
   Farben über CSS-Variablen (`--hk-common`, `--hk-roof`, `--hk-single` usw.).
-- `<schritt>.json`: je Schritt ein Objekt `{wert: "<inneres SVG-Markup>"}`,
-  gezeichnet im Koordinatensystem des Hauses (760x590) und mit `scale(.135)`
-  in die Karte (viewBox 0 0 120 80) gesetzt.
-- `preview.html`: Vorschau aller Karten, z. B. `_illus/preview.html?step=lage&checked=mehrere`
-  (lokaler Server im Website-Ordner nötig, z. B. `python -m http.server 8765`).
-- `assemble.py`: setzt Baukasten und Motive in beide HTML-Dateien ein
-  (`python _illus/assemble.py` im Website-Ordner, idempotent).
+  Daraus schreibt `_tools/nav.py` die Hausgrafik des Menüs (`assets/nav-house.svg`).
+- `quellen/`: große Originale von Bildern, die verkleinert ausgeliefert werden.
+- `abgeloest/`: die früheren Zeichnungen der Fragebogen-Karten, je Schritt ein Objekt
+  `{wert: "<inneres SVG-Markup>"}`, gezeichnet im Koordinatensystem des Hauses
+  (760x590). Sie werden nicht mehr eingesetzt und liegen nur zum Nachlesen dort.
 
-Nach Änderungen: `assemble.py` laufen lassen, danach `python _tools/build.py`.
-Die `?v=`-Versionen setzt das Skript selbst aus dem Dateiinhalt.
+Der Fragebogen (`anfrage.html`, `en-enquiry.html`) zeigt seit Dezember 2026 in allen
+Schritten gerenderte Bilder: Häuser (`assets/bau-*.webp`) und aus Haus und Requisiten
+zusammengesetzte Karten (`assets/karte-*.webp`). Beides setzt
+`_tools/einmal/haeuser3d.py` ein; dort steht auch, woher die Renderdateien kommen.

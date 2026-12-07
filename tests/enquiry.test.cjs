@@ -13,8 +13,8 @@ const pages = {
   en: read("../en-enquiry.html"),
 };
 
-// name und value der Karten sind ein Vertrag: _illus/assemble.py findet die
-// Karten darueber, die Vorauswahl in draft.js nennt sie.
+// name und value der Karten sind ein Vertrag: _tools/einmal/haeuser3d.py findet
+// die Karten darueber, die Vorauswahl in draft.js nennt sie.
 const CARDS = {
   objekt: ["weg", "miethaus", "wohnung", "zinshaus", "offen"],
   groesse: ["bis-10", "11-30", "31-80", "ueber-80", "unbekannt"],

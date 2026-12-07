@@ -154,38 +154,23 @@
   border-color: var(--green);
   box-shadow: inset 0 0 0 1px var(--green);
 }
+/* Bild der Karte: gerenderte Haeuser und Motive, eingesetzt von
+   _tools/einmal/haeuser3d.py. Unten steht das Bild ohne Sonne, darueber
+   dasselbe in der Sonne, bei Haeusern mit Licht in den Fenstern; es erscheint
+   mit der Auswahl von oben nach unten. --b ist die Breite des Bildes in der
+   Karte. */
 .choice-art {
+  position: relative;
+  display: block;
   width: 100%;
-  height: auto;
   aspect-ratio: 120 / 80;
-  max-height: 150px;
-  padding: 10px 34px 4px 14px;
-  color: #93a496;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.2;
-  stroke-linejoin: round;
-  stroke-linecap: round;
+  overflow: hidden;
   background: var(--wash);
   border-bottom: 1px solid var(--line);
   border-radius: 4px 4px 0 0;
-  transition: color 0.3s ease;
 }
 .choice:has(input:checked) .choice-art {
-  color: var(--green);
   background: #e4ece2;
-}
-/* Karten mit Haus (Schritte "objekt" und "groesse"): gerenderte Haeuser statt
-   Zeichnung, eingesetzt von _tools/einmal/haeuser3d.py. Unten steht das Haus
-   ohne Sonne, darueber dasselbe Haus in der Sonne mit Licht in den Fenstern;
-   es erscheint mit der Auswahl vom Dach abwaerts. --b ist die Breite des
-   Hauses in der Karte. */
-.choice-house {
-  position: relative;
-  display: block;
-  max-height: none;
-  padding: 0;
-  overflow: hidden;
 }
 .choice-house img {
   position: absolute;
@@ -455,22 +440,15 @@
     right: 12px;
     transform: translateY(-50%);
   }
-  /* Breitere Spalte, weniger Innenabstand und etwas kraeftigere Linien,
-     damit die Zeichnungen auf dem Handy lesbar bleiben. */
+  /* Das Bild steht links in einer eigenen Spalte ueber die ganze Hoehe der Karte. */
   .choice-art {
     align-self: stretch;
     height: 100%;
-    max-height: none;
-    padding: 8px 6px;
-    stroke-width: 1.5;
+    aspect-ratio: auto;
+    min-height: 96px;
     border-bottom: 0;
     border-right: 1px solid var(--line);
     border-radius: 4px 0 0 4px;
-  }
-  .choice-house {
-    aspect-ratio: auto;
-    min-height: 96px;
-    padding: 0;
   }
   .choice-house img {
     top: 50%;
