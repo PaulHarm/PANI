@@ -1,14 +1,95 @@
-.page-intro {
-  padding: 56px 0 48px;
+/* Maße und Größen aller Seiten unterhalb der Startseite, abgeleitet von der
+   Startseite. Die Breite ist dieselbe, damit Kopfzeile und Footer beim
+   Seitenwechsel nicht springen. Überschriften in Fraunces mit Gewicht 300 in
+   drei Größen (Seite, Abschnitt, Zwischentitel), Text mit 17 px, Bedienung und
+   Beiwerk mit 14 px; ein Abstand zwischen Abschnitten, eine Spaltenlücke. */
+body:not(.home-page) {
+  --width: 1440px;
+  --paper: #f7f8f5;
+  --heading-page: clamp(2.125rem, 1.2rem + 4.4vw, 4.5rem);
+  --heading-section: clamp(1.875rem, 1.4rem + 1.7vw, 2.75rem);
+  --heading-card: clamp(1.25rem, 1.05rem + 0.85vw, 1.75rem);
+  --text-lead: 1.0625rem;
+  --text-secondary: 1.0625rem;
+  --section-space: clamp(3.5rem, 2.4rem + 4.4vw, 6rem);
+  --page-gap: clamp(32px, 4.5vw, 64px);
+}
+body:not(.home-page) main {
+  font-size: var(--text-lead);
+}
+/* Grundwerte ohne eigenes Gewicht (:where), damit die Regeln der einzelnen
+   Bereiche sie mit einfachen Selektoren abwandeln können. */
+:where(body:not(.home-page) main) h1 {
+  font-size: var(--heading-page);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+:where(body:not(.home-page) main) h2 {
+  font-size: var(--heading-section);
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+:where(body:not(.home-page) main) h3 {
+  font-size: var(--heading-card);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+body:not(.home-page) .section {
+  padding-block: var(--section-space);
+}
+/* Titelbereich der Seiten ohne Foto: Papierton wie der Footer, der Titel
+   links, Einleitung und Aktion rechts unten. */
+.page-intro,
+.tenant-hero {
+  padding-block: clamp(36px, 5vw, 72px) clamp(36px, 4.4vw, 64px);
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
-.page-intro h1 {
-  font-size: var(--heading-page);
-  max-width: 900px;
+.page-intro > .wrap,
+.tenant-hero > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: var(--page-gap);
+  align-items: end;
 }
-.page-intro p {
-  max-width: 690px;
+.page-intro .breadcrumbs {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(20px, 3vw, 44px);
+}
+.page-intro h1,
+.tenant-hero h1 {
+  grid-column: 1;
+  grid-row: span 2;
+  max-width: none;
+  font-size: var(--heading-page);
+  color: var(--green-dark);
+}
+.page-intro p,
+.tenant-hero p,
+.page-intro .hero-actions {
+  grid-column: 2;
+}
+.page-intro p,
+.tenant-hero p {
+  max-width: 30em;
+  margin-top: 0;
+  padding-bottom: 0.35em;
+  font-size: var(--text-lead);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.page-intro .hero-actions {
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 22px;
+}
+/* Die Rechtsseiten tragen im eingefrorenen Inhalt noch ein Etikett über dem
+   Titel. Es bleibt im HTML und wird hier ausgeblendet. */
+.page-intro .eyebrow {
+  display: none;
 }
 .renovation-page h1 {
   overflow-wrap: anywhere;
@@ -22,25 +103,23 @@
   text-decoration-thickness: 2px;
 }
 .page-intro.catalog-intro {
-  padding-block: 32px 0;
-}
-.catalog-intro p {
-  max-width: 680px;
-  margin-top: 16px;
+  padding-bottom: 0;
 }
 .catalog-jump {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 32px;
-  margin-top: 12px;
-  padding-block: 8px 14px;
+  gap: 0 32px;
+  margin-top: clamp(28px, 4vw, 56px);
+  padding-block: 8px;
+  border-top: 1px solid var(--line);
   font-size: 14px;
 }
 .catalog-jump a {
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  padding-block: 8px;
+  min-height: 44px;
 }
 .catalog-jump .icon {
   width: 15px;
@@ -51,22 +130,18 @@
   text-underline-offset: 4px;
 }
 .catalog-section {
-  padding-block: 36px 48px;
+  padding-block: var(--section-space);
   border-bottom: 1px solid var(--line);
 }
 .catalog-heading {
-  display: flex;
-  gap: 18px 48px;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 26px;
-}
-.catalog-heading h2 {
-  font-size: 34px;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 18px var(--page-gap);
+  align-items: end;
+  margin-bottom: clamp(28px, 3vw, 44px);
 }
 .catalog-heading p {
-  font-size: 15px;
-  max-width: 470px;
+  max-width: 30em;
 }
 .catalog-primary {
   display: grid;
@@ -114,23 +189,21 @@
   height: 130px;
   margin-bottom: 18px;
   justify-content: center;
-  background: var(--wash);
+  background: var(--paper);
   padding-inline: 18px;
 }
 .catalog-item h3 {
-  font-size: var(--heading-card);
   margin-bottom: 14px;
 }
 .catalog-item p {
-  font-size: 15px;
-  line-height: 1.75;
+  line-height: 1.65;
 }
 .catalog-item .text-link {
   margin-top: auto;
   font-size: 14px;
 }
 .catalog-special-section {
-  background: var(--wash);
+  background: var(--paper);
 }
 .catalog-item-copy {
   display: flex;
@@ -153,49 +226,43 @@
   .catalog-primary {
     column-gap: 24px;
   }
-  .catalog-primary h3 {
-    font-size: 24px;
+}
+@media (max-width: 900px) {
+  .page-intro > .wrap,
+  .tenant-hero > .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-intro p,
+  .tenant-hero p,
+  .page-intro .hero-actions {
+    grid-column: 1;
+  }
+  .page-intro p,
+  .tenant-hero p {
+    max-width: 600px;
+    margin-top: 20px;
+    padding-bottom: 0;
   }
 }
 @media (max-width: 800px) {
   .catalog-heading {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .catalog-heading p {
-    max-width: 520px;
+    grid-template-columns: minmax(0, 1fr);
   }
   .catalog-primary {
     grid-template-columns: 1fr;
     gap: 44px;
-  }
-  .catalog-primary h3 {
-    font-size: 28px;
   }
   .catalog-primary .catalog-art {
     height: 122px;
   }
 }
 @media (max-width: 560px) {
-  .catalog-intro.page-intro {
-    padding-top: 28px;
-    padding-bottom: 0;
-  }
   .catalog-jump {
-    gap: 2px 24px;
-    margin-top: 24px;
-    font-size: 13px;
-    padding-block: 12px;
-  }
-  .catalog-section {
-    padding-block: 36px 44px;
+    gap: 0 24px;
   }
   .catalog-heading {
     margin-bottom: 26px;
     gap: 14px;
-  }
-  .catalog-heading h2 {
-    font-size: 30px;
   }
 }
 
@@ -211,11 +278,10 @@
 }
 .catalog-types .type-art {
   width: 100%;
-  height: 150px;
-  margin-bottom: 20px;
-  padding: 10px 18px 0;
-  background: #f3f6f1;
-  border: 1px solid var(--line);
+  height: 190px;
+  margin-bottom: 22px;
+  padding: 14px 18px 0;
+  background: var(--paper);
   overflow: hidden;
 }
 /* Das gerenderte Haus: unten blass, darueber in Farbe, was verwaltet wird
@@ -254,9 +320,9 @@
   }
 }
 /* Korrektur: "Miethausverwaltung" bleibt im schmalen Dreispalter einzeilig */
-@media (min-width: 801px) and (max-width: 860px) {
+@media (min-width: 801px) and (max-width: 900px) {
   .catalog-types .catalog-item h3 {
-    font-size: 22px;
+    font-size: 21px;
   }
 }
 @media (max-width: 800px) {
@@ -314,22 +380,20 @@
 .breadcrumbs {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0 10px;
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: var(--text-small);
   color: var(--muted);
   margin-bottom: 28px;
 }
 .breadcrumbs a {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 44px;
+  color: var(--green);
   text-decoration: underline;
+  text-decoration-color: #b2beb5;
   text-underline-offset: 4px;
-}
-.detail-hero h1 {
-  font-size: var(--heading-page);
-  max-width: 820px;
 }
 .detail-page h1,
 .detail-page h2,
@@ -339,19 +403,6 @@
 .detail-page .step .d {
   min-width: 0;
   overflow-wrap: anywhere;
-}
-.detail-hero .hero-content {
-  padding-block: 38px 56px;
-}
-.detail-hero p {
-  max-width: 630px;
-}
-.detail-hero .breadcrumbs {
-  color: white;
-  margin-bottom: 24px;
-}
-.detail-hero .hero-caption {
-  font-size: var(--text-label);
 }
 .detail-nav {
   border-bottom: 1px solid var(--line);
@@ -365,22 +416,31 @@
   padding-block: 10px;
   font-size: 14px;
 }
-.detail-nav a {
+.detail-nav a,
+.detail-nav [aria-current] {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
+}
+/* Tippfläche auch bei kurzen Wörtern 44 px breit, ohne den Abstand zu ändern. */
+.detail-nav a {
+  margin-inline: -8px;
+  padding-inline: 8px;
+}
+.detail-nav a:hover {
+  color: var(--accent);
 }
 .detail-nav [aria-current] {
   color: var(--green);
   font-weight: 600;
-  border-bottom: 2px solid var(--green);
+  box-shadow: inset 0 -2px var(--green);
 }
 .detail-section {
-  padding-block: 64px;
+  padding-block: var(--section-space);
   border-bottom: 1px solid var(--line);
 }
 .detail-section:nth-of-type(even) {
-  background: var(--wash);
+  background: var(--paper);
 }
 /* Auf der Seite "Hausverwaltung verkaufen" ist der getönte Titelbereich
    selbst der erste Abschnitt und es folgt kein Sprungmenü. Die Abwechslung
@@ -389,11 +449,10 @@
   background: transparent;
 }
 .succession-page .detail-section:nth-of-type(odd) {
-  background: var(--wash);
+  background: var(--paper);
 }
 .detail-section h2 {
-  font-size: var(--heading-section);
-  margin-bottom: 30px;
+  margin-bottom: clamp(28px, 3vw, 44px);
 }
 .tenant-main h2 {
   font-size: var(--heading-section);
@@ -440,10 +499,10 @@
   color: var(--green);
   border-bottom: 1px solid var(--line);
   padding-bottom: 14px;
-  font-size: 13px;
+  font-size: var(--text-small);
 }
 .detail-section .step .t {
-  font: var(--heading-small)/1.25 var(--serif);
+  font-size: var(--heading-card);
   margin-block: 18px 12px;
 }
 .detail-section .step .d {
@@ -466,44 +525,65 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.detail-section .eyebrow {
-  margin-bottom: 16px;
+/* Wer das Objekt betreut: Überschrift links, Text und Verweis rechts. */
+.founders {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: var(--page-gap);
+  align-items: start;
+}
+.detail-section .founders h2 {
+  grid-row: span 2;
+  margin-bottom: 0;
 }
 .founders-note {
-  max-width: 790px;
+  max-width: 62ch;
 }
 .team-link {
+  justify-self: start;
   margin-top: 10px;
   color: var(--green);
 }
-.team-link .icon {
-  width: 16px;
-  height: 16px;
-}
+/* Abschluss vor dem Footer: das dunkle Grün und die Maße des Wechsel-Bandes
+   der Startseite. Aussage links, Text und Schaltfläche rechts auf einer
+   Schriftlinie. */
 .detail-cta {
-  background: var(--green);
-  color: white;
-  padding-block: 60px;
+  background: var(--green-dark);
+  color: #fff;
+  padding-block: clamp(64px, 8vw, 128px);
 }
 .detail-cta .wrap {
-  display: flex;
-  gap: 36px;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: var(--page-gap);
+  align-items: baseline;
+}
+.detail-cta .wrap > div {
+  display: contents;
 }
 .detail-cta h2 {
-  font-size: var(--heading-section);
+  grid-column: 1;
+  grid-row: span 2;
+  max-width: 15em;
+  font-size: clamp(2.125rem, 1.2rem + 3vw, 3.75rem);
+  line-height: 1.05;
+  color: #fff;
 }
 .detail-cta p {
-  color: #dfebe1;
-  margin-top: 16px;
-  max-width: 660px;
+  grid-column: 2;
+  max-width: 30em;
+  color: #ffffffe6;
+  font-size: var(--text-lead);
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 .detail-cta .button {
-  flex-shrink: 0;
+  grid-column: 2;
+  justify-self: start;
+  margin-top: 26px;
 }
 .legal-copy {
-  padding-block: 40px 72px;
+  padding-block: var(--section-space) calc(var(--section-space) + 16px);
 }
 .legal-copy > * {
   max-width: 800px;
@@ -513,7 +593,7 @@
   line-height: 1.8;
 }
 .legal-copy h2 {
-  font-size: 28px;
+  font-size: var(--heading-card);
   margin-bottom: 20px;
 }
 .legal-copy h2,
@@ -537,7 +617,7 @@
   margin-top: 16px;
 }
 .legal-copy h3 {
-  font-size: 23px;
+  font-size: 1.25rem;
   margin-top: 30px;
 }
 .legal-copy a {
@@ -545,7 +625,7 @@
   text-underline-offset: 4px;
 }
 .legal-copy .legal-warning {
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--green);
   padding: 14px 20px;
   background: var(--wash);
   font-size: 14px;
@@ -663,8 +743,10 @@ body {
   margin-bottom: 5px;
 }
 .renovation-section {
-  background: var(--wash);
-  border-block: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.section + .renovation-section {
+  border-top: 1px solid var(--line);
 }
 .renovation-grid {
   display: grid;
@@ -673,11 +755,9 @@ body {
   align-items: start;
 }
 .renovation-copy h2 {
-  font-size: var(--heading-section);
   margin-bottom: 24px;
 }
 .renovation-copy p {
-  font-size: 15px;
   margin-block: 16px;
 }
 .renovation-copy .text-link {
@@ -694,11 +774,8 @@ body {
   align-items: baseline;
   margin-bottom: 18px;
 }
-.energy-heading h3 {
-  font-size: 25px;
-}
 .energy-heading span {
-  font-size: 12px;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 .energy-tool fieldset {
@@ -708,7 +785,7 @@ body {
   min-width: 0;
 }
 .energy-tool legend {
-  font-size: 13px;
+  font-size: var(--text-small);
   margin-bottom: 14px;
 }
 .energy-scale {
@@ -791,21 +868,22 @@ body {
 }
 .energy-result strong {
   display: block;
-  font: 33px/1.15 var(--serif);
+  font: 300 var(--heading-section) / 1.15 var(--serif);
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .energy-result .energy-unit {
   display: block;
-  font-size: 12px;
+  font-size: var(--text-small);
   margin-block: 5px 10px;
 }
 .energy-result p {
-  font-size: 12px;
+  font-size: var(--text-small);
 }
 .energy-assumptions {
   margin-top: 26px;
-  font-size: 12px;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 .energy-assumptions p {
@@ -837,7 +915,6 @@ body {
   gap: 64px;
 }
 .experience-copy h2 {
-  font-size: var(--heading-section);
   margin-bottom: 24px;
 }
 .experience-copy p {
@@ -860,7 +937,7 @@ body {
   height: auto;
 }
 .experience-figure figcaption {
-  font-size: 12px;
+  font-size: var(--text-small);
   text-align: center;
   color: var(--muted);
   margin-top: 18px;
@@ -869,12 +946,15 @@ body {
   max-width: 290px;
   justify-self: center;
 }
+.portal-page #top {
+  background: var(--paper);
+}
 .portal-copy {
   max-width: 650px;
 }
 .portal-copy h1 {
-  font-size: 48px;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
+  color: var(--green-dark);
 }
 .portal-copy p {
   margin-block: 18px;
@@ -949,22 +1029,19 @@ body {
   }
 }
 @media (max-width: 800px) {
-  .page-intro {
-    padding-block: 36px;
+  .founders,
+  .detail-cta .wrap {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .page-intro h1,
-  .portal-copy h1 {
-    font-size: 38px;
+  .founders-note {
+    margin-top: 20px;
   }
-  .detail-hero h1 {
-    font-size: 40px;
+  .detail-cta p,
+  .detail-cta .button {
+    grid-column: 1;
   }
-  .detail-hero {
-    height: auto;
-    min-height: 560px;
-  }
-  .detail-section {
-    padding-block: 42px;
+  .detail-cta p {
+    margin-top: 18px;
   }
   .detail-section .usps,
   .detail-section .scope,
@@ -978,13 +1055,6 @@ body {
   .detail-section .steps:has(.step:nth-child(4)),
   .detail-section .steps:has(.step:nth-child(5)) {
     grid-template-columns: 1fr;
-  }
-  .detail-cta .wrap {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .detail-cta {
-    padding-block: 40px;
   }
   .experience-grid {
     grid-template-columns: 1fr;
@@ -1008,31 +1078,12 @@ body {
     hyphens: auto;
     hyphenate-limit-chars: 8 4 4;
   }
-  .detail-hero h1 {
-    font-size: 34px;
-  }
-  .detail-hero .hero-content {
-    padding-block: 28px 56px;
-  }
-  .detail-hero p {
-    font-size: 15px;
-  }
-  .detail-hero .hero-actions {
-    margin-top: 20px;
-  }
-  .detail-hero .hero-caption {
-    right: 12px;
-    left: 12px;
-    text-align: right;
-    background: none;
-  }
   .detail-nav .wrap {
     gap: 0 20px;
-    font-size: 13px;
   }
-  .detail-section h2,
-  .detail-cta h2 {
-    font-size: 29px;
+  .detail-cta .button {
+    justify-self: stretch;
+    justify-content: space-between;
   }
   .detail-section .step .no {
     border-bottom: 0;
@@ -1053,18 +1104,10 @@ body {
     display: block;
     padding-block: 18px 20px;
   }
-  .renovation-copy h2,
-  .experience-copy h2,
-  .tenant-main h2 {
-    font-size: 29px;
-  }
   .energy-heading {
     align-items: flex-start;
     flex-direction: column;
     gap: 8px;
-  }
-  .energy-heading h3 {
-    font-size: 24px;
   }
   .energy-results {
     gap: 10px;
@@ -1090,15 +1133,6 @@ body {
   .energy-option .target-label {
     font-size: 10px;
   }
-  .page-intro h1,
-  .portal-copy h1 {
-    font-size: 34px;
-  }
-}
-@media (max-width: 374px) {
-  .detail-hero h1 {
-    font-size: 28px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-animate] *,
@@ -1111,7 +1145,6 @@ body {
 .scope-intro {
   max-width: 760px;
   margin-bottom: 26px;
-  font-size: var(--text-secondary);
 }
 .scope-intro a {
   text-decoration: underline;
@@ -1127,7 +1160,6 @@ body {
 }
 .portal-preview-note {
   border-top: 1px solid var(--line);
-  background: var(--wash);
   padding-block: 28px;
 }
 .portal-preview-note .wrap {
@@ -1138,13 +1170,9 @@ body {
 }
 .portal-preview-note p {
   max-width: 690px;
-  font-size: var(--text-secondary);
 }
 .portal-preview-note a {
   flex-shrink: 0;
-}
-.portal-page main > .section {
-  padding-block: 56px;
 }
 .about-team-grid {
   display: grid;
@@ -1167,8 +1195,7 @@ body {
   grid-area: copy;
 }
 .about-team-copy > p {
-  font-size: var(--text-secondary);
-  line-height: 1.7;
+  line-height: 1.65;
   max-width: 46ch;
 }
 .team-groups {
@@ -1178,15 +1205,14 @@ body {
   gap: 44px;
   min-width: 0;
 }
+/* Gruppenname wie die Spaltentitel im Footer: Fraunces, ohne Versalien. */
 .team-group-label {
-  padding-bottom: 14px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
-  font-size: 12px;
-  font-weight: 600;
+  font-family: var(--serif);
+  font-size: 17px;
   line-height: 1.4;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
+  color: var(--green-dark);
 }
 .team-list {
   list-style: none;
@@ -1201,24 +1227,22 @@ body {
   padding-top: 22px;
 }
 .team-member h3 {
-  font-size: 26px;
   margin-bottom: 4px;
 }
 .team-member-role {
-  font-size: 13px;
+  font-size: var(--text-small);
   font-weight: 500;
   color: var(--green);
   margin-bottom: 10px;
 }
 .team-member p:not(.team-member-role) {
-  font-size: var(--text-secondary);
   line-height: 1.6;
   max-width: 38ch;
 }
 .about-faq {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 64px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--page-gap);
 }
 .about-faq details {
   border-top: 1px solid var(--line);
@@ -1251,7 +1275,6 @@ body {
 }
 .about-faq details p {
   padding: 0 0 22px;
-  font-size: var(--text-secondary);
   max-width: 62ch;
 }
 .about-page h1,
@@ -1283,15 +1306,9 @@ body {
   .about-faq h2 {
     margin-bottom: 0;
   }
-  .team-member h3 {
-    font-size: 24px;
-  }
   .portal-preview-note .wrap {
     flex-direction: column;
     align-items: flex-start;
-  }
-  .portal-page main > .section {
-    padding-block: 36px;
   }
 }
 @media (max-width: 560px) {
@@ -1328,18 +1345,19 @@ body {
   max-width: 420px;
 }
 .visit-heading {
-  font-family: var(--sans);
-  font-size: 13px;
-  font-weight: 600;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 400;
   line-height: 1.4;
-  color: var(--ink);
-  margin: 40px 0 10px;
+  letter-spacing: 0;
+  color: var(--green-dark);
+  margin: 40px 0 12px;
 }
 .hours {
   width: 100%;
   max-width: 460px;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: var(--text-small);
 }
 .hours th,
 .hours td {
@@ -1350,10 +1368,7 @@ body {
 }
 .hours thead th {
   padding-top: 0;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 400;
   color: var(--muted);
 }
 .hours tbody th {
@@ -1366,7 +1381,7 @@ body {
   color: var(--muted);
 }
 .hours-note {
-  font-size: 13px;
+  font-size: var(--text-small);
   margin-top: 12px;
   max-width: 460px;
 }
@@ -1383,38 +1398,32 @@ body {
 .visit-contact:last-child {
   grid-column: 1 / -1;
 }
+/* Bezeichnung über einer Angabe: klein und ruhig wie im Kontaktbereich der
+   Startseite, ohne Versalien. */
 .visit-label {
   display: block;
-  margin-bottom: 2px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: var(--text-small);
   color: var(--muted);
 }
+/* Kontaktangaben wie im Kontaktbereich der Startseite: Plex, 17 px. */
 .visit-contact a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  font-family: var(--serif);
-  font-size: 22px;
-  color: var(--green);
+  min-height: 44px;
+  font-size: var(--text-lead);
+  color: var(--green-dark);
   white-space: nowrap;
 }
 .visit-contact a:hover {
   color: var(--accent);
 }
-.visit-emergency a {
-  color: var(--accent);
-}
 .visit-emergency p {
-  font-size: 12px;
+  font-size: var(--text-small);
   line-height: 1.55;
   margin-top: 6px;
 }
 .visit-contact address {
   font-style: normal;
-  font-size: 14px;
   line-height: 1.6;
   color: var(--ink);
 }
@@ -1467,8 +1476,8 @@ body {
   max-width: 340px;
   padding: 26px 26px 22px;
   background: var(--white);
+  border: 1px solid var(--line);
   border-radius: 3px;
-  box-shadow: 0 14px 34px #19382d17;
 }
 .map-card > .icon {
   width: 24px;
@@ -1477,21 +1486,24 @@ body {
   margin-bottom: 12px;
 }
 .map-address {
-  font-size: 14px;
+  font-size: var(--text-small);
   color: var(--ink);
 }
 .map-address strong {
   display: block;
   font-family: var(--serif);
-  font-size: 21px;
-  font-weight: 400;
+  font-size: var(--heading-card);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
 }
 .map-card [data-map-consent] {
   margin-top: 18px;
 }
 .map-note {
-  font-size: 12px;
-  line-height: 1.6;
+  font-size: var(--text-small);
+  line-height: 1.55;
   margin-top: 14px;
 }
 .map-note a {
@@ -1530,9 +1542,6 @@ body {
     white-space: normal;
     padding-right: 14px;
   }
-  .visit-contact a {
-    font-size: 20px;
-  }
   .map-placeholder,
   .map-frame {
     height: min(320px, 45vh);
@@ -1559,8 +1568,8 @@ body {
    ========================================================== */
 .switch-contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 64px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--page-gap);
   align-items: start;
 }
 .detail-section .switch-contact-copy h2 {
@@ -1569,7 +1578,6 @@ body {
 .switch-contact-copy > p {
   margin-top: 20px;
   max-width: 420px;
-  font-size: var(--text-secondary);
 }
 .switch-contact-list {
   list-style: none;
@@ -1596,17 +1604,13 @@ body {
 .switch-contact-item > div {
   min-width: 0;
 }
-.switch-contact-item .visit-label {
-  margin-bottom: 4px;
-}
 .switch-contact-value {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-family: var(--serif);
-  font-size: 24px;
-  line-height: 1.2;
-  color: var(--green);
+  font-size: var(--text-lead);
+  line-height: 1.4;
+  color: var(--green-dark);
   white-space: nowrap;
 }
 .switch-contact-value:hover {
@@ -1614,7 +1618,6 @@ body {
 }
 .switch-contact-item address {
   font-style: normal;
-  font-size: var(--text-secondary);
   line-height: 1.6;
   color: var(--ink);
   margin-top: 6px;
@@ -1630,19 +1633,6 @@ body {
   }
 }
 @media (max-width: 560px) {
-  .switch-page .page-intro {
-    padding-block: 40px 52px;
-  }
-  .switch-page .detail-section {
-    padding-block: 60px;
-  }
-  .switch-page .detail-section h2 {
-    margin-bottom: 36px;
-  }
-  .switch-page .about-faq h2,
-  .switch-page .switch-contact-copy h2 {
-    margin-bottom: 0;
-  }
   .switch-page .detail-section .steps {
     gap: 36px;
   }
@@ -1658,12 +1648,6 @@ body {
   .switch-contact-item {
     column-gap: 16px;
     padding: 24px 0;
-  }
-  .switch-contact-value {
-    font-size: 22px;
-  }
-  .switch-page .detail-cta {
-    padding-block: 56px;
   }
 }
 
@@ -1695,23 +1679,20 @@ body {
 }
 .about-fact-label {
   display: block;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--text-small);
   line-height: 1.4;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 .about-page .about-fact-value {
-  margin-top: 14px;
-  font: 400 42px/1.08 var(--serif);
-  color: var(--green);
+  margin-top: 10px;
+  font: 300 var(--heading-section) / 1.08 var(--serif);
+  letter-spacing: -0.02em;
+  color: var(--green-dark);
   overflow-wrap: normal;
 }
 .about-fact-value + p {
   margin-top: 16px;
   max-width: 38ch;
-  font-size: var(--text-secondary);
   line-height: 1.65;
 }
 .about-fact-links {
@@ -1728,8 +1709,8 @@ body {
 }
 .about-switch-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 64px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--page-gap);
   align-items: start;
 }
 .detail-section .about-switch-grid h2 {
@@ -1737,8 +1718,7 @@ body {
 }
 .about-switch-copy p {
   max-width: 56ch;
-  font-size: var(--text-secondary);
-  line-height: 1.7;
+  line-height: 1.65;
 }
 .about-switch-copy .text-link {
   margin-top: 10px;
@@ -1769,7 +1749,6 @@ body {
   }
   .about-page .about-fact-value {
     grid-area: value;
-    font-size: clamp(30px, 4.2vw, 38px);
   }
   .about-fact-value + p {
     grid-area: copy;
@@ -1786,20 +1765,12 @@ body {
   }
 }
 @media (max-width: 560px) {
-  .about-facts,
-  .about-switch {
-    padding-block: 60px;
-  }
   .about-facts-list {
     margin-top: 40px;
   }
   .about-fact {
     display: block;
     padding-block: 30px 34px;
-  }
-  .about-page .about-fact-value {
-    margin-top: 12px;
-    font-size: 40px;
   }
   .about-fact-value + p {
     margin-top: 14px;
@@ -1814,25 +1785,20 @@ body {
     margin-top: 16px;
   }
 }
-@media (max-width: 400px) {
-  .about-page .about-fact-value {
-    font-size: 34px;
-  }
-}
-/* Korrektur: Kennzahlenwerte im Dreispalten-Layout bis 1250 px einzeilig */
-@media (min-width: 1051px) and (max-width: 1250px) {
-  .about-page .about-fact-value {
-    font-size: 34px;
-  }
-}
+
 
 /* Hausverwaltung verkaufen */
 .succession-page .succession-options {
   margin-top: 40px;
 }
-.succession-page .page-intro .hero-actions {
-  margin-top: 28px;
+/* Die drei Zusagen sind Sätze, keine Kennzahlen: Größe der Kartenüberschriften. */
+.succession-page .about-fact-value {
+  margin-top: 0;
+  font-size: var(--heading-card);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
+
 .succession-page .about-switch-copy p + p {
   margin-top: 18px;
 }

@@ -1,14 +1,9 @@
-/* Shared visual language for every page beneath the homepage. */
-body:not(.home-page) {
-  --width: 1240px;
-}
-
+/* Gemeinsame Gestaltung aller Seiten unterhalb der Startseite. Sie folgt der
+   Startseite: große Titel in Fraunces mit Gewicht 300, Fotos randlos und grün
+   getönt, Haarlinien statt Kästen, am Ende ein dunkelgrüner Abschluss vor dem
+   hellen Footer. Maße und Größen stehen am Anfang von pages.css. */
 body:not(.home-page) .site-header {
   background: #fff;
-}
-
-body:not(.home-page) .breadcrumbs a {
-  min-height: 44px;
 }
 
 body:not(.home-page) .energy-assumptions summary {
@@ -30,178 +25,162 @@ body:not(.home-page) .brand-sub {
   font-size: 8px;
 }
 
-/* Service pages use the same quiet, property-led entry as the homepage. */
+/* Titelbereich der Leistungsseiten: das Foto randlos über die ganze Breite
+   und grün getönt, darauf Brotkrumen und Titel; Einleitung und Schaltfläche
+   stehen darunter auf Weiß. Die Hülle .hero-content löst sich auf
+   (display: contents), damit ihre Kinder im Raster des Abschnitts stehen.
+   --edge ist der Rand, den sonst .wrap hält. Das Foto ist 60 Prozent der
+   Fensterhöhe hoch, höchstens 640 px; ist der Titel höher, wächst es mit.
+   Der sichtbare Ausschnitt folgt object-position am Bild. */
 .detail-page .detail-hero {
-  min-height: 0;
-  height: auto;
-  max-height: none;
+  --edge: max(var(--gutter), calc((100% - var(--width)) / 2));
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
-  align-items: stretch;
-  background: var(--wash);
+  grid-template-columns:
+    [full-start] var(--edge) [text-start] minmax(0, 1fr)
+    [side-start] auto [text-end] var(--edge) [full-end];
+  grid-template-rows: auto auto auto;
+  align-items: start;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  background: #fff;
   color: var(--ink);
-}
-
-.detail-page .detail-hero picture {
-  grid-area: 1 / 2;
-  display: block;
-  min-height: 470px;
-  order: 2;
-}
-
-.detail-page .detail-hero .hero-photo {
-  position: relative;
-  inset: auto;
-  width: 100%;
-  height: 100%;
-  min-height: 470px;
-  object-fit: cover;
-  object-position: center;
-  z-index: 0;
-}
-
-/* Ab Tablet-Breite hat der Titelbereich eine feste Höhe, unabhängig vom
-   Seitenverhältnis des Fotos: 60 Prozent der Fensterhöhe, höchstens 640 px.
-   Ist der Text höher, wächst der Bereich mit, das Foto füllt ihn. */
-@media (min-width: 801px) {
-  .detail-page .detail-hero {
-    min-height: min(60vh, 640px);
-  }
-
-  .detail-page .detail-hero picture {
-    position: relative;
-    width: 100%;
-    min-height: 0;
-  }
-
-  .detail-page .detail-hero .hero-photo {
-    position: absolute;
-    inset: 0;
-    min-height: 0;
-  }
 }
 
 .detail-page .detail-hero::after {
   display: none;
 }
 
-.detail-page .detail-hero .hero-content {
-  grid-area: 1 / 1;
-  width: auto;
-  max-width: none;
-  margin: 0;
-  align-self: center;
-  padding: 70px 48px 70px max(32px, calc((100vw - var(--width)) / 2));
-}
-
-.detail-page .detail-hero .breadcrumbs {
-  color: var(--muted);
-  margin-bottom: 24px;
-}
-
-.detail-page .detail-hero .breadcrumbs a {
-  color: var(--green);
-}
-
-.detail-page .detail-hero .eyebrow {
-  color: var(--green);
-}
-
-.detail-page .detail-hero h1 {
-  color: var(--green-dark);
-  max-width: 680px;
-}
-
-.detail-page .detail-hero p {
-  color: var(--muted);
-  max-width: 600px;
-  margin-top: 22px;
-}
-
-.detail-page .detail-hero .hero-actions {
-  margin-top: 28px;
-}
-
-.detail-page .detail-hero .hero-caption {
-  right: 16px;
-  bottom: 16px;
-  background: rgba(255, 255, 255, 0.9);
-  color: var(--muted);
-}
-
-.detail-page .detail-nav {
-  background: #fff;
-}
-
-.detail-page .detail-section {
-  padding-block: 54px;
-}
-
-.detail-page .detail-section h2 {
-  margin-bottom: 24px;
-}
-
-.detail-page .detail-cta {
-  background: #eef3ed;
-  color: var(--ink);
-  border-block: 1px solid var(--line);
-}
-
-.detail-page .detail-cta p {
-  color: var(--muted);
-}
-
-.detail-page .detail-cta .button-light {
-  background: var(--green);
-  border-color: var(--green);
-  color: #fff;
-}
-
-.detail-page .detail-cta .button-light:hover {
+.detail-page .detail-hero picture {
+  grid-column: full;
+  grid-row: 1 / 3;
+  align-self: stretch;
+  position: relative;
+  display: block;
+  min-height: clamp(360px, 60vh, 640px);
   background: var(--green-dark);
 }
 
-/* Catalog and editorial pages share the same generous, left-aligned rhythm. */
-body:not(.detail-page) .page-intro,
-body:not(.detail-page) .tenant-hero {
-  padding-block: 44px 38px;
-  background: #fff;
+.detail-page .detail-hero .hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
 }
 
-body:not(.detail-page) .page-intro h1,
-body:not(.detail-page) .tenant-hero h1 {
-  color: var(--green-dark);
+.detail-page .detail-hero picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* Oben ein festes Band für die Brotkrumen (auch zweizeilig), unten der
+     Verlauf unter dem Titel. */
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(16, 40, 31, 0.74) 0,
+      rgba(16, 40, 31, 0.5) 72px,
+      rgba(16, 40, 31, 0) 168px
+    ),
+    linear-gradient(
+      to top,
+      rgba(16, 40, 31, 0.9) 0%,
+      rgba(16, 40, 31, 0.6) 32%,
+      rgba(16, 40, 31, 0.14) 62%
+    );
 }
 
-.services-page .catalog-section {
-  padding-block: 46px 54px;
+.detail-page .detail-hero .hero-content {
+  display: contents;
 }
 
-.services-page .catalog-heading h2 {
-  color: var(--green-dark);
+.detail-page .detail-hero .breadcrumbs,
+.detail-page .detail-hero h1 {
+  grid-column: text;
+  position: relative;
+  z-index: 1;
+}
+
+.detail-page .detail-hero .breadcrumbs {
+  grid-row: 1;
+  margin: 0;
+  padding-top: 14px;
+  color: #ffffffd9;
+}
+
+.detail-page .detail-hero .breadcrumbs a {
+  color: #fff;
+  text-decoration-color: #ffffff80;
+}
+
+.detail-page .detail-hero h1 {
+  grid-row: 2;
+  align-self: end;
+  max-width: min(15em, 100% - 300px);
+  padding-block: 40px clamp(30px, 4vw, 56px);
+  color: #fff;
+  font-size: var(--heading-page);
+  line-height: 1.04;
+}
+
+.detail-page .detail-hero p {
+  grid-column: text-start / side-start;
+  grid-row: 3;
+  max-width: 680px;
+  margin: 0;
+  padding-block: clamp(30px, 3.4vw, 48px);
+  color: var(--muted);
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.detail-page .detail-hero .hero-actions {
+  grid-column: side-start / text-end;
+  grid-row: 3;
+  margin: 0;
+  padding: clamp(30px, 3.4vw, 48px) 0 0 64px;
+}
+
+/* Bildnachweis unten rechts auf dem Foto, auf Höhe der letzten Titelzeile. */
+.detail-page .detail-hero .hero-caption {
+  grid-column: text;
+  grid-row: 2;
+  align-self: end;
+  justify-self: end;
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  padding: 0 0 clamp(30px, 4vw, 56px);
+  background: none;
+  color: #ffffffcc;
+  font-size: var(--text-label);
+}
+
+.detail-page .detail-nav {
+  border-top: 1px solid var(--line);
 }
 
 .services-section-lead {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   align-items: end;
-  justify-content: space-between;
-  gap: 24px 48px;
-  margin-bottom: 34px;
-}
-
-.services-section-lead h2 {
-  margin-top: 8px;
-  font-size: 36px;
+  gap: 18px var(--page-gap);
+  margin-bottom: clamp(28px, 3vw, 44px);
 }
 
 .services-section-lead > p {
-  max-width: 470px;
+  max-width: 30em;
   color: var(--muted);
-  font-size: 15px;
 }
 
 .service-process-section {
-  background: #f7f8f5;
+  background: var(--paper);
+}
+
+.services-page .catalog-special-section {
+  background: none;
 }
 
 .services-page {
@@ -257,12 +236,17 @@ body:not(.detail-page) .tenant-hero h1 {
 .service-process-step h3 {
   margin-bottom: 10px;
   color: var(--green-dark);
-  font: 24px/1.2 var(--serif);
 }
 
 .service-process-step p {
   color: var(--muted);
-  font-size: 14px;
+}
+
+/* In den fünf schmalen Spalten steht der Text eine Stufe kleiner. */
+@media (min-width: 1001px) {
+  .service-process-step p {
+    font-size: var(--text-small);
+  }
 }
 
 .special-heading {
@@ -426,13 +410,14 @@ body:not(.detail-page) .tenant-hero h1 {
 .special-slide h3 {
   margin-bottom: 14px;
   color: var(--green-dark);
-  font: 34px/1.14 var(--serif);
+  font-size: var(--heading-section);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
 }
 
 .special-slide p {
   max-width: 500px;
   color: var(--muted);
-  font-size: 15px;
 }
 
 .special-slide .text-link {
@@ -622,17 +607,17 @@ body:not(.detail-page) .tenant-hero h1 {
   }
 }
 
+/* Überschrift links, Einleitung rechts unten, wie in den übrigen Abschnitten. */
 .development-heading {
-  max-width: 760px;
-  margin-bottom: 30px;
-}
-
-.development-heading h2 {
-  margin-top: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 18px var(--page-gap);
+  margin-bottom: clamp(28px, 3vw, 44px);
 }
 
 .development-heading p {
-  margin-top: 18px;
+  max-width: 30em;
 }
 
 .development-grid {
@@ -653,7 +638,6 @@ body:not(.detail-page) .tenant-hero h1 {
   min-height: 0;
   margin: 0 0 22px;
   overflow: hidden;
-  border: 1px solid var(--line);
   background: #e9eee8;
 }
 
@@ -708,13 +692,11 @@ body:not(.detail-page) .tenant-hero h1 {
 .development-card h3 {
   margin-block: 8px 12px;
   color: var(--green-dark);
-  font: 30px/1.15 var(--serif);
 }
 
 .development-card p {
   max-width: 560px;
   color: var(--muted);
-  font-size: 15px;
 }
 
 .development-card .text-link {
@@ -722,16 +704,14 @@ body:not(.detail-page) .tenant-hero h1 {
 }
 
 .services-page .catalog-primary .catalog-art {
-  background: #f3f6f1;
-  border: 1px solid var(--line);
+  background: var(--paper);
   min-height: 220px;
   padding: 12px;
   overflow: hidden;
 }
 
 .services-page .catalog-art {
-  background: #f3f6f1;
-  border: 1px solid var(--line);
+  background: var(--paper);
   min-height: 270px;
   padding: 12px;
   overflow: hidden;
@@ -748,9 +728,6 @@ body:not(.detail-page) .tenant-hero h1 {
   height: 280px;
 }
 
-.services-page .catalog-special-section {
-  background: #f1f4ee;
-}
 
 .services-page h1,
 .services-page h2,
@@ -761,26 +738,22 @@ body:not(.detail-page) .tenant-hero h1 {
   overflow-wrap: break-word;
 }
 
-.about-page .detail-section,
-.switch-page .detail-section {
-  padding-block: 54px;
-}
-
-.about-page .page-intro p,
-.switch-page .page-intro p {
-  max-width: 720px;
-}
-
 .about-page .about-facts {
-  background: #f7f8f5;
+  background: var(--paper);
 }
 
-.portal-page main > .section {
-  padding-block: 64px;
+/* Muster-Update der Reporting-Seite: Haarlinie statt Schatten. */
+body:not(.home-page) .report {
+  box-shadow: none;
+}
+
+.report .sample,
+.report .status {
+  font-size: var(--text-label);
 }
 
 .tenant-main {
-  padding-block: 54px;
+  padding-block: var(--section-space);
 }
 
 .tenant-main .contact-copy,
@@ -788,11 +761,59 @@ body:not(.detail-page) .tenant-hero h1 {
   min-width: 0;
 }
 
+.tenant-guidance p,
+.tenant-main .form-explanation {
+  font-size: var(--text-small);
+}
+
+/* Formulare in den Größen der Startseite: Beschriftung 14 px, Eingaben 17 px,
+   das Auswahlfeld mit eigenem Pfeil. */
+body:not(.home-page) .field,
+body:not(.home-page) .optional,
+body:not(.home-page) .privacy-note {
+  font-size: var(--text-small);
+}
+
+body:not(.home-page) .field input,
+body:not(.home-page) .field select,
+body:not(.home-page) .field textarea {
+  min-height: 52px;
+  padding: 12px 14px;
+  font-size: var(--text-lead);
+}
+
+body:not(.home-page) .field textarea {
+  min-height: 128px;
+}
+
+body:not(.home-page) .field select {
+  appearance: none;
+  padding-right: 44px;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23254b3e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 14px center / 18px;
+}
+
+body:not(.home-page) .field select:required:invalid {
+  color: #778277;
+}
+
+body:not(.home-page) .field select option {
+  color: var(--ink);
+}
+
+.tenant-main .form-heading {
+  font-size: var(--heading-card);
+  color: var(--green-dark);
+}
+
+/* Hinweis für dringende Fälle: wie die Statuszeile der Formulare, mit grüner
+   Linie links statt Kasten in der Akzentfarbe. */
 .tenant-emergency {
   margin-top: 28px;
   padding: 18px 20px;
-  border: 1px solid var(--accent);
-  background: #f8f1ef;
+  background: var(--wash);
+  border-left: 3px solid var(--green);
 }
 
 .tenant-emergency strong,
@@ -802,11 +823,7 @@ body:not(.detail-page) .tenant-hero h1 {
 
 .tenant-emergency p {
   margin-top: 4px;
-  font-size: 13px;
-}
-
-.legal-copy {
-  padding-block: 42px 72px;
+  font-size: var(--text-small);
 }
 
 .legal-copy .legal-warning {
@@ -837,12 +854,9 @@ body:not(.detail-page) .tenant-hero h1 {
 }
 
 @media (max-width: 800px) {
-  .services-section-lead {
-    display: block;
-  }
-
-  .services-section-lead > p {
-    margin-top: 14px;
+  .services-section-lead,
+  .development-heading {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .service-process {
@@ -907,55 +921,47 @@ body:not(.detail-page) .tenant-hero h1 {
     font-size: 6px;
   }
 
+  /* Schmal: Foto mit Titel, darunter Bildnachweis, Einleitung und
+     Schaltfläche in voller Breite. */
   .detail-page .detail-hero {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .detail-page .detail-hero .hero-content {
-    order: 1;
-    padding: 38px var(--gutter) 34px;
+    grid-template-rows: auto auto auto auto auto;
   }
 
   .detail-page .detail-hero picture {
-    order: 2;
-    min-height: 250px;
+    min-height: clamp(280px, 46vh, 420px);
   }
 
-  .detail-page .detail-hero .hero-photo {
-    min-height: 250px;
-    max-height: 310px;
+  .detail-page .detail-hero h1 {
+    max-width: none;
+    padding-block: 28px 26px;
   }
 
   .detail-page .detail-hero .hero-caption {
-    bottom: 12px;
-    right: 12px;
+    grid-row: 3;
+    justify-self: start;
+    padding: 10px 0 0;
+    color: var(--muted);
   }
 
-  .detail-page .detail-cta .wrap {
-    padding-block: 0;
+  .detail-page .detail-hero p {
+    grid-column: text;
+    grid-row: 4;
+    padding-block: 22px 0;
+  }
+
+  .detail-page .detail-hero .hero-actions {
+    grid-column: text;
+    grid-row: 5;
+    padding: 22px 0 30px;
+  }
+
+  .detail-page .detail-hero .hero-actions .button {
+    width: 100%;
+    justify-content: space-between;
   }
 }
 
 @media (max-width: 560px) {
-  .detail-page .detail-hero h1 {
-    font-size: 36px;
-  }
-
-  .detail-page .detail-section,
-  .about-page .detail-section,
-  .switch-page .detail-section {
-    padding-block: 42px;
-  }
-
-  .services-page .catalog-section {
-    padding-block: 36px 44px;
-  }
-
-  .services-section-lead h2 {
-    font-size: 30px;
-  }
-
   .service-process {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -990,10 +996,6 @@ body:not(.detail-page) .tenant-hero h1 {
   .services-page .catalog-art svg,
   .services-page .catalog-primary .catalog-art svg {
     height: 250px;
-  }
-
-  .tenant-main {
-    padding-block: 42px;
   }
 }
 

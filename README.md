@@ -19,6 +19,7 @@ python _tools/build.py            # Menü, Kopf-Block, Versionen, Brotkrumen-Dat
 python _tools/build.py --check    # schreibt nichts, meldet Veraltetes
 node --test tests/*.test.cjs
 node _tools/linkcheck.cjs
+python _tools/stadt.py            # nur nach Änderungen an der Stadtansicht des Footers, danach build.py
 ```
 
 Nach jeder Änderung an HTML, CSS, JS, SVG, Icons oder Manifest `build.py` laufen lassen, und zwar vor dem Commit. Einzelheiten stehen in `_tools/LIESMICH.md`. Der Ordner `_tools/` beginnt mit einem Unterstrich und wird deshalb nicht veröffentlicht; dasselbe gilt für `_illus/`. Die Datei `_config.yml` hält außerdem `README.md`, `PLATZHALTER.md`, `RECHTSSICHERHEIT.md` und `tests/` von der Website fern. Es gibt bewusst kein `.nojekyll`.
@@ -27,7 +28,7 @@ Weitere Helfer in `_tools/`: `varianten.py` (WebP-Varianten der Fotos aus den gr
 
 ## Aufbau
 
-- `index.html` und `en.html`: reduzierte Startseiten mit interaktivem Haus, drei Verwaltungsformen, kurzem Wechselhinweis und Kontaktbereich. Der Anfrage-Knopf wechselt mit der Auswahl und führt zum Fragebogen. Das kurze Kontaktformular im Kontaktbereich ist fest sichtbar. Bestehende Abschnittsanker bleiben erreichbar.
+- `index.html` und `en.html`: Startseiten. Oben ein Titelbild über die ganze Fensterfläche mit Überschrift, kurzem Text und Anfrage-Knopf; darunter das interaktive Haus mit den drei Verwaltungsformen, ein kurzer Wechselhinweis und der Kontaktbereich. Beim ersten Aufruf läuft ein kurzer Auftakt mit der Bildmarke (reines CSS, unter einer Sekunde bis zum Bild); er entfällt bei reduzierter Bewegung und beim Wechsel von einer anderen Seite der Website (ein kleines Skript am Anfang von `<body>` liest dafür nur `document.referrer`, es wird nichts gespeichert). Über dem Titelbild ist die Kopfzeile durchsichtig (Klasse `is-clear`, gesetzt von `site.js`); ohne JavaScript bleibt sie weiß. Der Rahmen `.hero-media` ist für einen späteren Hintergrundfilm vorbereitet: ein `<video>` darin liegt über dem Standbild. Der Anfrage-Knopf wechselt mit der Auswahl und führt zum Fragebogen. Das kurze Kontaktformular im Kontaktbereich ist fest sichtbar. Bestehende Abschnittsanker bleiben erreichbar.
 - `assets/home.css`: ausschließlich für die beiden Startseiten. Native Radiofelder steuern über CSS `:has()` die Gebäudehervorhebung und den zugehörigen Kurztext auch ohne JavaScript. Bei reduzierter Bewegung wechseln die Farben unmittelbar. Ohne `:has()` bleiben alle Leistungstexte und Links sichtbar.
 - `anfrage.html` und `en-enquiry.html`: Fragebogen in bis zu sieben Schritten (`assets/enquiry.js`, `assets/enquiry.css`). Eine Vorauswahl kommt über `?type=` (weg, miethaus, wohnung, zinshaus, sanierung, baubetreuung, reporting, wechsel). Alle Karten zeigen gerenderte Bilder: Häuser aus dem Modell der Startseite, dazu Figuren, Papiere, Schlüssel, Kalender und Berlin-Karten im selben Licht. Ohne JavaScript zeigt die Seite einen Hinweis und den direkten Weg per E-Mail.
 - `leistungen.html` und `en-services.html`: Leistungsübersicht. Oben die drei Verwaltungsarten (Abschnitt `#verwaltung`), dann fünf Wegmarken der Zusammenarbeit, eine Slideshow mit vier besonderen Anforderungen (zwei Folien führen zu Abschnitten der Zinshaus-Seite), beides mit gerenderten Häusern, Sanierung und Baubetreuung mit Fotos, am Ende ein Anfrage-Knopf.
@@ -43,6 +44,7 @@ Weitere Helfer in `_tools/`: `varianten.py` (WebP-Varianten der Fotos aus den gr
 - `reporting.html` und `en-reporting.html`: Eigentümer-Update und animierte Reporting-Illustration, ausschließlich Beispieldaten.
 - `sanierung.html` und `en-renovation.html`: energetische Sanierung mit dem interaktiven Rechenbeispiel (`assets/energy-model.js`, `assets/experience.js`).
 - `baubetreuung.html` und `en-construction-support.html`: Baubetreuung.
+- Footer aller Seiten: helle Fläche mit Bildmarke, Anschrift, Telefon, E-Mail, IHK-Siegel und drei Linkspalten, darunter die gezeichnete Berliner Stadtansicht `assets/footer-berlin.svg`. Die Zeichnung ist eine eigene, frei erfundene Ansicht und entsteht vollständig aus `_tools/stadt.py`; der Footer-Block wurde mit `_tools/einmal/fussbereich.py` eingesetzt (wiederholbar, erhält je Seite den Bildnachweis). Die Stile stehen in `site.css`.
 - `assets/site.css` und `assets/site.js`: gemeinsame Gestaltung und Interaktionen. `assets/pages.css`: Layout der Unterseiten. `assets/refined-pages.css`: visuelle Verfeinerung der Unterseiten, wird nach `pages.css` geladen.
 - `assets/draft.js`: gemeinsames Modul für alle E-Mail-Entwürfe (Fragebogen, Kurzformular, Mieterformular) und für die Vorauswahl über `?type=`.
 - `assets/services.js`: Slideshow der Leistungsseiten mit Pfeiltasten, Touch-Gesten und inaktiven Folien außerhalb der Tab-Reihenfolge. Kein automatisches Weiterblättern.
@@ -87,7 +89,7 @@ python _tools/build.py --check
 
 Zusätzlich vor Veröffentlichung: Seiten auf Desktop und Mobil ansehen (`node _tools/mobile-audit.cjs`), Sprachwechsel und Entwürfe ausprobieren. Offene Unternehmensangaben stehen in `PLATZHALTER.md`.
 
-Startseite: alle drei Verwaltungsformen per Klick und Pfeiltasten prüfen. WEG hebt Gemeinschaftseigentum hervor, Miethaus beleuchtet alle Fenster, Sondereigentum markiert eine Wohnung. Bildunterschrift, Leistungstext und Anfrage-Knopf müssen zur Auswahl passen. Bei 320, 390, 768, 1280 und 1600 Pixeln auf Überläufe, vollständige Hausdarstellung und unveränderte Höhe beim Wechsel achten.
+Startseite: Titelbild bei 390, 768, 1440 und 1920 Pixeln ansehen, den Auftakt einmal mit und einmal ohne reduzierte Bewegung laden und prüfen, dass die Kopfzeile nach dem Titelbild weiß wird. Dann alle drei Verwaltungsformen per Klick und Pfeiltasten prüfen. WEG hebt Gemeinschaftseigentum hervor, Miethaus beleuchtet alle Fenster, Sondereigentum markiert eine Wohnung. Bildunterschrift, Leistungstext und Anfrage-Knopf müssen zur Auswahl passen. Bei 320, 390, 768, 1280 und 1600 Pixeln auf Überläufe, vollständige Hausdarstellung und unveränderte Höhe beim Wechsel achten.
 
 Für die Leistungsübersicht außerdem alle Detailziele je Sprache und den Rückweg über die Brotkrumennavigation prüfen. Die Slideshow per Pfeilen, Punkten, Tastatur und Wischgeste bedienen; auch schnelle Wechsel sowie reduzierte Bewegung prüfen. Ohne JavaScript stehen alle vier Anforderungen untereinander mit erreichbaren Links.
 
@@ -100,6 +102,8 @@ Keine Energieberatung, Wirtschaftlichkeitsrechnung oder Einspargarantie. Investi
 ## Bilder
 
 Die Startseite zeigt ein eigens erstelltes, gerendertes Hausmodell (`assets/haus-*.webp`), kein behauptetes Referenzobjekt. Es liegt in vier Bildern übereinander: das blasse Haus, das Haus in Sonne und Farbe, die erleuchteten Fenster und die einzelne Wohnung; die Auswahl der Verwaltungsart schaltet sie rein über CSS. Die Bilder und der Block in `index.html`, `en.html` und `home.css` entstehen mit `_tools/einmal/haus3d.py` aus Renderings, die nicht im Repository liegen. Dasselbe Modell steht in weiteren Formen und Fassadenfarben (`assets/bau-*.webp`: einzelnes Haus, Haus mit Seitenflügel, Vorder- und Hinterhaus, große Anlage, drei Häuser, Haus mit Gerüst) im Fragebogen und auf den Leistungsseiten; dort setzt `_tools/einmal/haeuser3d.py` sie ein. Dasselbe Werkzeug setzt die übrigen Karten des Fragebogens (`assets/karte-*.webp`) aus dem Haus und gerenderten Requisiten zusammen: Figuren, Papiere, Schlüssel, Kalender, Berlin-Karten. Personenfotos gibt es auf der Website nicht.
+
+Das Titelbild der Startseite nutzt das Foto der Miethaus-Seite (`miethaus-jugendstil-bleibtreustrasse`); der sichtbare Nachweis steht im Footer der Startseiten. Ein eigener Querformat-Zuschnitt aus dem großen Original wäre leichter als die vorhandene Variante.
 
 Die Stadtansicht der Oderberger Straße dient nur noch als Vorschaubild für geteilte Links. Quelle: [Franz Richter / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Oderberger_Stra%C3%9Fe_1941.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), vorhandener Ausschnitt. Der sichtbare Nachweis steht im Footer der Zinshaus-Seiten. Quellen und Lizenzen der weiteren Bilder sind auf den jeweiligen Unterseiten dokumentiert.
 

@@ -79,23 +79,11 @@
         for (const entry of entries)
           header.classList.toggle("is-clear", entry.isIntersecting);
       },
-      { rootMargin: `-${header.offsetHeight}px 0px 0px 0px`, threshold: 0 },
+      // Solid again a little before the picture ends, so anchors that stop
+      // just below it (scroll-padding) never show a clear header on white.
+      { rootMargin: `-${header.offsetHeight + 120}px 0px 0px 0px`, threshold: 0 },
     ).observe(hero);
   }
-  // Start page: the picture switch in the hero and the property choice below
-  // show the same selection. Setting .checked moves no focus and scrolls nothing.
-  for (const input of document.querySelectorAll(
-    '[name="hero-media"], [name="property"]',
-  )) {
-    input.addEventListener("change", () => {
-      const twin = input.name === "property" ? "hero-media" : "property";
-      const other = document.querySelector(
-        `[name="${twin}"][value="${input.value}"]`,
-      );
-      if (other) other.checked = true;
-    });
-  }
-
   // Desktop: the floating tenant pill steps back while the contact form is
   // in view, so it never sits on top of input fields.
   const dock = document.querySelector(".tenant-dock");

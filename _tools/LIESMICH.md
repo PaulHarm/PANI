@@ -81,8 +81,9 @@ Sie brauchen einen lokalen Server, zum Beispiel `python -m http.server 8765 --bi
 
 Die Bedienung steht jeweils im Kopf der Datei.
 
+- `stadt.py`: zeichnet die Berliner Stadtansicht des Footers (`assets/footer-berlin.svg`) aus festen Zufallszahlen; `--check` meldet eine veraltete Datei. Danach `build.py`, damit die Version stimmt.
 - `varianten.py`: erzeugt aus einem großen Originalfoto die WebP-Varianten und das Rückfall-JPEG in `assets/`.
 - `bilder.py`: legt das kleine IHK-Siegel an und überschreibt nichts.
 - `css_tot.py`: findet CSS-Regeln ohne Treffer; mit `--apply` löscht es sie.
 - `shots.cjs` und `shotdiff.py`: nehmen alle Seiten gegen zwei Server auf und vergleichen die Bilder Pixel für Pixel.
-- `einmal/`: Skripte für einmalige Umstellungen. Sie bleiben zum Nachlesen im Repository.
+- `einmal/`: Skripte für einmalige Umstellungen, darunter `fussbereich.py` (Footer-Block aller Seiten). Sie bleiben zum Nachlesen im Repository.

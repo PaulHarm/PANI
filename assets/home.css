@@ -77,24 +77,15 @@ html.no-intro {
   inset: 0;
   z-index: -1;
 }
-.hero-media img {
+/* Ein Standbild. Kommt später ein Film dazu, liegt er als <video> im selben
+   Rahmen über dem Bild; das Bild bleibt Rückfall und Startbild. */
+.hero-media :is(img, video) {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.9s ease;
-}
-.hero-media img[data-media="weg"] {
-  opacity: 1;
-  object-position: 28% 34%;
-}
-.hero-media img[data-media="miethaus"] {
   object-position: 50% 22%;
-}
-.hero-media img[data-media="wohnung"] {
-  object-position: 50% 58%;
 }
 .hero-media::after {
   content: "";
@@ -113,7 +104,8 @@ html.no-intro {
   grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
   column-gap: 64px;
   align-items: end;
-  padding-top: calc(var(--header-height) + 48px);
+  /* unten bleibt die Höhe der schwebenden Mieter-Pille frei */
+  padding-block: calc(var(--header-height) + 48px) 104px;
 }
 .home-hero h1 {
   font-size: clamp(2.75rem, 6vw, 7rem);
@@ -145,66 +137,27 @@ html.no-intro {
 .hero-side .button {
   margin-top: 26px;
 }
-.hero-foot {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  min-height: 108px;
-  margin-top: 44px;
-  border-top: 1px solid #ffffff42;
-}
-.hero-switch {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 14px;
-}
-.hero-switch-label {
-  margin-right: 14px;
-  color: #ffffffa6;
-}
-.hero-switch label {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 14px;
-  border-radius: 999px;
-  color: #ffffffcc;
-  cursor: pointer;
-  transition:
-    background 0.25s ease,
-    color 0.25s ease;
-}
-.hero-switch input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-.hero-switch label:hover {
-  color: #fff;
-}
-.hero-switch label:has(input:checked) {
-  background: #fff;
-  color: var(--green-dark);
-}
-.hero-switch label:has(input:focus-visible) {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
-}
-@supports selector(:has(*)) {
-  .home-hero:has([value="miethaus"]:checked) img[data-media="miethaus"],
-  .home-hero:has([value="wohnung"]:checked) img[data-media="wohnung"] {
-    opacity: 1;
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: calc(var(--header-height) + 32px) 104px;
+  }
+  .home-hero h1 {
+    font-size: clamp(2.5rem, 9vw, 5rem);
+  }
+  .hero-side {
+    max-width: 460px;
+    margin-top: 22px;
+    padding-bottom: 0;
   }
 }
-@supports not selector(:has(*)) {
-  .hero-switch {
-    display: none;
+@media (max-width: 800px) {
+  .home-hero {
+    /* die Mieterleiste am unteren Rand bleibt frei */
+    min-height: calc(100svh - 59px - env(safe-area-inset-bottom, 0px));
+  }
+  .hero-inner {
+    padding-bottom: 40px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -223,12 +176,8 @@ html.no-intro {
   .hero-line:nth-child(3) > span {
     animation-delay: calc(var(--hero-start) + 0.18s);
   }
-  .hero-side,
-  .hero-foot {
+  .hero-side {
     animation: hero-ein 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--hero-start) + 0.4s) backwards;
-  }
-  .hero-foot {
-    animation-delay: calc(var(--hero-start) + 0.55s);
   }
   .hero-media {
     animation: hero-bild 2.2s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--hero-start) - 0.35s) backwards;
@@ -266,19 +215,49 @@ html.no-intro {
     transform: scale(1.07);
   }
 }
-.home-properties {
+/* Unterhalb des Titelbilds: drei Abschnitte in derselben Sprache wie Titelbild
+   und Footer. Vier Schriftgrößen: Abschnittstitel, Zwischentitel in Fraunces,
+   Text mit 17 px, Bedienung und Beiwerk mit 14 px. Haarlinien statt Flächen. */
+.home-properties,
+.home-switch,
+.home-contact {
+  --home-pad: clamp(72px, 9vw, 144px);
+  --home-gap: clamp(32px, 4.5vw, 64px);
   position: relative;
-  padding: 56px 0 28px;
 }
+.home-properties h2,
+.home-switch h2,
+.home-contact h2 {
+  font-size: clamp(2.125rem, 1.2rem + 3vw, 3.75rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+/* Papierton des Footers: Die hellen Abschnitte und die Stadtzeichnung am
+   Seitenende liegen auf derselben Fläche. */
+.home-properties {
+  padding-block: var(--home-pad);
+  background: #f7f8f5;
+}
+/* Links Frage, Auswahl und Anfrage, rechts das Haus mit dem größeren Anteil.
+   Die Spalte der Bedienung löst sich auf (display: contents), damit Titel,
+   Auswahl, Text und Haus in jeder Breite frei im Raster stehen. */
 .property-explorer {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(340px, 1fr);
-  gap: 32px;
-  align-items: center;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto 1fr auto auto;
+  column-gap: var(--home-gap);
+}
+.property-controls {
+  display: contents;
+}
+.property-controls h2 {
+  grid-area: 1 / 1;
 }
 .property-figure {
-  min-width: 0;
+  grid-area: 1 / 2 / -1 / 3;
   align-self: center;
+  min-width: 0;
 }
 .property-house {
   /* Gerendertes 3D-Haus, vier Bilder aus derselben Kamera, übereinander gelegt:
@@ -314,24 +293,21 @@ html.no-intro {
 }
 .property-caption {
   min-height: 24px;
+  margin-top: 4px;
   text-align: center;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
 }
-.property-controls {
-  min-width: 0;
-  width: 100%;
-  max-width: 470px;
-  justify-self: center;
-  padding: 0;
-}
-.property-controls h2 {
-  font-size: 30px;
-  margin-bottom: 20px;
+/* Das Haus bekommt Raum: so hoch, wie Spalte und Fenster es zulassen. Am
+   Sprungziel #leistungen steht es ganz im Fenster, über der Mieterservice-Pille. */
+.property-figure .property-house {
+  max-height: clamp(380px, calc(100svh - 310px), 680px);
 }
 .property-options {
+  grid-area: 2 / 1;
+  align-self: end;
   border: 0;
-  margin: 0;
+  margin: clamp(36px, 4vw, 56px) 0 0;
   padding: 0;
   min-width: 0;
 }
@@ -345,35 +321,30 @@ html.no-intro {
   clip-path: inset(50%);
 }
 .property-choice {
+  position: relative;
   display: grid;
-  grid-template-columns: 20px 1fr;
+  grid-template-columns: 20px minmax(0, 1fr);
   align-items: center;
-  column-gap: 16px;
-  min-height: 72px;
-  padding: 11px 17px;
+  column-gap: 20px;
+  min-height: 88px;
+  padding: 16px 0;
   border-bottom: 1px solid var(--line);
   cursor: pointer;
-  transition: background 0.2s ease;
 }
 .property-choice:first-of-type {
   border-top: 1px solid var(--line);
 }
-.property-choice:hover {
-  background: #f4f6f2;
-}
-.property-choice:has(input:checked) {
-  background: #edf2eb;
-}
 .property-choice input {
   appearance: none;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   border: 1.5px solid #8b9b90;
   border-radius: 50%;
   margin: 0;
   display: grid;
   place-items: center;
   cursor: pointer;
+  transition: border-color 0.2s ease;
 }
 .property-choice input::after {
   content: "";
@@ -381,6 +352,7 @@ html.no-intro {
   height: 8px;
   border-radius: 50%;
   background: transparent;
+  transition: background 0.2s ease;
 }
 .property-choice input:checked {
   border-color: var(--green);
@@ -388,35 +360,68 @@ html.no-intro {
 .property-choice input:checked::after {
   background: var(--green);
 }
+/* Die gewählte Verwaltungsart steht in dunklem Grün, die anderen treten zurück. */
 .property-choice strong {
   display: block;
-  font-weight: 500;
+  font: 300 28px/1.15 var(--serif);
+  letter-spacing: -0.01em;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+.property-choice:hover strong {
   color: var(--ink);
-  font-size: 17px;
+}
+.property-choice input:checked + span strong {
+  color: var(--green-dark);
 }
 .property-choice small {
   display: block;
+  margin-top: 4px;
   color: var(--muted);
-  font-size: 13px;
-}
-.property-info {
-  margin-top: 18px;
-  min-height: 100px;
-}
-.property-info p {
-  font-size: 15px;
-}
-.property-info .text-link {
-  color: var(--green);
-  margin-top: 5px;
-}
-.property-all {
-  color: var(--muted);
-  border-top: 1px solid var(--line);
-  padding-top: 10px;
+  font-size: 14px;
+  line-height: 1.4;
 }
 .property-short-name {
   display: none;
+}
+.property-info {
+  grid-area: 3 / 1;
+  margin-top: 28px;
+}
+/* Die Schaltfläche steht am unteren Rand ihres Textes. Weil alle drei Texte in
+   derselben Zelle liegen, bleibt sie beim Wechsel an ihrem Platz. */
+.property-info [data-scope] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.property-info p {
+  max-width: 30em;
+  margin-bottom: 24px;
+  font-size: 17px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+/* Einstieg in den Anfrage-Fragebogen, gesetzt wie die Schaltfläche im Titelbild */
+.property-info .property-cta {
+  margin-top: auto;
+  text-align: left;
+}
+/* Ohne :has stehen alle drei Texte untereinander und brauchen Abstand. */
+@supports not selector(:has(*)) {
+  .property-info [data-scope] + [data-scope] {
+    margin-top: 32px;
+  }
+}
+.property-info .property-cta .icon {
+  flex-shrink: 0;
+}
+.property-all {
+  grid-area: 4 / 1;
+  margin-top: 10px;
+}
+.property-all .text-link {
+  color: var(--green);
 }
 /* Native radios drive both the illustration and the matching text, without JavaScript. */
 @supports selector(:has(*)) {
@@ -502,56 +507,85 @@ html.no-intro {
     }
   }
 }
+/* Wechsel: das dunkle Grün des Titelbilds als zweiter, ruhiger Akzent.
+   Aussage links, Text und Link rechts auf einer Schriftlinie. */
 .home-switch {
-  position: relative;
-  padding-block: 36px;
-  background: #f1f4ee;
-  border-block: 1px solid var(--line);
+  padding-block: clamp(64px, 8vw, 128px);
+  background: var(--green-dark);
+  color: #fff;
 }
 .home-switch .wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: var(--home-gap);
+  align-items: baseline;
 }
-.home-switch h2,
-.home-contact h2 {
-  font-size: 30px;
+.home-switch h2 {
+  color: #fff;
 }
 .home-switch p {
-  margin-top: 10px;
-  font-size: 15px;
+  max-width: 30em;
+  color: #ffffffe6;
+  font-size: 17px;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 .home-switch .text-link {
-  flex: none;
+  margin-top: 14px;
+  color: #fff;
+  text-decoration-color: #ffffff66;
 }
+.home-switch .text-link:hover {
+  color: #fff;
+  text-decoration-color: currentColor;
+}
+/* Kontakt: links Einladung und Kontaktzeilen, rechts Fragebogen-Hinweis und
+   Formular. Die Fläche läuft ohne Bruch in den Footer. */
 .home-contact {
-  padding-block: 42px;
+  padding-block: var(--home-pad) clamp(64px, 7vw, 112px);
+  background: #f7f8f5;
+}
+.home-contact > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto 1fr;
+  column-gap: var(--home-gap);
 }
 .home-contact-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  grid-area: 1 / 1 / -1 / 2;
+  min-width: 0;
 }
 .home-contact-row p {
-  margin-top: 10px;
-  font-size: 15px;
+  margin-top: 20px;
+  font-size: 17px;
+  line-height: 1.55;
 }
 .home-contact-links {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
+  display: grid;
+  margin-top: clamp(32px, 4vw, 56px);
+  border-top: 1px solid var(--line);
 }
 .home-contact-links a {
-  color: var(--green);
-  font-size: 18px;
+  gap: 18px;
+  min-height: 72px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--green-dark);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
 }
-.home-contact-links .home-contact-detail {
-  font-size: 15px;
-  line-height: 1.35;
+.home-contact-links a:hover {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  text-decoration-color: #9db3a4;
+}
+.home-contact-links .icon {
+  color: var(--green);
 }
 .home-contact-detail > span {
   display: flex;
@@ -559,116 +593,174 @@ html.no-intro {
 }
 .home-contact-label {
   color: var(--muted);
-  font-size: 12px;
-  font-weight: 400;
+  font-size: 14px;
+}
+/* Der schnellere Weg zuerst: Text links, Link rechts, darunter eine Haarlinie. */
+.home-enquiry-alt {
+  grid-area: 1 / 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.home-enquiry-alt .text-link {
+  flex: none;
+  color: var(--green);
 }
 .home-enquiry {
-  margin-top: 22px;
-  border-top: 1px solid var(--line);
-}
-.home-enquiry summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  cursor: pointer;
-  list-style: none;
-  padding: 16px 0;
-  color: var(--green);
-  font-size: 14px;
-  font-weight: 500;
-}
-.home-enquiry summary::-webkit-details-marker {
-  display: none;
-}
-.home-enquiry[open] summary .icon {
-  transform: rotate(180deg);
+  grid-area: 2 / 2;
+  min-width: 0;
+  padding-top: 36px;
 }
 .home-enquiry-title {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 16px 0 0;
-  color: var(--green);
-  font: 500 14px/1.4 var(--sans);
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--green-dark);
 }
 .home-enquiry .contact-form {
-  max-width: 760px;
-  margin: 18px auto 0;
+  margin-top: 12px;
 }
 .home-enquiry .form-explanation {
+  max-width: 44em;
+  margin-bottom: 28px;
   font-size: 14px;
-  margin-bottom: 22px;
 }
-.home-page .tenant-dock.is-tucked {
-  visibility: visible;
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
+/* Formular in den Größen der Seite: Beschriftung 14 px, Eingaben 17 px. */
+.home-enquiry .field,
+.home-enquiry .optional,
+.home-enquiry .privacy-note {
+  font-size: 14px;
+}
+.home-enquiry .field input,
+.home-enquiry .field select,
+.home-enquiry .field textarea {
+  min-height: 52px;
+  padding: 12px 14px;
+  font-size: 17px;
+}
+.home-enquiry .field textarea {
+  min-height: 128px;
+}
+/* Auswahlfeld wie die übrigen Felder: eigener Pfeil, leere Auswahl in der Farbe
+   der Platzhalter. */
+.home-enquiry .field select {
+  appearance: none;
+  padding-right: 44px;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23254b3e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 14px center / 18px;
+}
+.home-enquiry .field select:required:invalid {
+  color: #778277;
+}
+.home-enquiry .field select option {
+  color: var(--ink);
+}
+/* Der vorbereitete Entwurf hebt sich wie die Felder weiß vom Papierton ab. */
+.home-enquiry .form-status:not(:empty) {
+  background: #fff;
+}
+.home-enquiry .form-bottom {
+  margin-top: 24px;
+}
+.home-enquiry .privacy-note {
+  max-width: 40em;
+  line-height: 1.6;
+}
+.home-enquiry noscript p {
+  margin-top: 12px;
+  font-size: 17px;
+}
+.home-enquiry noscript a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 @media (min-width: 801px) {
   .home-page .tenant-dock-inner {
     width: auto;
   }
-  .home-enquiry .contact-form {
-    padding-bottom: 76px;
-    margin-right: 284px;
-  }
-  .home-enquiry-title {
-    margin-right: 284px;
-  }
 }
-@media (min-width: 1600px) {
+/* Flache Fenster, etwa kleine Laptops: enger gesetzt, damit Auswahl, Text und
+   Anfrage am Sprungziel ohne Scrollen neben dem Haus stehen. */
+@media (min-width: 861px) and (max-height: 820px) {
   .home-properties {
-    padding-top: 20px;
+    --home-pad: 88px;
   }
-}
-@media (min-width: 1001px) and (min-height: 850px) {
-  .property-house {
-    max-height: 510px;
-  }
-  .home-properties {
-    padding-block: 24px 40px;
-  }
-}
-@media (max-width: 1000px) {
-  .home-properties {
-    padding-top: 30px;
-  }
-  .property-explorer {
-    grid-template-columns: minmax(0, 1.1fr) minmax(300px, 1fr);
-    gap: 20px;
-  }
-  .property-controls h2 {
-    font-size: 28px;
-  }
-  .property-choice {
-    padding-inline: 13px;
-  }
-  .home-switch .wrap {
-    align-items: flex-start;
-  }
-}
-@media (max-width: 700px) {
-  .property-controls {
-    display: contents;
-  }
-  .property-controls h2 {
-    order: 1;
-    margin: 30px 0 4px;
+  .home-properties h2,
+  .home-switch h2,
+  .home-contact h2 {
+    font-size: clamp(2.125rem, 1.2rem + 2.2vw, 3rem);
   }
   .property-options {
-    order: 2;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 32px;
+  }
+  .property-choice {
+    min-height: 72px;
+    padding-block: 10px;
+  }
+}
+/* Mittlere Breiten: kleinere Zwischentitel, der Hinweis zum Fragebogen bricht um. */
+@media (max-width: 1000px) {
+  .property-choice strong,
+  .home-enquiry-title {
+    font-size: 24px;
+  }
+  .home-enquiry-alt {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 16px;
+  }
+}
+/* Ab hier stehen Haus und Kontakt nicht mehr nebeneinander: Titel, Auswahl als
+   Reiter, das Haus in voller Breite, darunter Text und Anfrage. */
+@media (max-width: 860px) {
+  .property-explorer,
+  .home-contact > .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .property-controls h2 {
+    grid-area: 1 / 1;
+  }
+  .property-options {
+    grid-area: 2 / 1;
+    display: flex;
+    gap: 0 32px;
+    margin-top: 24px;
+    border-bottom: 1px solid var(--line);
   }
   .property-figure {
-    order: 3;
+    grid-area: 3 / 1;
+    width: min(100%, 600px);
+    margin: 24px auto 0;
   }
   .property-info {
-    order: 4;
+    grid-area: 4 / 1;
+    margin-top: 16px;
   }
   .property-all {
-    order: 5;
+    grid-area: 5 / 1;
+  }
+  .property-choice {
+    display: flex;
+    min-height: 56px;
+    padding: 0;
+    border: 0;
+  }
+  .property-choice:first-of-type {
+    border-top: 0;
+  }
+  .property-choice strong,
+  .home-enquiry-title {
+    font-size: 22px;
   }
   .property-short-name {
     display: inline;
@@ -677,106 +769,110 @@ html.no-intro {
   .property-choice small {
     display: none;
   }
-  .home-hero {
-    /* die Mieterleiste am unteren Rand bleibt frei */
-    min-height: calc(100svh - 59px - env(safe-area-inset-bottom, 0px));
+  .property-choice input {
+    flex: none;
+    margin-right: 10px;
   }
-  .hero-inner {
-    grid-template-columns: minmax(0, 1fr);
-    padding-top: calc(var(--header-height) + 32px);
+  .home-switch .wrap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
+  .home-contact-row,
+  .home-enquiry-alt,
+  .home-enquiry {
+    grid-area: auto;
+  }
+  .home-contact-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--home-gap);
+    align-items: start;
+  }
+  .home-contact-links {
+    margin-top: 0;
+  }
+  .home-enquiry-alt {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 40px;
+    padding-bottom: 28px;
+  }
+  /* Reiter statt Radiopunkte: Das Feld liegt unsichtbar über dem ganzen Reiter,
+     die Linie zeigt die Auswahl. Ohne :has bleiben die Punkte sichtbar. */
+  @supports selector(:has(*)) {
+    .property-choice input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      opacity: 0;
+    }
+    .property-choice:has(input:checked) {
+      box-shadow: inset 0 -2px var(--green);
+    }
+    .property-choice:has(input:focus-visible) {
+      outline: 3px solid #a97730;
+      outline-offset: 3px;
+    }
+  }
+}
+@media (max-width: 700px) {
   .home-hero h1 {
-    font-size: clamp(2.5rem, 11.4vw, 4rem);
-  }
-  .hero-side {
-    margin-top: 22px;
-    padding-bottom: 0;
+    font-size: clamp(2rem, 11vw, 4rem);
   }
   .hero-side .button {
     display: flex;
     justify-content: space-between;
     margin-top: 22px;
   }
-  .hero-foot {
-    min-height: 76px;
-    margin-top: 28px;
-  }
-  .hero-switch-label {
-    margin-right: 6px;
-  }
-  .hero-switch label {
-    padding: 0 12px;
-  }
-  .hero-media img[data-media="weg"] {
-    object-position: 30% 40%;
-  }
-  .home-properties {
-    padding: 0 0 48px;
-  }
-  .property-explorer {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
-  .property-figure {
-    width: min(100%, 540px);
-    margin-inline: auto;
-  }
-  .property-controls {
-    max-width: 540px;
-    padding: 8px 0 0;
-  }
-  .property-controls h2 {
-    text-align: center;
-    max-width: none;
-    font-size: 28px;
-  }
-  .property-choice {
-    min-height: 54px;
-    padding: 10px 8px;
-    gap: 8px;
-    grid-template-columns: 18px 1fr;
-    border-top: 1px solid var(--line);
-  }
-  .property-choice strong {
-    font-size: 14px;
-  }
-  .property-choice:has(input:checked) {
-    box-shadow: inset 0 -3px var(--green);
-  }
-  .property-info {
-    min-height: 112px;
-    margin-top: 4px;
-  }
-  .property-info .text-link {
-    margin-top: 10px;
-  }
-  .property-all {
-    padding-top: 14px;
-  }
-  .home-switch .wrap,
-  .home-contact-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
-  }
+  /* Schmal: alles in einer Spalte, die Anfrage als volle Zeile. */
+  .home-properties,
   .home-switch,
   .home-contact {
-    padding-block: 48px;
+    padding-block: 64px;
+  }
+  .home-switch .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .property-options {
+    gap: 0 28px;
+    margin-top: 20px;
+  }
+  .property-figure {
+    margin-top: 20px;
+  }
+  .property-info {
+    margin-top: 12px;
+  }
+  .property-info [data-scope] {
+    align-items: stretch;
+  }
+  .property-info .property-cta {
+    justify-content: space-between;
+  }
+  .home-switch p,
+  .home-contact-row p {
+    margin-top: 18px;
+  }
+  .home-switch .text-link {
+    margin-top: 10px;
+  }
+  .home-contact-row {
+    display: block;
   }
   .home-contact-links {
-    gap: 10px;
+    margin-top: 32px;
+  }
+  .home-enquiry-alt {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 32px;
+    padding-bottom: 16px;
   }
   .home-enquiry {
-    margin-top: 36px;
-  }
-  .home-enquiry-alt .text-link {
-    display: flex;
-    width: fit-content;
-    margin-left: 0;
-  }
-  .home-switch h2,
-  .home-contact h2 {
-    font-size: 28px;
+    padding-top: 32px;
   }
 }
 @media (max-width: 374px) {
@@ -786,15 +882,12 @@ html.no-intro {
   .home-page .brand-sub {
     font-size: 6px;
   }
-  .property-controls h2 {
-    font-size: 26px;
+  .property-options {
+    gap: 0 20px;
   }
-  .property-choice {
-    padding-inline: 4px;
-    gap: 6px;
-  }
-  .property-choice strong {
-    font-size: 13px;
+  .property-choice strong,
+  .home-enquiry-title {
+    font-size: 20px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -803,32 +896,4 @@ html.no-intro {
   .home-page *::after {
     transition: none !important;
   }
-}
-
-/* Einstieg in den Anfrage-Fragebogen: eine volle Zeile wie die Auswahl darüber */
-.property-info .property-cta {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  margin-top: 18px;
-  min-height: 56px;
-  padding: 14px 17px;
-  gap: 16px;
-  text-align: left;
-}
-.property-info .property-cta .icon {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-}
-.home-enquiry-alt {
-  margin-top: 26px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-  font-size: 15px;
-  color: var(--muted);
-}
-.home-enquiry-alt .text-link {
-  margin-left: 6px;
-  color: var(--green);
 }

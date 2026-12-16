@@ -4,11 +4,8 @@
    is-enhanced ist dann nur ein Schritt sichtbar. Ohne JavaScript bleiben der
    Hinweis ueber dem Formular und der direkte Weg darunter. Das Entwurfsfeld
    nach dem Absenden (.draft-panel) steht in pages.css. */
-.enquiry-page .page-intro p {
-  max-width: 640px;
-}
 .enquiry-section {
-  padding-block: 40px 80px;
+  padding-block: var(--section-space) calc(var(--section-space) + 16px);
 }
 .enquiry {
   max-width: 900px;
@@ -72,7 +69,6 @@
 }
 .enquiry-question {
   grid-column: 2;
-  font-size: 30px;
   color: var(--green-dark);
   outline: none;
 }
@@ -251,7 +247,7 @@
 .choice-text small {
   display: block;
   margin-top: 6px;
-  font-size: 13px;
+  font-size: var(--text-small);
   line-height: 1.5;
   color: var(--muted);
 }
@@ -275,7 +271,7 @@
   font-size: var(--text-small);
   color: var(--ink);
   background: var(--wash);
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--green);
 }
 .enquiry-contact .form-grid {
   margin-top: 4px;
@@ -415,12 +411,6 @@
   }
 }
 @media (max-width: 800px) {
-  .enquiry-section {
-    padding-block: 32px 64px;
-  }
-  .enquiry-question {
-    font-size: 26px;
-  }
   .enquiry-nav .button {
     min-width: 0;
   }
@@ -494,9 +484,6 @@
   }
 }
 @media (max-width: 374px) {
-  .enquiry-question {
-    font-size: 23px;
-  }
   .choice {
     grid-template-columns: 104px minmax(0, 1fr);
   }
