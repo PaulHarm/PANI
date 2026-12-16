@@ -69,6 +69,33 @@
     });
   }
 
+  // Start page: while the full-screen picture is under the header, the header
+  // is clear. Without this class it stays white, so nothing depends on it.
+  const hero = document.querySelector("[data-hero]");
+  const header = document.querySelector(".site-header");
+  if (hero && header && typeof IntersectionObserver !== "undefined") {
+    new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries)
+          header.classList.toggle("is-clear", entry.isIntersecting);
+      },
+      { rootMargin: `-${header.offsetHeight}px 0px 0px 0px`, threshold: 0 },
+    ).observe(hero);
+  }
+  // Start page: the picture switch in the hero and the property choice below
+  // show the same selection. Setting .checked moves no focus and scrolls nothing.
+  for (const input of document.querySelectorAll(
+    '[name="hero-media"], [name="property"]',
+  )) {
+    input.addEventListener("change", () => {
+      const twin = input.name === "property" ? "hero-media" : "property";
+      const other = document.querySelector(
+        `[name="${twin}"][value="${input.value}"]`,
+      );
+      if (other) other.checked = true;
+    });
+  }
+
   // Desktop: the floating tenant pill steps back while the contact form is
   // in view, so it never sits on top of input fields.
   const dock = document.querySelector(".tenant-dock");

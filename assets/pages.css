@@ -600,11 +600,6 @@ body {
   body {
     padding-bottom: 0;
   }
-  /* Platz für die schwebende Pille, damit sie am Seitenende über leerer
-     Footerfläche steht und nicht über dem Bildnachweis. */
-  body:not(.no-tenant-dock) .site-footer {
-    padding-bottom: 116px;
-  }
   .tenant-dock {
     inset: auto 28px 28px auto;
     padding: 6px 6px 6px 18px;
@@ -658,11 +653,11 @@ body {
 .certification-note figcaption {
   min-width: 0;
   font-size: 12px;
-  color: #bed0c3;
+  color: var(--muted);
 }
 .certification-note strong {
   display: block;
-  color: white;
+  color: var(--ink);
   font-size: 13px;
   font-weight: 500;
   margin-bottom: 5px;

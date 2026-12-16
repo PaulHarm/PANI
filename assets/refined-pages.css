@@ -7,8 +7,7 @@ body:not(.home-page) .site-header {
   background: #fff;
 }
 
-body:not(.home-page) .breadcrumbs a,
-body:not(.home-page) .footer-links a {
+body:not(.home-page) .breadcrumbs a {
   min-height: 44px;
 }
 
@@ -29,36 +28,6 @@ body:not(.home-page) .brand-name {
 
 body:not(.home-page) .brand-sub {
   font-size: 8px;
-}
-
-body:not(.home-page) .site-footer {
-  background: #f7f8f5;
-  color: var(--ink);
-  border-top: 1px solid var(--line);
-  padding-top: 40px;
-}
-
-body:not(.home-page) .site-footer .brand {
-  color: var(--green);
-}
-
-body:not(.home-page) .site-footer p,
-body:not(.home-page) .site-footer .footer-bottom,
-body:not(.home-page) .site-footer .certification-note figcaption {
-  color: var(--muted);
-}
-
-body:not(.home-page) .site-footer .certification-note strong {
-  color: var(--ink);
-}
-
-body:not(.home-page) .site-footer .footer-bottom {
-  border-color: var(--line);
-}
-
-body:not(.home-page) .site-footer .footer-links a:hover,
-body:not(.home-page) .site-footer .footer-bottom a:hover {
-  color: var(--green);
 }
 
 /* Service pages use the same quiet, property-led entry as the homepage. */
@@ -969,10 +938,6 @@ body:not(.detail-page) .tenant-hero h1 {
 }
 
 @media (max-width: 560px) {
-  body:not(.home-page) .site-footer {
-    padding-top: 34px;
-  }
-
   .detail-page .detail-hero h1 {
     font-size: 36px;
   }

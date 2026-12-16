@@ -14,27 +14,261 @@
 .home-page .brand-sub {
   font-size: 8px;
 }
-.home-intro {
-  padding-top: 30px;
-  text-align: center;
+/* Auftakt: ein kurzer Vorhang mit der Bildmarke. Er läuft allein über CSS ab
+   und bleibt ohne Bewegung (prefers-reduced-motion) sowie beim Wechsel von
+   einer anderen Seite der Website unsichtbar. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  background: var(--green-dark);
+  color: #fff;
+  visibility: hidden;
+  pointer-events: none;
 }
-.home-intro h1 {
-  font-size: 44px;
+.intro .brand-mark {
+  width: 46px;
+  height: 75px;
+}
+html {
+  --hero-start: 0.95s;
+}
+html.no-intro {
+  --hero-start: 0.1s;
+}
+.home-page .site-header {
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+/* Kopfzeile über dem Titelbild: durchsichtig, solange das Bild darunter liegt
+   (Klasse von site.js) und kein Menü offen ist. Ohne JavaScript bleibt sie weiß. */
+.home-page .site-header.is-clear:not(:has(.nav-item:hover, .nav-item.is-open, .nav-item:focus-within, .mobile-nav:not([hidden]))) {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+.home-page .site-header.is-clear:not(:has(.nav-item:hover, .nav-item.is-open, .nav-item:focus-within, .mobile-nav:not([hidden]))) :is(.brand, .desktop-nav > a, .nav-item > a, .nav-menu-toggle, .language, .menu-toggle) {
+  color: #fff;
+}
+.home-page .site-header.is-clear:not(:has(.nav-item:hover, .nav-item.is-open, .nav-item:focus-within, .mobile-nav:not([hidden]))) .menu-toggle {
+  border-color: #ffffff66;
+}
+.home-page .site-header.is-clear:not(:has(.nav-item:hover, .nav-item.is-open, .nav-item:focus-within, .mobile-nav:not([hidden]))) .contact-button {
+  background: #fff;
+  border-color: #fff;
+  color: var(--green);
+}
+/* Titelbild über die ganze Fensterfläche. Drei Schriftgrößen: Titel, Text, Bedienung. */
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  margin-top: calc(-1 * var(--header-height));
+  background: var(--green-dark);
+  color: #fff;
+}
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.hero-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.hero-media img[data-media="weg"] {
+  opacity: 1;
+  object-position: 28% 34%;
+}
+.hero-media img[data-media="miethaus"] {
+  object-position: 50% 22%;
+}
+.hero-media img[data-media="wohnung"] {
+  object-position: 50% 58%;
+}
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(16, 40, 31, 0.9) 0%,
+    rgba(16, 40, 31, 0.62) 30%,
+    rgba(16, 40, 31, 0.14) 62%,
+    rgba(16, 40, 31, 0.46) 100%
+  );
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  column-gap: 64px;
+  align-items: end;
+  padding-top: calc(var(--header-height) + 48px);
+}
+.home-hero h1 {
+  font-size: clamp(2.75rem, 6vw, 7rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: wrap;
+  color: #fff;
+}
+.hero-line {
+  display: block;
+  overflow: hidden;
+  /* Raum für Unterlängen, ohne die Zeilen auseinanderzuziehen */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.hero-line > span {
+  display: block;
+}
+.hero-side {
+  padding-bottom: 0.9vw;
+}
+.hero-side p {
+  color: #ffffffe6;
+  font-size: 17px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.hero-side .button {
+  margin-top: 26px;
+}
+.hero-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  min-height: 108px;
+  margin-top: 44px;
+  border-top: 1px solid #ffffff42;
+}
+.hero-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.hero-switch-label {
+  margin-right: 14px;
+  color: #ffffffa6;
+}
+.hero-switch label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: #ffffffcc;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+.hero-switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.hero-switch label:hover {
+  color: #fff;
+}
+.hero-switch label:has(input:checked) {
+  background: #fff;
   color: var(--green-dark);
 }
-.home-intro p {
-  margin: 12px auto 0;
-  max-width: 760px;
-  font-size: 17px;
-  text-wrap: balance;
+.hero-switch label:has(input:focus-visible) {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
-.home-intro .text-link {
-  margin-top: 8px;
-  color: var(--green);
+@supports selector(:has(*)) {
+  .home-hero:has([value="miethaus"]:checked) img[data-media="miethaus"],
+  .home-hero:has([value="wohnung"]:checked) img[data-media="wohnung"] {
+    opacity: 1;
+  }
+}
+@supports not selector(:has(*)) {
+  .hero-switch {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.no-intro) .intro {
+    animation: intro-vorhang 0.55s cubic-bezier(0.7, 0, 0.2, 1) 0.6s both;
+  }
+  html:not(.no-intro) .intro .brand-mark {
+    animation: intro-marke 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero-line > span {
+    animation: hero-zeile 1s cubic-bezier(0.16, 1, 0.3, 1) var(--hero-start) backwards;
+  }
+  .hero-line:nth-child(2) > span {
+    animation-delay: calc(var(--hero-start) + 0.09s);
+  }
+  .hero-line:nth-child(3) > span {
+    animation-delay: calc(var(--hero-start) + 0.18s);
+  }
+  .hero-side,
+  .hero-foot {
+    animation: hero-ein 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--hero-start) + 0.4s) backwards;
+  }
+  .hero-foot {
+    animation-delay: calc(var(--hero-start) + 0.55s);
+  }
+  .hero-media {
+    animation: hero-bild 2.2s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--hero-start) - 0.35s) backwards;
+  }
+}
+@keyframes intro-vorhang {
+  from {
+    visibility: visible;
+    clip-path: inset(0);
+  }
+  to {
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes intro-marke {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes hero-zeile {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes hero-ein {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes hero-bild {
+  from {
+    transform: scale(1.07);
+  }
 }
 .home-properties {
   position: relative;
-  padding: 14px 0 28px;
+  padding: 56px 0 28px;
 }
 .property-explorer {
   display: grid;
@@ -365,30 +599,6 @@
   font-size: 14px;
   margin-bottom: 22px;
 }
-.home-page .site-footer {
-  background: #f7f8f5;
-  color: var(--ink);
-  border-top: 1px solid var(--line);
-  padding-top: 30px;
-}
-.home-page .site-footer .brand {
-  color: var(--green);
-}
-.home-page .site-footer p,
-.home-page .certification-note figcaption,
-.home-page .footer-bottom {
-  color: var(--muted);
-}
-.home-page .certification-note strong {
-  color: var(--ink);
-}
-.home-page .footer-bottom {
-  border-color: var(--line);
-  margin-top: 24px;
-}
-.home-page .footer-links a:hover {
-  color: var(--green);
-}
 .home-page .tenant-dock.is-tucked {
   visibility: visible;
   opacity: 1;
@@ -408,9 +618,6 @@
   }
 }
 @media (min-width: 1600px) {
-  .home-intro {
-    padding-top: 36px;
-  }
   .home-properties {
     padding-top: 20px;
   }
@@ -470,18 +677,38 @@
   .property-choice small {
     display: none;
   }
-  .home-intro {
-    padding-top: 40px;
+  .home-hero {
+    /* die Mieterleiste am unteren Rand bleibt frei */
+    min-height: calc(100svh - 59px - env(safe-area-inset-bottom, 0px));
   }
-  .home-intro h1 {
-    font-size: 38px;
-    max-width: 520px;
-    margin-inline: auto;
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: calc(var(--header-height) + 32px);
   }
-  .home-intro p {
-    font-size: 16px;
-    max-width: 450px;
-    margin-top: 16px;
+  .home-hero h1 {
+    font-size: clamp(2.5rem, 11.4vw, 4rem);
+  }
+  .hero-side {
+    margin-top: 22px;
+    padding-bottom: 0;
+  }
+  .hero-side .button {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 22px;
+  }
+  .hero-foot {
+    min-height: 76px;
+    margin-top: 28px;
+  }
+  .hero-switch-label {
+    margin-right: 6px;
+  }
+  .hero-switch label {
+    padding: 0 12px;
+  }
+  .hero-media img[data-media="weg"] {
+    object-position: 30% 40%;
   }
   .home-properties {
     padding: 0 0 48px;
@@ -551,18 +778,8 @@
   .home-contact h2 {
     font-size: 28px;
   }
-  .home-page .footer-links {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 100%;
-  }
-  .home-page .footer-top {
-    gap: 36px;
-  }
 }
 @media (max-width: 374px) {
-  .home-intro h1 {
-    font-size: 32px;
-  }
   .home-page .brand-name {
     font-size: 24px;
   }
