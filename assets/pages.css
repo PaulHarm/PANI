@@ -1868,19 +1868,6 @@ body {
 /* Kontaktblock: Überschrift links, rechts Telefon, E-Mail und Anschrift als
    Liste mit Haarlinien. Nummer und Adresse sind hier der Inhalt selbst und
    stehen deshalb in Fraunces, größer als der Text. */
-.switch-contact-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--page-gap);
-  align-items: start;
-}
-.detail-section .switch-contact-copy h2 {
-  margin-bottom: 0;
-}
-.switch-contact-copy > p {
-  margin-top: 20px;
-  max-width: 26em;
-}
 .switch-contact-list {
   list-style: none;
   margin: 0;
@@ -1896,12 +1883,6 @@ body {
 }
 .switch-contact-item:last-child {
   border-bottom: 1px solid var(--line);
-}
-.switch-contact .switch-contact-item > .icon {
-  width: 20px;
-  height: 20px;
-  margin-top: 2px;
-  color: var(--green);
 }
 .switch-contact-item > div {
   min-width: 0;
@@ -1930,12 +1911,6 @@ body {
 .switch-contact-item .text-link {
   margin-top: 4px;
   color: var(--green);
-}
-@media (max-width: 800px) {
-  .switch-contact-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
 }
 /* Wechselseite: ein Abschluss statt zwei. Die Kontaktangaben stehen im Band
    rechts unter Text und Schaltfläche, als Liste zwischen hellen Haarlinien;
