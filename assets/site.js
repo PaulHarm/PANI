@@ -64,6 +64,15 @@
         button.focus();
       }
     });
+    // Escape also closes a menu opened by hover (WCAG 1.4.13): the hover
+    // rule stays off until the pointer leaves the item.
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && item.matches(":hover"))
+        item.classList.add("is-hover-off");
+    });
+    item.addEventListener("mouseleave", () =>
+      item.classList.remove("is-hover-off"),
+    );
     document.addEventListener("click", (event) => {
       if (!item.contains(event.target)) setOpen(false);
     });

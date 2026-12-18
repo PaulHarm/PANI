@@ -738,7 +738,7 @@ body {
   color: var(--muted);
 }
 .tenant-dock .tenant-button {
-  min-height: 42px;
+  min-height: 44px;
   padding: 8px 14px;
   font-size: 13px;
   gap: 10px;
@@ -753,9 +753,12 @@ body {
   width: 16px;
   height: 16px;
 }
+/* Ab 801 px schwebt die Pille rechts unten (etwa 86 px hoch samt Abstand):
+   Fokus und Sprungziele halten so viel Abstand zum unteren Rand, damit sie
+   nie unter der Pille liegen. */
 @media (min-width: 801px) {
   html {
-    scroll-padding-bottom: 0;
+    scroll-padding-bottom: 96px;
   }
   body {
     padding-bottom: 0;
@@ -784,7 +787,7 @@ body {
     gap: 12px;
   }
   .tenant-dock .tenant-button {
-    min-height: 40px;
+    min-height: 44px;
     padding: 8px 16px;
     border-radius: 999px;
   }
@@ -2295,7 +2298,7 @@ body {
   min-height: 180px;
   margin-top: 8px;
   padding: 11px 12px;
-  border: 1px solid #bfc9bf;
+  border: 1px solid var(--field-line);
   border-radius: 3px;
   background: #fff;
   font-size: 15px;
