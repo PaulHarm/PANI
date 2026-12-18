@@ -17,8 +17,8 @@
     <link rel="manifest" href="site.webmanifest?v=c8bea46b5a">
     <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="stylesheet" href="assets/site.css?v=ae878da411">
-    <link rel="stylesheet" href="assets/pages.css?v=0f368f8e13">
-    <link rel="stylesheet" href="assets/refined-pages.css?v=d1ead1fda7">
+    <link rel="stylesheet" href="assets/pages.css?v=7227313499">
+    <link rel="stylesheet" href="assets/refined-pages.css?v=f1e9997822">
     <script src="assets/draft.js?v=5ff60e517d" defer></script>
     <script src="assets/site.js?v=21e77339e1" defer></script>
     <!-- kopf:ende -->
@@ -34,6 +34,26 @@
     <meta content="630" property="og:image:height">
     <meta content="Berlin streetscape, not a managed property" property="og:image:alt">
     <meta content="summary_large_image" name="twitter:card">
+    <script type="application/ld+json" data-gen="breadcrumb">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.pani-hv.de/en.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tenant services",
+            "item": "https://www.pani-hv.de/en-tenants.html"
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="no-tenant-dock">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -73,6 +93,9 @@
     <main id="main">
       <header class="page-intro tenant-hero" id="top">
         <div class="wrap">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="en.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Tenant services</span>
+          </nav>
           <h1>How can we<br>help you?</h1>
           <p>
             A repair, a missing document or a question about your apartment?
@@ -91,7 +114,8 @@
               provided for your building. Email is not an emergency channel.
             </p>
             <p class="tenant-emergency-call">
-              Outside opening hours you can also reach us on
+              <span>Outside <a class="inline-link" href="en-about.html#vor-ort">opening hours</a> you can
+              also reach us on</span>
               <a href="tel:+493023125199"><svg class="icon" aria-hidden="true">
                   <use href="assets/icons.svg?v=a8d8815284#phone" /></svg>030 23125 199</a>
             </p>

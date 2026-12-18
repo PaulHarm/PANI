@@ -17,8 +17,8 @@
     <link rel="manifest" href="site.webmanifest?v=c8bea46b5a">
     <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="stylesheet" href="assets/site.css?v=ae878da411">
-    <link rel="stylesheet" href="assets/pages.css?v=0f368f8e13">
-    <link rel="stylesheet" href="assets/refined-pages.css?v=d1ead1fda7">
+    <link rel="stylesheet" href="assets/pages.css?v=7227313499">
+    <link rel="stylesheet" href="assets/refined-pages.css?v=f1e9997822">
     <script src="assets/site.js?v=21e77339e1" defer></script>
     <script src="assets/experience.js?v=2cedf462b6" defer></script>
     <!-- kopf:ende -->
@@ -34,6 +34,32 @@
     <meta content="630" property="og:image:height">
     <meta content="Berlin streetscape, not a managed property" property="og:image:alt">
     <meta content="summary_large_image" name="twitter:card">
+    <script type="application/ld+json" data-gen="breadcrumb">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.pani-hv.de/en.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tenant services",
+            "item": "https://www.pani-hv.de/en-tenants.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Tenant portal",
+            "item": "https://www.pani-hv.de/en-portal.html"
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="no-tenant-dock portal-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -71,26 +97,29 @@
       </nav>
     </header>
     <main id="main">
-      <section class="section" id="top">
-        <div class="wrap experience-grid">
-          <div class="portal-copy">
-            <h1>The PANI tenant portal.</h1>
-            <p>
-              The tenant portal is in preparation. Report issues, see their progress and find documents: we plan to
-              bring these tasks together in one place.
-            </p>
-            <p class="portal-status">
-              This page is currently a placeholder. Sign-in, document access and
-              issue submission are not available here. Please do not enter any
-              credentials.
-            </p>
-            <a class="button" href="en-tenants.html">Contact tenant service<svg class="icon" aria-hidden="true">
-                <use href="assets/icons.svg?v=a8d8815284#arrow-right" /></svg></a>
-            <p>
-              In the meantime, reach us at
-              <a class="inline-link" href="mailto:info@pani-hv.de">info@pani-hv.de</a>.
-            </p>
-          </div>
+      <header class="page-intro" id="top">
+        <div class="wrap">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="en.html">Home</a><span aria-hidden="true">/</span><a href="en-tenants.html">Tenant services</a><span aria-hidden="true">/</span><span aria-current="page">Tenant portal</span>
+          </nav>
+          <h1>The PANI tenant portal.</h1>
+          <p>
+            The tenant portal is in preparation. Report issues, see their progress and find documents: we plan to
+            bring these tasks together in one place.
+          </p>
+          <p class="portal-status">
+            This page is currently a placeholder. Sign-in, document access and
+            issue submission are not available here. Please do not enter any
+            credentials.
+          </p>
+          <p>
+            In the meantime, reach us at
+            <a class="inline-link" href="mailto:info@pani-hv.de">info@pani-hv.de</a>.
+          </p>
+        </div>
+      </header>
+      <section class="section portal-phone">
+        <div class="wrap">
           <figure class="experience-figure phone-figure" data-animate="">
               <svg aria-hidden="true" viewBox="0 0 340 660" xmlns="http://www.w3.org/2000/svg">
                 <defs>

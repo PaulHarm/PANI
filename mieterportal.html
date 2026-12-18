@@ -17,8 +17,8 @@
     <link rel="manifest" href="site.webmanifest?v=c8bea46b5a">
     <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="stylesheet" href="assets/site.css?v=ae878da411">
-    <link rel="stylesheet" href="assets/pages.css?v=0f368f8e13">
-    <link rel="stylesheet" href="assets/refined-pages.css?v=d1ead1fda7">
+    <link rel="stylesheet" href="assets/pages.css?v=7227313499">
+    <link rel="stylesheet" href="assets/refined-pages.css?v=f1e9997822">
     <script src="assets/site.js?v=21e77339e1" defer></script>
     <script src="assets/experience.js?v=2cedf462b6" defer></script>
     <!-- kopf:ende -->
@@ -34,6 +34,32 @@
     <meta content="630" property="og:image:height">
     <meta content="Berliner Stadtansicht, kein Referenzobjekt" property="og:image:alt">
     <meta content="summary_large_image" name="twitter:card">
+    <script type="application/ld+json" data-gen="breadcrumb">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Startseite",
+            "item": "https://www.pani-hv.de/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Mieterservice",
+            "item": "https://www.pani-hv.de/mieter.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Mieterportal",
+            "item": "https://www.pani-hv.de/mieterportal.html"
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="no-tenant-dock portal-page">
     <a class="skip-link" href="#main">Zum Inhalt</a>
@@ -71,27 +97,30 @@
       </nav>
     </header>
     <main id="main">
-      <section class="section" id="top">
-        <div class="wrap experience-grid">
-          <div class="portal-copy">
-            <h1>Das PANI Mieterportal.</h1>
-            <p>
-              Das Mieterportal ist in Vorbereitung. Anliegen melden, den Bearbeitungsstand sehen und Dokumente finden:
-              Diese Wege möchten wir für Sie künftig an einem Ort bündeln.
-            </p>
-            <p class="portal-status">
-              Dies ist vorerst ein Platzhalter. Es gibt hier noch keine
-              Anmeldung, keinen Dokumentenzugriff und keinen Versand von
-              Meldungen. Bitte geben Sie keine Zugangsdaten ein.
-            </p>
-            <a class="button" href="mieter.html">Zum Mieterservice<svg class="icon" aria-hidden="true">
-                <use href="assets/icons.svg?v=a8d8815284#arrow-right" /></svg></a>
-            <p>
-              Bis dahin sind wir unter
-              <a class="inline-link" href="mailto:info@pani-hv.de">info@pani-hv.de</a>
-              erreichbar.
-            </p>
-          </div>
+      <header class="page-intro" id="top">
+        <div class="wrap">
+          <nav class="breadcrumbs" aria-label="Brotkrumennavigation">
+            <a href="index.html">Startseite</a><span aria-hidden="true">/</span><a href="mieter.html">Mieterservice</a><span aria-hidden="true">/</span><span aria-current="page">Mieterportal</span>
+          </nav>
+          <h1>Das PANI Mieterportal.</h1>
+          <p>
+            Das Mieterportal ist in Vorbereitung. Anliegen melden, den Bearbeitungsstand sehen und Dokumente finden:
+            Diese Wege möchten wir für Sie künftig an einem Ort bündeln.
+          </p>
+          <p class="portal-status">
+            Dies ist vorerst ein Platzhalter. Es gibt hier noch keine
+            Anmeldung, keinen Dokumentenzugriff und keinen Versand von
+            Meldungen. Bitte geben Sie keine Zugangsdaten ein.
+          </p>
+          <p>
+            Bis dahin sind wir unter
+            <a class="inline-link" href="mailto:info@pani-hv.de">info@pani-hv.de</a>
+            erreichbar.
+          </p>
+        </div>
+      </header>
+      <section class="section portal-phone">
+        <div class="wrap">
           <figure class="experience-figure phone-figure" data-animate="">
               <svg aria-hidden="true" viewBox="0 0 340 660" xmlns="http://www.w3.org/2000/svg">
                 <defs>

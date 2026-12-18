@@ -17,8 +17,8 @@
     <link rel="manifest" href="site.webmanifest?v=c8bea46b5a">
     <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="stylesheet" href="assets/site.css?v=ae878da411">
-    <link rel="stylesheet" href="assets/pages.css?v=0f368f8e13">
-    <link rel="stylesheet" href="assets/refined-pages.css?v=d1ead1fda7">
+    <link rel="stylesheet" href="assets/pages.css?v=7227313499">
+    <link rel="stylesheet" href="assets/refined-pages.css?v=f1e9997822">
     <script src="assets/draft.js?v=5ff60e517d" defer></script>
     <script src="assets/site.js?v=21e77339e1" defer></script>
     <!-- kopf:ende -->
@@ -34,6 +34,26 @@
     <meta content="630" property="og:image:height">
     <meta content="Berliner Stadtansicht, kein Referenzobjekt" property="og:image:alt">
     <meta content="summary_large_image" name="twitter:card">
+    <script type="application/ld+json" data-gen="breadcrumb">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Startseite",
+            "item": "https://www.pani-hv.de/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Mieterservice",
+            "item": "https://www.pani-hv.de/mieter.html"
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="no-tenant-dock">
     <a class="skip-link" href="#main">Zum Inhalt</a>
@@ -73,6 +93,9 @@
     <main id="main">
       <header class="page-intro tenant-hero" id="top">
         <div class="wrap">
+          <nav class="breadcrumbs" aria-label="Brotkrumennavigation">
+            <a href="index.html">Startseite</a><span aria-hidden="true">/</span><span aria-current="page">Mieterservice</span>
+          </nav>
           <h1>Was können wir<br>für Sie tun?</h1>
           <p>
             Eine Reparatur, ein fehlendes Dokument oder eine Frage zu Ihrer
@@ -91,7 +114,8 @@
               mitgeteilten Notfallkontakte. E-Mail ist kein Notfallkanal.
             </p>
             <p class="tenant-emergency-call">
-              Außerhalb der Öffnungszeiten erreichen Sie uns außerdem unter
+              <span>Außerhalb der <a class="inline-link" href="ueber-uns.html#vor-ort">Öffnungszeiten</a>
+              erreichen Sie uns außerdem unter</span>
               <a href="tel:+493023125199"><svg class="icon" aria-hidden="true">
                   <use href="assets/icons.svg?v=a8d8815284#phone" /></svg>030 23125 199</a>
             </p>

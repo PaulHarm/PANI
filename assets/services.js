@@ -3,32 +3,6 @@
   const page = document.querySelector(".services-page");
   if (!page) return;
   const english = document.documentElement.lang === "en";
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  // Keep all content visible without JavaScript. Motion starts on entering view.
-  const revealTargets = page.querySelectorAll(
-    ".process-journey, .service-process-step, .special-carousel, .development-photo",
-  );
-  if ("IntersectionObserver" in window && !reducedMotion.matches) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("is-revealed");
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.12 },
-    );
-    for (const target of revealTargets) observer.observe(target);
-    reducedMotion.addEventListener("change", (event) => {
-      if (!event.matches) return;
-      observer.disconnect();
-      for (const target of revealTargets) target.classList.add("is-revealed");
-    });
-  } else {
-    for (const target of revealTargets) target.classList.add("is-revealed");
-  }
 
   for (const carousel of page.querySelectorAll("[data-carousel]")) {
     const slides = [...carousel.querySelectorAll("[data-carousel-slide]")];
