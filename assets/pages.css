@@ -527,6 +527,65 @@ body:not(.home-page) .section {
 }
 .detail-page .detail-section .note {
   margin-top: 22px;
+  max-width: 62ch;
+}
+/* Zweiter Listenabschnitt einer Seite (Leistungsumfang): nicht noch einmal
+   zwei Spalten mit Häkchen, sondern Überschrift links und rechts eine
+   ruhige Liste zwischen Haarlinien, auf dem Raster von "Wer betreut"
+   (5 zu 7). Der erste Listenabschnitt einer Seite bleibt, wie er ist. */
+.detail-page .detail-section:has(:is(.usps, .scope))
+  ~ .detail-section
+  > .wrap:has(> .scope) {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: var(--page-gap);
+  align-items: baseline;
+}
+.detail-page .detail-section:has(:is(.usps, .scope))
+  ~ .detail-section
+  > .wrap:has(> .scope)
+  > * {
+  grid-column: 2;
+}
+.detail-page .detail-section:has(:is(.usps, .scope))
+  ~ .detail-section
+  > .wrap:has(> .scope)
+  > h2 {
+  grid-column: 1;
+  grid-row: 1 / span 6;
+  margin-bottom: 0;
+}
+.detail-page .detail-section:has(:is(.usps, .scope))
+  ~ .detail-section
+  .scope {
+  grid-template-columns: minmax(0, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+.detail-page .detail-section:has(:is(.usps, .scope))
+  ~ .detail-section
+  .scope
+  li {
+  display: block;
+  padding-block: 14px;
+}
+.detail-page .detail-section:has(:is(.usps, .scope))
+  ~ .detail-section
+  .scope
+  .icon {
+  display: none;
+}
+@media (max-width: 800px) {
+  .detail-page .detail-section:has(:is(.usps, .scope))
+    ~ .detail-section
+    > .wrap:has(> .scope) {
+    display: block;
+  }
+  .detail-page .detail-section:has(:is(.usps, .scope))
+    ~ .detail-section
+    > .wrap:has(> .scope)
+    > h2 {
+    margin-bottom: clamp(24px, 2.4vw, 36px);
+  }
 }
 .detail-section .note a,
 .detail-section .founders-note a {
@@ -784,9 +843,6 @@ body {
 }
 .renovation-copy p {
   margin-block: 16px;
-}
-.renovation-copy .text-link {
-  margin-top: 12px;
 }
 .energy-tool {
   min-width: 0;
@@ -2146,6 +2202,46 @@ body {
 }
 .succession-page .about-switch-copy .text-link {
   margin-top: 14px;
+}
+/* Abschluss mit den Kontaktangaben: Telefon, E-Mail und Anschrift stehen im
+   grünen Band unter dem Text, statt in einem eigenen Abschnitt davor. So
+   endet die Seite mit einer einzigen Aufforderung wie jede Leistungsseite. */
+.succession-page .detail-cta .switch-contact-list {
+  grid-column: 2;
+  margin-top: 28px;
+}
+.succession-page .detail-cta .switch-contact-item {
+  border-color: #ffffff47;
+}
+.succession-page .detail-cta .switch-contact-item > .icon {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  color: #fff;
+}
+.succession-page .detail-cta .visit-label {
+  color: #ffffffcc;
+}
+.succession-page .detail-cta :is(.switch-contact-value, .text-link) {
+  color: #fff;
+}
+.succession-page .detail-cta address {
+  color: #ffffffe6;
+}
+.succession-page .detail-cta .switch-contact-value:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.succession-page .detail-cta .text-link:hover {
+  color: #fff;
+  text-decoration-thickness: 2px;
+}
+@media (max-width: 800px) {
+  .succession-page .detail-cta .switch-contact-list {
+    grid-column: 1;
+  }
 }
 @media (max-width: 560px) {
   .succession-page .succession-options {

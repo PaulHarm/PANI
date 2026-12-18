@@ -72,8 +72,10 @@ body:not(.home-page) .brand-sub {
   object-fit: cover;
 }
 
-/* Oben ein Band für Kopfzeile und Brotkrumen, unten der Verlauf unter Titel
-   und Einleitung; dazwischen bleibt das Foto offen. */
+/* Ein Verlauf wie auf der Startseite: oben ein schmales Band für Kopfzeile
+   und Brotkrumen, unten ein leichter Grund, dazwischen bleibt das Foto hell.
+   Titel und Einleitung bekommen ihre Abdunklung selbst (siehe unten), damit
+   ein langer Text nicht das ganze Foto eindunkelt. */
 .detail-hero picture::after {
   content: "";
   position: absolute;
@@ -81,23 +83,55 @@ body:not(.home-page) .brand-sub {
   background:
     linear-gradient(
       to bottom,
-      rgba(16, 40, 31, 0.72) 0,
-      rgba(16, 40, 31, 0.64) calc(var(--header-height) + 56px),
-      rgba(16, 40, 31, 0) calc(var(--header-height) + 230px)
+      rgba(16, 40, 31, 0.68) 0,
+      rgba(16, 40, 31, 0.62) calc(var(--header-height) + 48px),
+      rgba(16, 40, 31, 0) calc(var(--header-height) + 150px)
     ),
     linear-gradient(
       to top,
-      rgba(16, 40, 31, 0.92) 0%,
-      rgba(16, 40, 31, 0.74) max(38%, 300px),
-      rgba(16, 40, 31, 0.3) max(64%, 460px),
-      rgba(16, 40, 31, 0) max(84%, 580px)
-    ),
-    radial-gradient(
-      ellipse 64% 82% at 100% 100%,
-      rgba(16, 40, 31, 0.56),
-      rgba(16, 40, 31, 0.4) 55%,
-      rgba(16, 40, 31, 0)
+      rgba(16, 40, 31, 0.72) 0,
+      rgba(16, 40, 31, 0.42) 22%,
+      rgba(16, 40, 31, 0.12) 44%,
+      rgba(16, 40, 31, 0) 58%
     );
+}
+
+/* Abdunklung hinter dem Text: eine weiche, grün getönte Fläche, die dem
+   Text folgt (kurze Einleitung, kleine Fläche). Die Unschärfe lässt sie
+   ohne Kante ins Foto auslaufen. Seitlich reicht sie über den Fensterrand
+   hinaus; der Abschnitt schneidet sie am Rand und am unteren Ende ab, oben
+   bleibt der Raum unter der Kopfzeile offen. */
+.detail-hero {
+  overflow-x: clip;
+  clip-path: inset(calc(-1 * var(--header-height)) 0 0);
+}
+
+.detail-hero h1,
+.detail-hero .hero-content > p {
+  position: relative;
+}
+
+.detail-hero h1::before,
+.detail-hero .hero-content > p::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: rgba(16, 40, 31, var(--scrim, 0.5));
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+/* Die Fläche reicht rund 80 px (zweimal die Unschärfe) über den Text
+   hinaus, damit auch Zeilenanfang und erste Zeile voll abgedunkelt sind. */
+.detail-hero h1::before {
+  --scrim: 0.5;
+  inset: -32px -40px -24px calc(-1 * var(--edge) - 80px);
+}
+
+/* Die Einleitung samt Schaltfläche darunter. */
+.detail-hero .hero-content > p::before {
+  --scrim: 0.66;
+  inset: -32px calc(-1 * var(--edge) - 80px) -104px -80px;
 }
 
 .detail-hero .hero-content {
@@ -177,8 +211,9 @@ body:not(.home-page) .brand-sub {
 }
 
 /* Schmaler: das Foto mit Brotkrumen und Titel, darunter auf Weiß
-   Bildnachweis, Einleitung und Schaltfläche. Neben dem Titel bliebe für die
-   Einleitung nur eine schmale, hohe Spalte, die das Foto verdecken würde. */
+   Einleitung, Schaltfläche und zuletzt der Bildhinweis. Neben dem Titel
+   bliebe für die Einleitung nur eine schmale, hohe Spalte, die das Foto
+   verdecken würde. */
 @media (max-width: 1100px) {
   .detail-hero {
     grid-template-columns:
@@ -190,28 +225,41 @@ body:not(.home-page) .brand-sub {
     color: var(--ink);
   }
 
-  /* Auf dem Foto stehen nur Brotkrumen und Titel. */
+  /* Auf dem Foto stehen nur Brotkrumen und Titel; der Titel sitzt am
+     unteren Rand, dort reicht der Verlauf. Eine unscharfe Fläche hinter ihm
+     liefe hier über das Foto hinaus auf das Weiß. */
   .detail-hero picture::after {
     background:
       linear-gradient(
         to bottom,
-        rgba(16, 40, 31, 0.74) 0,
-        rgba(16, 40, 31, 0.68) calc(var(--header-height) + 60px),
-        rgba(16, 40, 31, 0) calc(var(--header-height) + 200px)
+        rgba(16, 40, 31, 0.68) 0,
+        rgba(16, 40, 31, 0.64) calc(var(--header-height) + 72px),
+        rgba(16, 40, 31, 0) calc(var(--header-height) + 180px)
       ),
       linear-gradient(
         to top,
-        rgba(16, 40, 31, 0.9) 0%,
-        rgba(16, 40, 31, 0.7) 34%,
-        rgba(16, 40, 31, 0.2) 62%,
-        rgba(16, 40, 31, 0) 78%
+        rgba(16, 40, 31, 0.84) 0%,
+        rgba(16, 40, 31, 0.6) max(28%, 180px),
+        rgba(16, 40, 31, 0.12) max(52%, 270px),
+        rgba(16, 40, 31, 0) max(64%, 320px)
       );
+  }
+
+  .detail-hero h1::before,
+  .detail-hero .hero-content > p::before {
+    display: none;
   }
 
   .detail-hero picture {
     grid-row: 1 / 4;
     /* Höhe samt Kopfzeile, die im negativen Rand liegt */
     min-height: clamp(380px, 58svh, 560px);
+  }
+
+  /* Die Verkaufsseite hat die längste Einleitung: ein flacheres Foto, damit
+     die Schaltfläche auch dort im ersten Bild steht. */
+  .succession-page .detail-hero picture {
+    min-height: clamp(340px, 44svh, 480px);
   }
 
   .detail-hero h1 {
@@ -221,26 +269,26 @@ body:not(.home-page) .brand-sub {
     padding: 40px 0 28px;
   }
 
-  .detail-hero .hero-caption {
-    grid-row: 4;
-    justify-self: start;
-    padding-top: 10px;
-    color: var(--muted);
-  }
-
   .detail-hero p {
     grid-column: text;
-    grid-row: 5;
+    grid-row: 4;
     max-width: 38em;
-    padding-top: 20px;
+    padding-top: 24px;
     color: var(--muted);
   }
 
   .detail-hero .hero-actions {
     grid-column: text;
-    grid-row: 6;
+    grid-row: 5;
     margin: 0;
-    padding: 24px 0 36px;
+    padding-top: 24px;
+  }
+
+  .detail-hero .hero-caption {
+    grid-row: 6;
+    justify-self: start;
+    padding: 14px 0 32px;
+    color: var(--muted);
   }
 
   .detail-hero .hero-actions .button {
