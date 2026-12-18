@@ -924,7 +924,7 @@ body:not(.home-page) .field select {
 }
 
 body:not(.home-page) .field select:required:invalid {
-  color: #778277;
+  color: var(--field-placeholder);
 }
 
 body:not(.home-page) .field select option {
@@ -1249,7 +1249,11 @@ body:not(.home-page) .field select option {
     grid-template-columns: 1fr;
     gap: 44px;
   }
+}
 
+/* Wortbild wie auf der Startseite: 30 px ab 375 px Breite, darunter 24 px
+   (home.css), damit das Logo beim Seitenwechsel nicht springt. */
+@media (max-width: 374px) {
   body:not(.home-page) .brand-name {
     font-size: 24px;
   }

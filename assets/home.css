@@ -65,17 +65,30 @@ html.no-intro {
   object-fit: cover;
   object-position: 50% 22%;
 }
+/* Zwei Lagen, beide in Pixeln verankert und damit unabhängig von der
+   Fensterhöhe. Oben ein ruhiger Grund für die Kopfzeile wie beim Foto-Kopf
+   der Leistungsseiten, unten der Grund für Titel und Text, deren erste Zeile
+   immer etwa 330 bis 450 px über dem unteren Rand steht. Gemessen gegen die
+   hellsten 10 Prozent der Pixel bei 320 bis 2560 px: Kopfzeilen-Links
+   mindestens 4.5:1, Bildmarke und Titel mindestens 3:1. */
 .hero-media::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(16, 40, 31, 0.9) 0%,
-    rgba(16, 40, 31, 0.62) 30%,
-    rgba(16, 40, 31, 0.14) 62%,
-    rgba(16, 40, 31, 0.46) 100%
-  );
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(16, 40, 31, 0.45) 0,
+      rgba(16, 40, 31, 0.45) calc(var(--header-height) + 8px),
+      rgba(16, 40, 31, 0) calc(var(--header-height) + 200px)
+    ),
+    linear-gradient(
+      to top,
+      rgba(16, 40, 31, 0.9) 0,
+      rgba(16, 40, 31, 0.62) max(30%, 220px),
+      rgba(16, 40, 31, 0.44) 440px,
+      rgba(16, 40, 31, 0.14) max(62%, 640px)
+    );
 }
 .hero-inner {
   display: grid;
@@ -636,7 +649,7 @@ html.no-intro {
     no-repeat right 14px center / 18px;
 }
 .home-enquiry .field select:required:invalid {
-  color: #778277;
+  color: var(--field-placeholder);
 }
 .home-enquiry .field select option {
   color: var(--ink);
