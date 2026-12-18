@@ -824,19 +824,6 @@ main:has(> .detail-cta:last-child) + .site-footer {
 .footer-brand > p span {
   display: inline-block;
 }
-.footer-contact {
-  display: grid;
-  justify-items: start;
-  margin-top: 18px;
-  font-style: normal;
-  font-size: 14px;
-  color: var(--ink);
-}
-.footer-contact a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
 /* Die Spaltentitel stehen auf der Schriftlinie der Bildmarke. */
 .footer-links {
   display: grid;
@@ -867,7 +854,6 @@ main:has(> .detail-cta:last-child) + .site-footer {
   color: var(--muted);
 }
 .footer-links a:hover,
-.footer-contact a:hover,
 .footer-note a:hover {
   color: var(--green);
   text-decoration: underline;

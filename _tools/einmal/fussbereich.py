@@ -10,7 +10,11 @@ den beiden Startseiten die alten Anker (`prinzipien`, `gruender`, `reporting`,
 Weiterleitungsseiten haben keinen Footer und bleiben unberührt.
 Die Zeichnung selbst kommt aus `_tools/stadt.py`.
 
-Aufbau: oben Bildmarke, Satz, Kontakt, Siegel und die drei Linkspalten, darunter
+Inhaberentscheid vom November 2026 (PLATZHALTER.md, Paket „Vertrauen und Belege“):
+keine Kontaktdaten im Footer, das IHK-Siegel nur auf den Startseiten und Über uns
+(die Zertifizierung lautet auf eine Person). Erst nach Freigabe ändern.
+
+Aufbau: oben Bildmarke, Satz, auf vier Seiten das Siegel und die drei Linkspalten, darunter
 der Bildnachweis der Seite (gehört zum Foto der Seite, nicht zur Zeichnung), dann
 die Zeichnung über die ganze Breite und unter ihr wie eine Bildunterschrift die
 Copyright-Zeile. Diese Leiste ist so hoch, dass die schwebende Mieterservice-Pille
@@ -44,6 +48,8 @@ TEXT = {
     ),
 }
 
+SIEGEL_SEITEN = {"index.html", "en.html", "ueber-uns.html", "en-about.html"}
+
 FOOTER = re.compile(r"    <footer class=\"site-footer\">.*?</footer>\n", re.S)
 
 
@@ -65,6 +71,13 @@ def footer(name, html):
     ident = (lambda i: f' id="{i}"' if home and i else "")
     # Je Satz eine Zeile: die Spannen halten "Personally led." und "At home in Berlin." zusammen.
     tag = " ".join(f"<span>{x}</span>" for x in re.split(r"(?<=\.) ", t["tag"]))
+    siegel = f'''            <figure class="certification-note">
+              <img src="{pre}assets/ihk-26a-weg-siegel-388.png" width="388" height="191" loading="lazy" decoding="async" alt="{t["ihk_alt"]}">
+              <figcaption>
+                <strong>{t["ihk1"]}</strong><span>{t["ihk2"]}</span>
+              </figcaption>
+            </figure>
+''' if name in SIEGEL_SEITEN else ""
     cols = "".join(
         f'<div class="footer-col"><span class="footer-col-title">{head}</span>'
         + "".join(f'<a href="{pre}{u}"{ident(i)}>{n}</a>' for u, n, i in links)
@@ -78,16 +91,7 @@ def footer(name, html):
             <a class="brand" href="{brand}"><svg class="brand-mark" aria-hidden="true">
                 <use href="{pre}assets/icons.svg?v={v}#pani" /></svg><span class="brand-text"><span class="brand-name">PANI</span><span class="brand-sub">Hausverwaltung</span></span></a>
             <p{ident("prinzipien")}>{tag}</p>
-            <address class="footer-contact">
-              <a href="{pre}{t["about"]}#vor-ort" aria-label="{t["addr"]}: Westfälische Straße 62, 10709 Berlin">Westfälische Straße 62, 10709 Berlin</a><a href="tel:+493023125150">030 23125 150</a><a href="mailto:info@pani-hv.de">info@pani-hv.de</a>
-            </address>
-            <figure class="certification-note">
-              <img src="{pre}assets/ihk-26a-weg-siegel-388.png" width="388" height="191" loading="lazy" decoding="async" alt="{t["ihk_alt"]}">
-              <figcaption>
-                <strong>{t["ihk1"]}</strong><span>{t["ihk2"]}</span>
-              </figcaption>
-            </figure>
-          </div>
+{siegel}          </div>
           <nav class="footer-links" aria-label="{t["navl"]}">
             {cols}
           </nav>
