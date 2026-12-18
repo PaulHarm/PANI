@@ -46,7 +46,8 @@
     );
     carousel.setAttribute("role", "region");
     carousel.setAttribute("aria-labelledby", "special-title");
-    carousel.dataset.direction = "next";
+    // data-direction appears with the first change only: CSS moves the
+    // slides on interaction, never on load or scroll.
 
     const selectors = slides.map((slide, index) => {
       const title = slide.querySelector("h3").textContent.trim();
