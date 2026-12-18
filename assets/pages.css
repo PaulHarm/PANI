@@ -1202,16 +1202,17 @@ body {
 .portal-preview-note a {
   flex-shrink: 0;
 }
+/* Team: Überschrift und Einleitung links, rechts je Person eine Zeile
+   zwischen Haarlinien. Name und Aufgabe stehen links, der Text rechts. */
 .about-team-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   grid-template-areas:
     "head people"
     "copy people";
   grid-template-rows: auto 1fr;
   align-items: start;
-  column-gap: 56px;
-  row-gap: 28px;
+  column-gap: var(--page-gap);
 }
 .about-team-head {
   grid-area: head;
@@ -1221,22 +1222,23 @@ body {
 }
 .about-team-copy {
   grid-area: copy;
+  padding-top: 24px;
 }
 .about-team-copy > p {
   line-height: 1.65;
-  max-width: 46ch;
+  max-width: 42ch;
 }
 .team-groups {
   grid-area: people;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 44px;
+  gap: clamp(40px, 4vw, 56px);
   min-width: 0;
 }
-/* Gruppenname wie die Spaltentitel im Footer: Fraunces, ohne Versalien. */
+/* Gruppenname wie die Spaltentitel im Footer: Fraunces, ohne Versalien.
+   Die Haarlinie darunter ist die obere Linie der ersten Person. */
 .team-group-label {
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
   font-family: var(--serif);
   font-size: 17px;
   line-height: 1.4;
@@ -1246,26 +1248,46 @@ body {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 40px;
+  border-bottom: 1px solid var(--line);
 }
 .team-member {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-rows: auto 1fr auto;
+  column-gap: clamp(24px, 3vw, 40px);
   min-width: 0;
-  padding-top: 22px;
+  padding-block: 24px 28px;
+  border-top: 1px solid var(--line);
 }
 .team-member h3 {
-  margin-bottom: 4px;
+  grid-area: 1 / 1;
+  margin: 0;
+  color: var(--green-dark);
 }
 .team-member-role {
+  grid-area: 2 / 1;
+  align-self: start;
+  margin-top: 6px;
   font-size: var(--text-small);
   font-weight: 500;
+  line-height: 1.45;
   color: var(--green);
-  margin-bottom: 10px;
 }
 .team-member p:not(.team-member-role) {
+  grid-area: 1 / 2 / 3 / 3;
+  margin: 0;
   line-height: 1.6;
-  max-width: 38ch;
+  max-width: 46ch;
+}
+.team-member-links {
+  grid-area: 3 / 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 6px;
+}
+.team-member-links .text-link {
+  color: var(--green);
 }
 .about-faq {
   display: grid;
@@ -1319,11 +1341,17 @@ body {
       "copy"
       "people";
     grid-template-rows: none;
-    row-gap: 24px;
+  }
+  .about-team-copy {
+    padding-top: 20px;
   }
   .team-groups {
-    margin-top: 12px;
-    gap: 36px;
+    margin-top: 44px;
+  }
+  /* Über die ganze Breite dieselbe Teilung wie die Kennzahlen darunter. */
+  .team-member {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--page-gap);
   }
 }
 @media (max-width: 800px) {
@@ -1340,19 +1368,27 @@ body {
   }
 }
 @media (max-width: 560px) {
-  .team-list {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .team-member {
-    padding-block: 20px;
+    display: block;
+    padding-block: 20px 24px;
   }
-  .team-member + .team-member {
-    border-top: 1px solid var(--line);
+  /* Die Namen sind hier kleiner als 22 px: Fraunces in 400 statt 300. */
+  .team-member h3 {
+    font-weight: 400;
   }
-  .team-member:last-child {
-    padding-bottom: 0;
+  .team-member-role {
+    margin-top: 4px;
+  }
+  .team-member p:not(.team-member-role) {
+    margin-top: 12px;
+  }
+  .team-member-links {
+    margin-top: 4px;
   }
 }
+/* Vor Ort: links Überschrift, Text und die Kontaktzeilen zwischen Haarlinien
+   wie im Kontaktbereich der Startseite, rechts die Karte und darunter die
+   Öffnungszeiten. Schmal folgen Öffnungszeiten und Karte den Kontaktzeilen. */
 .visit-section {
   background: var(--white);
 }
@@ -1361,70 +1397,34 @@ body {
 }
 .visit-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 90px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: var(--page-gap);
+  row-gap: 56px;
   align-items: start;
+}
+.visit-copy {
+  min-width: 0;
 }
 .visit-copy h2 {
   max-width: 430px;
 }
 .visit-copy > p {
   margin-top: 20px;
-  max-width: 420px;
-}
-.visit-heading {
-  font-family: var(--serif);
-  font-size: 17px;
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: 0;
-  color: var(--green-dark);
-  margin: 40px 0 12px;
-}
-.hours {
-  width: 100%;
-  max-width: 460px;
-  border-collapse: collapse;
-  font-size: var(--text-small);
-}
-.hours th,
-.hours td {
-  text-align: left;
-  vertical-align: top;
-  padding: 11px 0;
-  border-bottom: 1px solid var(--line);
-}
-.hours thead th {
-  padding-top: 0;
-  font-weight: 400;
-  color: var(--muted);
-}
-.hours tbody th {
-  font-weight: 500;
-  color: var(--ink);
-  padding-right: 24px;
-  white-space: nowrap;
-}
-.hours td {
-  color: var(--muted);
-}
-.hours-note {
-  font-size: var(--text-small);
-  margin-top: 12px;
-  max-width: 460px;
+  max-width: 42ch;
+  line-height: 1.65;
 }
 .visit-contacts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 24px 32px;
-  margin-top: 32px;
-  max-width: 460px;
+  margin-top: clamp(32px, 4vw, 56px);
+  border-top: 1px solid var(--line);
 }
+/* Bezeichnung und Angabe in einer Zeile, auf derselben Grundlinie. */
 .visit-contact {
-  min-width: 0;
-}
-.visit-contact:last-child {
-  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
+  align-items: first baseline;
+  column-gap: 24px;
+  padding-block: 12px 14px;
+  border-bottom: 1px solid var(--line);
 }
 /* Bezeichnung über einer Angabe: klein und ruhig wie im Kontaktbereich der
    Startseite, ohne Versalien. */
@@ -1433,8 +1433,11 @@ body {
   font-size: var(--text-small);
   color: var(--muted);
 }
+.visit-value {
+  min-width: 0;
+}
 /* Kontaktangaben wie im Kontaktbereich der Startseite: Plex, 17 px. */
-.visit-contact a {
+.visit-value > a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -1442,15 +1445,17 @@ body {
   color: var(--green-dark);
   white-space: nowrap;
 }
-.visit-contact a:hover {
+.visit-value > a:hover {
   color: var(--accent);
 }
 .visit-emergency p {
+  margin-bottom: 4px;
   font-size: var(--text-small);
   line-height: 1.55;
-  margin-top: 6px;
+  max-width: 40ch;
 }
 .visit-contact address {
+  padding-block: 10px 2px;
   font-style: normal;
   line-height: 1.6;
   color: var(--ink);
@@ -1458,36 +1463,87 @@ body {
 .visit-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 28px;
-  margin-top: 18px;
+  gap: 0 24px;
+}
+.visit-links .text-link {
+  color: var(--green);
+}
+.visit-side {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  min-width: 0;
+}
+.visit-heading {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--green-dark);
+  margin: 0 0 14px;
+}
+/* Die Kopfzeile "Tag, Zeit" bleibt für Screenreader, sichtbar genügen die
+   Zeilen selbst. */
+.hours {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid var(--line);
+}
+.hours thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.hours th,
+.hours td {
+  text-align: left;
+  vertical-align: top;
+  padding: 12px 0 13px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.5;
+}
+.hours tbody th {
+  width: 42%;
+  padding-right: 24px;
+  font-weight: 400;
+  color: var(--ink);
+}
+.hours td {
+  color: var(--ink);
+}
+.hours-note {
+  font-size: var(--text-small);
+  line-height: 1.55;
+  margin-top: 12px;
+  max-width: 56ch;
 }
 .visit-map {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
-@media (min-width: 801px) {
-  .visit-map {
-    position: sticky;
-    top: calc(var(--header-height) + 24px);
-  }
+/* Karte: eine randlose Fläche im Salbeiton mit gezeichneten Straßen und der
+   Nadel in der Mitte; Einwilligung und Hinweis stehen darunter. */
+.map-placeholder {
+  display: flex;
+  flex-direction: column;
 }
-.map-placeholder,
+.map-canvas,
 .map-frame {
   flex: none;
   width: 100%;
-  height: min(460px, 60vh);
-  min-height: 280px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
+  height: clamp(260px, 30vw, 440px);
+  border: 0;
   background: #e3e9e2;
 }
-.map-placeholder {
+.map-canvas {
   position: relative;
   overflow: hidden;
-  display: grid;
-  place-items: center;
-  padding: 32px;
 }
 .map-frame {
   display: block;
@@ -1499,40 +1555,52 @@ body {
   height: 100%;
   color: #fff;
 }
-.map-card {
-  position: relative;
-  max-width: 340px;
-  padding: 26px 26px 22px;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-}
-.map-card > .icon {
-  width: 24px;
-  height: 24px;
-  color: var(--green);
-  margin-bottom: 12px;
-}
+/* Die Spitze der Nadel liegt in der Mitte der Fläche, die Anschrift darunter
+   deckt die Straßenlinien mit dem Grundton ab, damit sie lesbar bleibt. */
 .map-address {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  transform: translate(-50%, -28px);
   font-size: var(--text-small);
+  line-height: 1.45;
+  text-align: center;
   color: var(--ink);
+}
+.map-address > .icon {
+  width: 28px;
+  height: 28px;
+  color: var(--green-dark);
+}
+.map-address > span {
+  margin-top: 6px;
+  padding: 4px 10px 6px;
+  background: #e3e9e2;
 }
 .map-address strong {
   display: block;
-  font-family: var(--serif);
-  font-size: var(--heading-card);
-  font-weight: 300;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  margin-bottom: 4px;
+  font-size: var(--text-lead);
+  font-weight: 500;
+  color: var(--green-dark);
 }
-.map-card [data-map-consent] {
-  margin-top: 18px;
+.map-consent:not([hidden]) {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px 28px;
+  padding-top: 18px;
+}
+.map-consent .button {
+  flex: none;
 }
 .map-note {
   font-size: var(--text-small);
   line-height: 1.55;
-  margin-top: 14px;
+  max-width: 52ch;
 }
 .map-note a {
   text-decoration: underline;
@@ -1544,39 +1612,47 @@ body {
   padding: 0;
   background: none;
   border: 0;
-  color: var(--ink);
+  color: var(--green);
 }
-@media (max-width: 1050px) {
-  .visit-grid {
-    gap: 50px;
+@media (min-width: 801px) {
+  .visit-map {
+    order: -1;
+  }
+}
+/* Mittlere Breiten: die linke Spalte ist schmal, die Bezeichnung steht
+   deshalb über der Angabe. */
+@media (min-width: 801px) and (max-width: 1050px) {
+  .visit-contact {
+    display: block;
+    padding-block: 14px 12px;
   }
 }
 @media (max-width: 800px) {
   .visit-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 38px;
   }
-  .map-placeholder,
-  .map-frame {
-    height: min(380px, 55vh);
+  .visit-contacts,
+  .hours {
+    max-width: 640px;
   }
 }
 @media (max-width: 560px) {
-  .visit-contacts {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+  .visit-grid {
+    row-gap: 44px;
+  }
+  .visit-side {
+    gap: 40px;
+  }
+  .visit-contact {
+    display: block;
+    padding-block: 14px 12px;
   }
   .hours tbody th {
-    white-space: normal;
-    padding-right: 14px;
+    width: auto;
+    padding-right: 16px;
   }
-  .map-placeholder,
-  .map-frame {
-    height: min(320px, 45vh);
-    min-height: 240px;
-  }
-  .map-placeholder {
-    padding: 20px;
+  .map-consent:not([hidden]) {
+    flex-direction: column;
   }
 }
 .inline-link {
@@ -1937,6 +2013,50 @@ body {
   }
   .about-switch-copy .text-link {
     margin-top: 16px;
+  }
+}
+/* Seitengebunden (Runde 2): die Verweise unter "Was wir verwalten" als Liste
+   zwischen Haarlinien, der Hinweis zum Wechsel als ruhige Zeile direkt vor
+   dem Abschluss. Die Grundregeln teilt die Seite "Hausverwaltung verkaufen". */
+/* Die zweite Spalte beginnt dort, wo in den übrigen Abschnitten der Text
+   neben der Überschrift steht (5 zu 7). */
+.about-page .about-facts-list {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3.5fr) minmax(0, 3.5fr);
+  gap: 0 var(--page-gap);
+}
+.about-page .about-fact-links {
+  align-items: stretch;
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.about-page .about-fact-links .text-link {
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+.about-page .about-fact-links .text-link:hover {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+}
+.about-page .detail-section.about-switch {
+  padding-block: clamp(48px, 5vw, 80px);
+  background: var(--white);
+}
+@media (max-width: 1050px) {
+  .about-page .about-facts-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .about-page .about-fact-links {
+    margin-top: 16px;
+  }
+  .about-page .about-fact {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--page-gap);
+  }
+  /* Die Verweisliste schließt den letzten Eintrag selbst mit einer Haarlinie. */
+  .about-page .about-fact:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
   }
 }
 
