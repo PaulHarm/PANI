@@ -23,7 +23,7 @@ Es ruft drei Schritte in fester Reihenfolge. Jeder lässt sich auch einzeln star
 |---|---|
 | `nav.py` | Baut Desktop- und Mobilmenü in jede Seite und schreibt die Hausgrafik des Menüs aus `_illus/kit.html` nach `assets/nav-house.svg`. Menütexte, Reihenfolge und die Texte der Menükarte stehen oben in der Datei, getrennt für Deutsch (`DE`) und Englisch (`EN`). |
 | `kopf.py` | Setzt den Kopf-Block zwischen `<!-- kopf:start -->` und `<!-- kopf:ende -->`: Themenfarbe, Icons, Manifest, Schrift-Preload, CSS und Skripte. Danach bekommt jeder `?v=`-Wert im ganzen Dokument die Version der Datei, auf die er zeigt (auch `icons.svg` im Seiteninhalt und die Icons im Manifest). |
-| `seo.py` | Schreibt die Brotkrumen-Daten (`BreadcrumbList`) vor `</head>`, zieht `og:title` und `og:description` an Titel und Description nach und erzeugt `sitemap.xml` mit `lastmod`. |
+| `seo.py` | Schreibt die Brotkrumen-Daten (`BreadcrumbList`) vor `</head>`, auf den Leistungsseiten aus der Tabelle `LEISTUNGEN` außerdem `Service` und `WebPage` (Name aus der Tabelle, Beschreibung aus der Description, Anbieter aus dem Organisationsblock in `index.html`), zieht `og:title` und `og:description` an Titel und Description nach und erzeugt `sitemap.xml` mit `lastmod`. |
 
 Der Kopf-Block lädt CSS immer in dieser Reihenfolge: `site.css`, `pages.css`, dann `refined-pages.css` (auf den Startseiten stattdessen `home.css`), dann `enquiry.css`. Skripte kommen nur dorthin, wo der Seiteninhalt sie braucht:
 

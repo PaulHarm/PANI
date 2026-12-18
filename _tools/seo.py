@@ -4,8 +4,14 @@
    <script type="application/ld+json" data-gen="breadcrumb"> vor </head>.
    Die sichtbaren Brotkrumen bleiben, wie sie sind. Seiten ohne Brotkrumen
    bekommen keine Daten, ein verwaister Block wird entfernt.
-2. og:title und og:description folgen <title> und der Description.
-3. sitemap.xml: alle Seiten außer 404.html und Weiterleitungsseiten, je mit
+2. Leistungsdaten (Service und WebPage) als JSON-LD für die Seiten in
+   LEISTUNGEN, als <script type="application/ld+json" data-gen="leistung">
+   vor </head>. Der Name kommt aus LEISTUNGEN (die Begriffe aus der README),
+   die Beschreibung aus der Description der Seite, der Anbieter aus dem
+   Organisationsblock der Startseite (index.html). Neue Behauptungen
+   entstehen so nicht. Ein verwaister Block wird entfernt.
+3. og:title und og:description folgen <title> und der Description.
+4. sitemap.xml: alle Seiten außer 404.html und Weiterleitungsseiten, je mit
    lastmod. Das ist das Datum des jüngsten Commits, in dem sich <main>
    geändert hat (?v=-Werte und Leerraum zählen nicht). Weicht der
    Arbeitsstand vom letzten Commit ab, gilt das heutige Datum. Reihenfolge,
@@ -39,6 +45,32 @@ GLIED = re.compile(
     re.S,
 )
 ERZEUGT = re.compile(r"[ \t]*" + re.escape(MARKE) + r".*?</script>[ \t]*\n", re.S)
+
+# Leistungsseiten: Dateiname zu Name der Leistung. Die Namen folgen der
+# Begriffstabelle in README.md und den Überschriften der Seiten. Nur Seiten,
+# die eine Leistung für Eigentümer beschreiben; Wechsel, Reporting,
+# Mieterservice und „Hausverwaltung verkaufen“ bewusst nicht.
+LEISTUNGEN = {
+    "weg.html": "WEG-Verwaltung",
+    "miethaus.html": "Miethausverwaltung",
+    "sondereigentum.html": "Sondereigentumsverwaltung (SEV)",
+    "zinshaus.html": "Zinshausverwaltung",
+    "nachfolge.html": "Hausverwaltung bei Nachfolge und Übergang",
+    "sanierung.html": "Energetische Sanierung",
+    "baubetreuung.html": "Baubetreuung",
+    "en-weg.html": "WEG management",
+    "en-miethaus.html": "Rental building management",
+    "en-sondereigentum.html": "Individual apartment management (SEV)",
+    "en-zinshaus.html": "Zinshaus management",
+    "en-succession.html": "Property management through succession",
+    "en-renovation.html": "Energy renovation",
+    "en-construction-support.html": "Construction support",
+}
+STARTSEITE = "index.html"
+GEBIET = {"@type": "City", "name": "Berlin"}
+LEISTUNG_MARKE = '<script type="application/ld+json" data-gen="leistung">'
+LEISTUNG_ERZEUGT = re.compile(r"[ \t]*" + re.escape(LEISTUNG_MARKE) + r".*?</script>[ \t]*\n", re.S)
+LD_BLOCK = re.compile(r'<script\b[^>]*\btype="application/ld\+json"[^>]*>(.*?)</script>', re.S)
 
 
 def klartext(markup):
@@ -87,6 +119,13 @@ def brotkrumen(stand, fn, s):
     return glieder + [(eigener, adresse)]
 
 
+def ld_block(marke, daten):
+    # "</" darf in einem Skriptblock nicht roh stehen.
+    roh = json.dumps(daten, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    innen = "\n".join(EINZUG + "  " + z for z in roh.split("\n"))
+    return f"{EINZUG}{marke}\n{innen}\n{EINZUG}</script>\n"
+
+
 def brotkrumen_block(glieder):
     daten = {
         "@context": "https://schema.org",
@@ -96,10 +135,7 @@ def brotkrumen_block(glieder):
             for i, (name, adresse) in enumerate(glieder, 1)
         ],
     }
-    # "</" darf in einem Skriptblock nicht roh stehen.
-    roh = json.dumps(daten, ensure_ascii=False, indent=2).replace("</", "<\\/")
-    innen = "\n".join(EINZUG + "  " + z for z in roh.split("\n"))
-    return f"{EINZUG}{MARKE}\n{innen}\n{EINZUG}</script>\n"
+    return ld_block(MARKE, daten)
 
 
 def brotkrumen_setzen(stand, fn, s):
@@ -109,10 +145,86 @@ def brotkrumen_setzen(stand, fn, s):
     block = brotkrumen_block(glieder)
     if ERZEUGT.search(s):
         return ERZEUGT.sub(lambda m: block, s, count=1)
+    return vor_head(fn, s, block)
+
+
+def vor_head(fn, s, block):
     s2, n = re.subn(r"^[ \t]*</head>", lambda m: block + m.group(0), s, count=1, flags=re.M)
     if n != 1:
         raise Fehler(f"{fn}: </head> steht nicht am Zeilenanfang")
     return s2
+
+
+# ---------------------------------------------------------------------------
+# Leistungsdaten
+# ---------------------------------------------------------------------------
+
+def knoten(daten):
+    """Alle Objekte eines JSON-LD-Blocks, auch die im @graph."""
+    for d in daten if isinstance(daten, list) else [daten]:
+        if isinstance(d, dict):
+            yield d
+            yield from (g for g in d.get("@graph", []) if isinstance(g, dict))
+
+
+def anbieter(stand):
+    """Verweis auf die Organisation: @type, @id, name und url aus dem
+    Organisationsblock der Startseite. So kann eine Leistungsseite der
+    Startseite nicht widersprechen."""
+    for roh in LD_BLOCK.findall(stand.text(STARTSEITE)):
+        try:
+            daten = json.loads(roh)
+        except ValueError as e:
+            raise Fehler(f"{STARTSEITE}: JSON-LD nicht lesbar ({e})")
+        for k in knoten(daten):
+            if str(k.get("@id", "")).endswith("#organisation"):
+                fehlt = [f for f in ("@type", "name", "url") if not k.get(f)]
+                if fehlt:
+                    raise Fehler(f"{STARTSEITE}: Organisationsblock ohne {', '.join(fehlt)}")
+                return {f: k[f] for f in ("@type", "@id", "name", "url")}
+    raise Fehler(f"{STARTSEITE}: kein JSON-LD-Objekt mit @id …#organisation")
+
+
+def leistung_block(stand, fn, s):
+    adresse = kanonisch(s)
+    titel = re.search(r"<title>(.*?)</title>", s, re.S)
+    beschreibung = re.search(r'<meta\b(?=[^>]*\bname="description")[^>]*\bcontent="([^"]*)"', s)
+    if not adresse or not titel or not beschreibung:
+        raise Fehler(f"{fn}: Canonical, Titel oder Description für die Leistungsdaten fehlt")
+    org = anbieter(stand)
+    daten = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": adresse,
+                "url": adresse,
+                "name": klartext(titel.group(1)),
+                "inLanguage": nav.sprache(s),
+                "isPartOf": {"@id": org["url"] + "#website"},
+                "mainEntity": {"@id": adresse + "#leistung"},
+            },
+            {
+                "@type": "Service",
+                "@id": adresse + "#leistung",
+                "name": LEISTUNGEN[fn],
+                "description": html.unescape(beschreibung.group(1)),
+                "url": adresse,
+                "provider": org,
+                "areaServed": GEBIET,
+            },
+        ],
+    }
+    return ld_block(LEISTUNG_MARKE, daten)
+
+
+def leistung_setzen(stand, fn, s):
+    if fn not in LEISTUNGEN:
+        return LEISTUNG_ERZEUGT.sub("", s, count=1)
+    block = leistung_block(stand, fn, s)
+    if LEISTUNG_ERZEUGT.search(s):
+        return LEISTUNG_ERZEUGT.sub(lambda m: block, s, count=1)
+    return vor_head(fn, s, block)
 
 
 # ---------------------------------------------------------------------------
@@ -270,7 +382,12 @@ def anwenden(stand, seiten=None):
         s = stand.text(fn)
         if fn in nav.RECHTSSEITEN or nav.ist_weiterleitung(s):
             continue
-        stand.setze(fn, og_setzen(brotkrumen_setzen(stand, fn, s)))
+        s = brotkrumen_setzen(stand, fn, s)
+        s = leistung_setzen(stand, fn, s)
+        stand.setze(fn, og_setzen(s))
+    fehlen = sorted(fn for fn in LEISTUNGEN if not stand.gibt(fn))
+    if fehlen:
+        raise Fehler(f"LEISTUNGEN nennt fehlende Seiten: {', '.join(fehlen)}")
     sitemap(stand)
 
 

@@ -26,22 +26,41 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "RealEstateAgent",
-        "@id": "https://www.pani-hv.de/#organisation",
-        "name": "PANI Hausverwaltung",
-        "url": "https://www.pani-hv.de/",
-        "logo": "https://www.pani-hv.de/icon-512.png",
-        "image": "https://www.pani-hv.de/icon-512.png",
-        "email": "info@pani-hv.de",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Westfälische Straße 62",
-          "postalCode": "10709",
-          "addressLocality": "Berlin",
-          "addressCountry": "DE"
-        },
-        "areaServed": { "@type": "City", "name": "Berlin" },
-        "knowsLanguage": ["de", "en"]
+        "@graph": [
+          {
+            "@type": "RealEstateAgent",
+            "@id": "https://www.pani-hv.de/#organisation",
+            "name": "PANI Hausverwaltung",
+            "alternateName": ["PANI", "PANI Property Management"],
+            "url": "https://www.pani-hv.de/",
+            "logo": "https://www.pani-hv.de/icon-512.png",
+            "image": "https://www.pani-hv.de/icon-512.png",
+            "email": "info@pani-hv.de",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Westfälische Straße 62",
+              "postalCode": "10709",
+              "addressLocality": "Berlin",
+              "addressCountry": "DE"
+            },
+            "areaServed": { "@type": "City", "name": "Berlin" },
+            "knowsLanguage": ["de", "en"],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer service",
+              "email": "info@pani-hv.de",
+              "availableLanguage": ["de", "en"]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.pani-hv.de/#website",
+            "url": "https://www.pani-hv.de/",
+            "name": "PANI Hausverwaltung",
+            "inLanguage": ["de", "en"],
+            "publisher": { "@id": "https://www.pani-hv.de/#organisation" }
+          }
+        ]
       }
     </script>
 
