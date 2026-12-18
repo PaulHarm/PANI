@@ -10,22 +10,29 @@ angelegt: Grün auf Papierton, nach hinten heller, Licht von links oben
 (Schraffuren und Baumschatten liegen deshalb immer rechts unten).
 
 Aufbau von vorn nach hinten:
-- Querstraße mit Gehweg, Straßenbäumen, Laternen, Fußgängern und Radfahrern,
-- eine Reihe Gründerzeithäuser, in der Mitte geöffnet,
-- dort ein Platz mit zwei Rasenstücken und ein Boulevard mit Linden in Flucht
-  auf das Brandenburger Tor,
-- dahinter die Baumkronen des Tiergartens und zwei Reihen schlichter Häuser,
-- am Horizont von West nach Ost Funkturm, Gedächtniskirche, Siegessäule,
-  ein Baukran, Reichstag, Berliner Dom, Fernsehturm und Rotes Rathaus,
+- Querstraße mit Gehweg, Straßenbäumen, Laternen, Fußgängern und Radfahrern; rechts
+  führt sie auf einer Brücke mit Brüstung über die Spree,
+- eine Reihe Gründerzeithäuser mit wechselnder Traufhöhe, in der Mitte geöffnet,
+- dort ein Platz mit zwei Rasenstücken und Brunnen vor dem Brandenburger Tor und drei
+  Paar Linden in Flucht,
+- dahinter der Tiergarten als geschlossenes Laubdach und zwei Reihen schlichter Häuser,
+- am Horizont von West nach Ost Funkturm, Gedächtniskirche (Turmruine, Achteck,
+  Glockenturm), Siegessäule, ein Baukran, Reichstag, Berliner Dom, Fernsehturm und
+  Rotes Rathaus,
 - rechts die Spree mit Ufermauer, Schiffen und Oberbaumbrücke.
 
-Rücksichten auf die Seite: Der mobile Ausschnitt (etwa x 800 bis 1910) enthält
-Tor und Fernsehturm. Unten rechts (x über 1930, y über 660) liegt eine
-schwebende Schaltfläche über der Zeichnung, dort steht nichts Wichtiges.
+Die Wahrzeichen folgen in Umriss und Verhältnissen den echten Bauten (Maße stehen
+jeweils an der Funktion), sind aber vereinfacht gezeichnet.
 
-Alles entsteht aus festen Zufallszahlen (SEED); ein zweiter Lauf ergibt
-dieselbe Datei. Wer die Stadt anders haben will, ändert SEED oder die Listen
-unten und lässt danach `python _tools/build.py` laufen.
+Rücksichten auf die Seite: Der mobile Ausschnitt (object-position 68 %, bei 390 Pixeln
+Breite etwa x 925 bis 1965) zeigt Kran, Tor, Dom und Fernsehturm und endet vor dem
+Roten Rathaus. Die schwebende Mieterservice-Pille liegt am Seitenende auf der
+Copyright-Leiste unter der Zeichnung; beim Scrollen gleitet sie über die rechte untere
+Ecke (Brücke und Wasser), dort steht nichts Wichtiges.
+
+Alles entsteht aus festen Zufallszahlen (SEED, je Bildteil eine eigene Folge, siehe
+R in build); ein zweiter Lauf ergibt dieselbe Datei. Wer die Stadt anders haben will,
+ändert SEED oder die Listen unten und lässt danach `python _tools/build.py` laufen.
 """
 import math
 import random
@@ -228,11 +235,15 @@ def tree_symbol(tid, rng, tw, th, form):
             f'{"".join(balls)}</g>')
 
 
-def tree(x, y, s, rng, kind=None, c=None):
-    """Ein Baum. Ohne c kommen die Farben von der umgebenden Gruppe (siehe leaves)."""
+def tree(x, y, s, rng, kind=None, c=None, sy=None):
+    """Ein Baum. Ohne c kommen die Farben von der umgebenden Gruppe (siehe leaves).
+    sy staucht oder streckt die Krone in der Höhe (breite, flache Kronen in der Ferne)."""
     kind = rng.randrange(5) if kind is None else kind
     col = f' fill="{c["leaf"]}" stroke="{c["hi"]}" color="{c["sh"]}"' if c else ""
-    sc = "" if s == 1 else f" scale({n2(s)})"
+    if sy is not None and abs(sy - s) > .005:
+        sc = f" scale({n2(s)} {n2(sy)})"
+    else:
+        sc = "" if s == 1 else f" scale({n2(s)})"
     return f'<use href="#t{kind}" transform="translate({n(x)} {n(y)}){sc}"{col}/>'
 
 
@@ -244,11 +255,12 @@ def leaves(c, inner):
 # Häuser
 # ---------------------------------------------------------------------------
 
-def front_house(w, rng, c, roof):
+def front_house(w, rng, c, roof, nf=None):
     """Gründerzeithaus in Ansicht. Ursprung unten links, y nach oben negativ."""
     k = c["k"]
     gf, fh = 60, 46
-    nf = rng.choice([3, 4, 4, 4, 5, 5])
+    pick = rng.choice([3, 4, 4, 4, 5, 5])
+    nf = nf or pick
     top = -(gf + nf * fh)
     o = []
     tone = rng.random()
@@ -480,42 +492,47 @@ def mid_house(w, rng, c):
 # ---------------------------------------------------------------------------
 
 def fernsehturm(c):
+    """Fernsehturm: Betonschaft, unten etwa sechs Hundertstel der Höhe breit, Kugel mit gut
+    einem Zehntel der Höhe als Durchmesser auf knapp drei Fünfteln, darüber ein kurzer
+    Schaftrest und die rot-weiß gebänderte Antenne (hier dunkel und hell)."""
     k = c["k"]
     o = []
     hgt = 500
-    sy = -hgt * .56  # Kugelmitte
-    o.append(path(f"M-13 0L-5.5 {n(sy + 26)}h11L13 0z", fill=c["fac"]))
-    o.append(path(f"M4 0L2 {n(sy + 26)}h3.5L13 0z", fill=f"url(#d{k})", stroke="none"))
-    o.append(path(f"M-2 0V{n(sy + 26)}", fill="none", stroke_width=".8"))
-    # Kugel
-    o.append(circle(0, sy, 33, fill=c["fac"]))
-    o.append(f'<path d="M6 {n(sy - 32.4)}a33 33 0 0 1 0 64.8a52 52 0 0 0 0 -64.8z" fill="url(#d{k})" stroke="none"/>')
+    r = 26
+    sy = -hgt * .58  # Kugelmitte
+    o.append(path(f"M-15 0L-5 {n(sy + r - 4)}h10L15 0z", fill=c["fac"]))
+    o.append(path(f"M4.5 0L1.8 {n(sy + r - 4)}h3.2L15 0z", fill=f"url(#d{k})", stroke="none"))
+    o.append(path(f"M-2 0V{n(sy + r - 4)}", fill="none", stroke_width=".8"))
+    # Kugel mit Fensterband knapp unter der Mitte
+    o.append(circle(0, sy, r, fill=c["fac"]))
+    o.append(f'<path d="M5 {n(sy - r * .98)}a{r} {r} 0 0 1 0 {n(2 * r * .98)}a{r * 1.55} {r * 1.55} 0 0 0 0 {n(-2 * r * .98)}z" fill="url(#d{k})" stroke="none"/>')
     bands = ""
-    for dy, sag in ((-20, 5), (-9, 7), (3, 8), (9, 8), (20, 5)):
-        hw = math.sqrt(33 ** 2 - dy ** 2)
+    for dy, sag in ((-17, 4), (-8, 5.5), (11, 6), (18, 4)):
+        hw = math.sqrt(r ** 2 - dy ** 2)
         bands += f"M{n(-hw)} {n(sy + dy)}q{n(hw)} {sag} {n(2 * hw)} 0"
-    o.append(path(bands, fill="none", stroke_width="1"))
-    o.append(path(f"M-32.4 {n(sy + 3)}q32.4 8 64.8 0v6q-32.4 8 -64.8 0z", fill=c["dark"], stroke="none"))
-    # Antennenträger
-    o.append(path(f"M-9 {n(sy - 31.5)}l2 -16h14l2 16", fill=c["fac"]))
-    o.append(path(rect(-5.5, sy - 110, 11, 62), fill=c["fac"]))
-    o.append(path(rect(-5.5, sy - 110, 11, 62), fill=f"url(#h{k})", stroke="none"))
-    o.append(path(f"M-8 {n(sy - 78)}h16M-8 {n(sy - 94)}h16", fill="none"))
-    ay = sy - 110
-    o.append(path(rect(-3, ay - 86, 6, 86), fill=c["fac"]))
-    stripes = "".join(rect(-3, ay - 86 + i * 17, 6, 8.5) for i in range(5))
-    o.append(path(stripes, fill=c["dark"], stroke="none"))
-    o.append(path(f"M0 {n(ay - 86)}V{n(-hgt)}", fill="none", stroke_width="1.6"))
+    o.append(path(bands, fill="none", stroke_width=".9"))
+    w0 = math.sqrt(r ** 2 - 1.5 ** 2)
+    o.append(path(f"M{n(-w0)} {n(sy + 1.5)}q{n(w0)} 6.4 {n(2 * w0)} 0v5.4q{n(-w0)} 6.4 {n(-2 * w0)} 0z", fill=c["dark"], stroke="none"))
+    # Schaftrest und Antenne
+    o.append(path(f"M-6 {n(sy - r + .6)}l1.2 -9h9.6l1.2 9", fill=c["fac"]))
+    o.append(path(rect(-4.8, sy - r - 34, 9.6, 25), fill=c["fac"]) + path(rect(-4.8, sy - r - 34, 9.6, 25), fill=f"url(#h{k})", stroke="none"))
+    ay = sy - r - 34
+    o.append(path(rect(-2.8, ay - 96, 5.6, 96), fill=c["fac"]))
+    o.append(path("".join(rect(-2.8, ay - 96 + i * 16, 5.6, 8) for i in range(6)), fill=c["dark"], stroke="none"))
+    o.append(path(f"M0 {n(ay - 96)}V{n(-hgt)}", fill="none", stroke_width="1.5"))
     return o
 
 
 def funkturm(c):
+    """Funkturm: schlanker Stahlfachwerkturm, unten gut ein Siebtel so breit wie hoch, mit
+    dem breiten Restaurant auf gut einem Drittel und der Aussichtsplattform auf fünf Sechsteln
+    der Höhe. Die Füße stehen auf vier Sockeln."""
     o = []
     hgt = 300
 
     def hw(t):
-        return 31 * (1 - t) ** 1.2 + 4.4
-    lv = [0, .1, .2, .3, .37, .45, .53, .61, .69, .77, .84]
+        return 20 * (1 - t) ** 1.3 + 3.4
+    lv = [0, .06, .13, .2, .27, .34, .4, .47, .54, .61, .68, .76, .84]
     d = ""
     ts = [i / 30 * .84 for i in range(31)]
     left = "M" + " L".join(f"{n(-hw(t))} {n(-hgt * t)}" for t in ts)
@@ -524,49 +541,72 @@ def funkturm(c):
         ya, yb, wa_, wb_ = -hgt * a, -hgt * b, hw(a), hw(b)
         d += f"M{n(-wa_)} {n(ya)}L{n(wb_)} {n(yb)}M{n(wa_)} {n(ya)}L{n(-wb_)} {n(yb)}M{n(-wb_)} {n(yb)}H{n(wb_)}"
     o.append(path(left + right, fill="none", stroke_width="1.8"))
-    o.append(path(d, fill="none", stroke_width=".9"))
+    o.append(path(d, fill="none", stroke_width=".85"))
+    # Bogen zwischen den Füßen und die Sockel
+    o.append(path(f"M{n(-hw(.06))} {n(-hgt * .06)}Q0 {n(-hgt * .1)} {n(hw(.06))} {n(-hgt * .06)}", fill="none", stroke_width=".9"))
+    o.append(path(rect(-hw(0) - 4, -4, 8, 4) + rect(hw(0) - 4, -4, 8, 4), fill=c["fac"], stroke_width=".9"))
     # Restaurant und Plattform
-    ry = -hgt * .34
-    o.append(path(f"M-25 {n(ry)}l3 9h44l3 -9v-9h-50z", fill=c["fac"]))
-    o.append(path(f"M-23 {n(ry - 4.5)}h46", fill="none", stroke_dasharray="3 2", stroke_width="3", stroke=c["dark"]))
+    ry = -hgt * .37
+    o.append(path(f"M-21 {n(ry)}l3 7h36l3 -7v-10h-42z", fill=c["fac"]))
+    o.append(path(f"M-19 {n(ry - 5)}h38", fill="none", stroke_dasharray="3 2", stroke_width="3.2", stroke=c["dark"]))
     py = -hgt * .84
-    o.append(path(f"M-11 {n(py)}h22v-10h-22z", fill=c["fac"]))
-    o.append(path(f"M-9 {n(py - 5)}h18", fill="none", stroke_dasharray="2 2", stroke_width="2.4", stroke=c["dark"]))
-    o.append(path(f"M-7 {n(py - 10)}L-3 {n(py - 26)}h6L7 {n(py - 10)}", fill=c["fac"]))
-    o.append(path(f"M0 {n(py - 26)}V{n(-hgt)}", fill="none", stroke_width="1.5"))
+    o.append(path(f"M-10 {n(py)}h20v-9h-20z", fill=c["fac"]))
+    o.append(path(f"M-8 {n(py - 4.5)}h16", fill="none", stroke_dasharray="2 2", stroke_width="2.2", stroke=c["dark"]))
+    o.append(path(f"M-6 {n(py - 9)}L-3 {n(py - 24)}h6L6 {n(py - 9)}", fill=c["fac"]))
+    o.append(path(f"M0 {n(py - 24)}V{n(-hgt)}", fill="none", stroke_width="1.5"))
     return o
 
 
 def gedaechtniskirche(c):
-    """Alte Turmruine mit abgebrochenem Helm, daneben Achteck und Glockenturm."""
+    """Kaiser-Wilhelm-Gedächtniskirche: die Ruine des alten Hauptturms mit dem
+    abgebrochenen, hohlen Helm, davor die niedrige Gedenkhalle, links das flache Achteck
+    und rechts der schlanke Sechseckturm der neuen Kirche (beide mit Wabengitter).
+
+    Maße nach dem Bau: Achteck etwa halb so breit und knapp ein Drittel so hoch wie die
+    Ruine, der Glockenturm gut drei Viertel so hoch.
+    """
     k = c["k"]
     o = []
-    # Neuer Kirchenbau (flaches Achteck) links
-    o.append(path(rect(-90, -40, 52, 40), fill=c["fac"]) + path(rect(-90, -40, 52, 40), fill=f"url(#g{k})", stroke="none"))
-    o.append(path(rect(-51, -40, 13, 40), fill=f"url(#d{k})", stroke="none"))
-    o.append(path("M-77 -40V0M-51 -40V0M-92 -40h56", fill="none"))
-    # Neuer Glockenturm (Sechseck) rechts
-    o.append(path(rect(34, -124, 25, 124), fill=c["fac"]) + path(rect(34, -124, 25, 124), fill=f"url(#g{k})", stroke="none"))
-    o.append(path(rect(50, -124, 9, 124), fill=f"url(#d{k})", stroke="none"))
-    o.append(path("M50 -124V0M32.5 -124h28M46.5 -124v-15M42.5 -133h8", fill="none"))
-    # Alte Turmruine: Helmstumpf mit ausgebrochener Spitze
-    o.append(path("M-17 -86L-10.5 -134l3 6 2.5 -12 3.5 9 3 -7 3 11 3 -4 2.5 5L17 -86z", fill=c["fac"]))
-    o.append(path("M6 -86L4.5 -127l3 -4 2.5 5L17 -86z", fill=f"url(#d{k})", stroke="none"))
-    o.append(path("M-6.5 -86L-4.5 -137M6 -86L4.5 -130", fill="none", stroke_width=".8"))
-    o.append(path("M-2.2 -110v-9a2.2 2.2 0 0 1 4.4 0v9z", fill=c["dark"], stroke="none"))
+    # Achteck: drei sichtbare Seiten, flaches Dach
+    ox0, ox1, oh = -114, -42, 44
+    o.append(path(rect(ox0, -oh, ox1 - ox0, oh), fill=c["fac"]) + path(rect(ox0, -oh, ox1 - ox0, oh), fill=f"url(#g{k})", stroke="none"))
+    e1, e2 = ox0 + 15, ox1 - 15
+    o.append(path(rect(e2, -oh, ox1 - e2, oh), fill=f"url(#d{k})", stroke="none"))
+    o.append(path(f"M{e1} -{oh}V0M{e2} -{oh}V0M{ox0 - 2} -{oh}h{ox1 - ox0 + 4}M{ox0} -{oh + 3}h{ox1 - ox0}", fill="none"))
+    o.append(path(rect(ox0 + 2, -oh - 3, ox1 - ox0 - 4, 3), fill=c["fac"], stroke="none"))
+    o.append(path(f"M{ox0} -{oh - 6}H{ox1}", fill="none", stroke_width=".6"))
+    # Glockenturm: Sechseck, drei Seiten sichtbar
+    bx, bw, bh = 46, 24, 114
+    o.append(path(rect(bx - bw / 2, -bh, bw, bh), fill=c["fac"]) + path(rect(bx - bw / 2, -bh, bw, bh), fill=f"url(#g{k})", stroke="none"))
+    o.append(path(rect(bx + bw / 4, -bh, bw / 4, bh), fill=f"url(#d{k})", stroke="none"))
+    o.append(path(f"M{n(bx - bw / 4)} -{bh}V0M{n(bx + bw / 4)} -{bh}V0M{n(bx - bw / 2 - 1.5)} -{bh}h{bw + 3}", fill="none"))
+    o.append(path(f"M{bx} -{bh}v-12M{bx - 3.5} -{bh + 8}h7", fill="none", stroke_width="1.1"))
+    # Gedenkhalle vor dem Turm mit Pultdächern
+    o.append(path("M-30 0V-22h4l1.4 -3 2 2.2 1.6 -4 4 2.6V0zM30 0V-22h-4l-1.6 -2.4 -2.2 3 -1.4 -3.6 -3.8 1.6V0z", fill=c["fac"]))
+    o.append(path("M-26 -5V-14a2.6 2.6 0 0 1 5.2 0V-5zM20.8 -5V-14a2.6 2.6 0 0 1 5.2 0V-5z", fill=c["dark"], stroke="none"))
+    o.append(path("M24 0V-22h6V0z", fill=f"url(#d{k})", stroke="none"))
     # Turmschaft
-    o.append(path(rect(-22, -86, 44, 86), fill=c["fac"]))
-    o.append(path(rect(13, -86, 9, 86), fill=f"url(#d{k})", stroke="none"))
-    o.append(path("M-15 -86V0M13 -86V0", fill="none", stroke_width=".8"))
-    o.append(path("M-11 -50V-72a4.5 4.5 0 0 1 9 0V-50zM2 -50V-72a4.5 4.5 0 0 1 9 0V-50zM-6 0V-14a6 6 0 0 1 12 0V0z", fill=c["dark"]))
-    o.append(circle(0, -30, 6, fill=c["glass"]))
-    o.append(path("M-23 -44h46", fill="none"))
-    # Ecktürmchen, Giebel mit Uhr
-    o.append(path("M-25 -86v-15l3.5 -6 3.5 6v15zM18 -86v-11l2.5 -3 4.5 5v9z", fill=c["fac"]))
-    o.append(path("M-15 -86L0 -109 15 -86z", fill=c["fac"]))
-    o.append(circle(0, -94, 5.6, fill=c["glass"]))
-    o.append(path("M0 -94v-3.6M0 -94l2.6 1.4", fill="none", stroke_width="1"))
-    o.append(path("M-26 -86h52", fill="none", stroke_width="1.8"))
+    o.append(path(rect(-17, -104, 34, 104), fill=c["fac"]))
+    o.append(path(rect(9, -104, 8, 104), fill=f"url(#d{k})", stroke="none"))
+    o.append(path("M-17 -40h34M-17 -88h34M-11 -104V-40M11 -104V-40", fill="none", stroke_width=".7"))
+    o.append(path("M-7 0V-18a7 7 0 0 1 14 0V0z", fill=c["dark"]))
+    o.append(circle(0, -30, 5.5, fill=c["glass"], stroke_width=".8"))
+    o.append(path("M-8 -50V-74a3.5 3.5 0 0 1 7 0V-50zM1 -50V-74a3.5 3.5 0 0 1 7 0V-50z", fill=c["dark"]))
+    o.append(path("M-6 -91v-6M0 -91v-6M6 -91v-6", fill="none", stroke_width="1.4"))
+    # Ecktürmchen, das rechte ohne Spitze
+    o.append(path("M-21 -104v-12l4 -8 4 8v12zM13 -104v-12h8v12z", fill=c["fac"]))
+    o.append(path("M14.5 -116l1.8 -3 1.6 2 1.6 -2.6 1.5 3.6", fill="none", stroke_width=".8"))
+    # Abgebrochener, hohler Helm: breit und stumpf, der Rand ausgezackt, vorn ausgebrochen
+    stump = ("M-15.5 -104C-15.6 -114 -14.6 -124 -12.6 -132L-11 -138.5L-9.2 -134L-7.6 -140L-5.6 -133.5L-3.6 -136"
+             "L-2 -129L.6 -131.5L2.4 -126L4.6 -129.5L6.4 -123L8.6 -126L10.2 -119L12 -121C13.6 -114 15 -110 15.5 -104z")
+    o.append(path(stump, fill=c["fac"]))
+    o.append(path("M7 -104L7 -124L8.6 -126L10.2 -119L12 -121C13.6 -114 15 -110 15.5 -104z", fill=f"url(#d{k})", stroke="none"))
+    o.append(path("M-7.4 -116L-7.2 -130L-5.6 -133.5L-3.6 -136L-2 -129L.6 -131.5L2.4 -126L4.6 -129.5L4.4 -116z", fill=c["dark"], stroke="none"))
+    o.append(path("M-11.6 -106L-10.6 -134M8.6 -106L8.8 -124", fill="none", stroke_width=".6"))
+    # Giebel vor dem Helm mit Schallarkade
+    o.append(path("M-17 -104L0 -121L17 -104z", fill=c["fac"]))
+    o.append(path("M-4.6 -105V-111a4.6 4.6 0 0 1 9.2 0V-105z", fill=c["dark"], stroke="none"))
+    o.append(path("M-19 -104h38", fill="none", stroke_width="1.6"))
     return o
 
 
@@ -647,62 +687,119 @@ def reichstag(c):
 
 
 def brandenburger_tor(c):
-    """Tor mit sechs Säulenreihen, breiterer Mitteldurchfahrt, Attika, Quadriga und Torhäusern."""
+    """Tor mit sechs schlanken dorischen Säulen, breiterer Mitteldurchfahrt, Triglyphenfries,
+    gestufter Attika, Quadriga und den beiden kleinen Torhäusern.
+
+    Maße nach dem Bau: Säulen etwa neunmal so hoch wie dick und gut zwei Drittel der Höhe
+    bis zur Attika; die Mitteldurchfahrt ist ein Drittel breiter als die übrigen.
+    """
     k = c["k"]
     o = []
-    # Torhäuser mit Verbindungsmauern
-    for x in (-134, 100):
-        wx = x + 34 if x < 0 else x - 14
-        o.append(path(rect(wx, -30, 14, 30), fill=c["fac"]))
-        o.append(path(f"M{wx + 4} 0V-18a3 3 0 0 1 6 0V0z", fill=c["glass"], stroke_width=".8"))
-        o.append(path(rect(x, -42, 34, 42), fill=c["fac"]))
-        o.append(path(rect(x + 3, -38, 28, 38), fill=c["glass"], stroke="none"))
-        o.append(path("".join(rect(x + 3 + i * 8.2, -38, 3.4, 38) for i in range(4)), fill="#fff", stroke_width=".8"))
-        o.append(path(rect(x - 2, -46, 38, 4.5), fill=c["fac"]))
-        o.append(path(f"M{x - 3} -46L{x + 17} -58 {x + 37} -46z", fill=c["fac"]))
+    # Torhäuser mit Verbindungsmauern: kleine Tempelfronten, halb so hoch wie die Säulen
+    for x in (-136, 102):
+        wx = x + 34 if x < 0 else x - 16
+        o.append(path(rect(wx, -28, 16, 28), fill=c["fac"]))
+        o.append(path(f"M{wx + 5} 0V-16a3 3 0 0 1 6 0V0z", fill=c["glass"], stroke_width=".8"))
+        o.append(path(f"M{wx - 1} -28h18", fill="none", stroke_width=".8"))
+        o.append(path(rect(x, -38, 34, 38), fill=c["fac"]))
+        o.append(path(rect(x + 3, -35, 28, 35), fill=c["glass"], stroke="none"))
+        o.append(path("".join(rect(x + 3 + i * 8.2, -35, 3.4, 35) for i in range(4)), fill="#fff", stroke_width=".8"))
+        o.append(path(rect(x - 2, -42, 38, 4.5), fill=c["fac"]))
+        o.append(path(f"M{x - 3} -42L{x + 17} -52 {x + 37} -42z", fill=c["fac"]))
+        o.append(path(f"M{x + 6} -43.5L{x + 17} -49.2 {x + 28} -43.5", fill="none", stroke_width=".7"))
     # Stufen
-    o.append(path(rect(-90, -4, 180, 4), fill=c["fac"]))
-    # Säulen: leicht verjüngt, mit Kapitell und Schattenseite
+    o.append(path(rect(-92, -4, 184, 4), fill=c["fac"]))
+    # Säulen: verjüngt, mit Echinus und Abakus, Schatten rechts
     cen = [-75, -46.5, -18, 18, 46.5, 75]
-    shaft = "".join(f"M{n(x - 5.5)} -4L{n(x - 4.7)} -60h9.4L{n(x + 5.5)} -4z" for x in cen)
+    top = -81
+    shaft = "".join(f"M{n(x - 4.6)} -4L{n(x - 3.8)} {top}h7.6L{n(x + 4.6)} -4z" for x in cen)
     o.append(path(shaft, fill=c["fac"]))
-    o.append(path("".join(f"M{n(x + 1.6)} -4L{n(x + 1.4)} -60h3.3L{n(x + 5.5)} -4z" for x in cen), fill=f"url(#d{k})", stroke="none"))
-    o.append(path("".join(f"M{n(x - 2)} -5V-59" for x in cen), fill="none", stroke_width=".6"))
-    o.append(path("".join(rect(x - 6.5, -62.5, 13, 2.5) for x in cen), fill=c["fac"], stroke_width=".8"))
+    o.append(path("".join(f"M{n(x + 1.3)} -4L{n(x + 1.1)} {top}h2.7L{n(x + 4.6)} -4z" for x in cen), fill=f"url(#d{k})", stroke="none"))
+    o.append(path("".join(f"M{n(x - 1.6)} -5L{n(x - 1.3)} {top + 1}" for x in cen), fill="none", stroke_width=".55"))
+    o.append(path("".join(f"M{n(x - 3.8)} {top}l-1.4 -2.2h10.4l-1.4 2.2z" + rect(x - 5.6, top - 4.6, 11.2, 2.4) for x in cen), fill=c["fac"], stroke_width=".7"))
     # Gebälk: Architrav, Triglyphenfries, Kranzgesims
-    o.append(path(rect(-84, -76, 168, 13.5), fill=c["fac"]))
-    o.append(path("M-84 -69h168", fill="none", stroke_width=".8"))
-    o.append(path("M-82 -72.6h164", fill="none", stroke_dasharray="2.4 5", stroke_width="4"))
-    o.append(path(rect(-88, -80, 176, 4), fill=c["fac"]))
-    # Attika mit Relieffeld
-    o.append(path(rect(-78, -98, 156, 18), fill=c["fac"]))
-    o.append(path(rect(-56, -94.5, 112, 11), fill=c["glass"], stroke_width=".8"))
-    o.append(path("".join(f"M{x} -85.5v-4.5l2 -2 2 2v4.5" for x in range(-50, 50, 8)), fill="none", stroke_width=".7"))
-    o.append(path(rect(-80, -101, 160, 3), fill=c["fac"]))
-    o.append(path(rect(-40, -106, 80, 5), fill=c["fac"]))
-    o.append(place(quadriga(c), 0, -106, 1))
+    ar = top - 4.6
+    o.append(path(rect(-84, ar - 15, 168, 15), fill=c["fac"]))
+    o.append(path(f"M-84 {n(ar - 6)}h168", fill="none", stroke_width=".8"))
+    tri = cen + [-60.8, -32.2, -6, 6, 32.2, 60.8, -82, 82]
+    o.append(path("".join(rect(x - 1.9, ar - 13.6, 3.8, 7) for x in tri), fill=c["glass"], stroke_width=".6"))
+    o.append(path("".join(f"M{n(x - .6)} {n(ar - 13)}v6M{n(x + .6)} {n(ar - 13)}v6" for x in tri), fill="none", stroke_width=".45"))
+    co = ar - 15
+    o.append(path(rect(-88, co - 3.5, 176, 3.5), fill=c["fac"]))
+    # Attika mit Relieffeld, darüber zwei Stufen für die Quadriga
+    at = co - 3.5
+    o.append(path(rect(-81, at - 12, 162, 12), fill=c["fac"]))
+    o.append(path(rect(-52, at - 10, 104, 8), fill=c["glass"], stroke_width=".7"))
+    o.append(path(rect(-50, at - 8.2, 100, 4.6), fill=f"url(#h{k})", stroke="none"))
+    o.append(path(rect(-76, at - 9.5, 18, 7) + rect(58, at - 9.5, 18, 7), fill="none", stroke_width=".6"))
+    o.append(path(rect(-83, at - 13.5, 166, 1.8), fill=c["fac"], stroke_width=".8"))
+    st = at - 13.5
+    o.append(path(rect(-56, st - 4, 112, 4), fill=c["fac"]))
+    o.append(path(rect(-34, st - 7.5, 68, 3.5), fill=c["fac"]))
+    o.append(place(quadriga(c), 0, st - 7.5, 1))
     return o
 
 
 def quadriga(c):
-    """Viergespann von vorn: vier Pferde, Wagen, Viktoria mit Stab. Ursprung unten Mitte.
+    """Viergespann von vorn: vier Pferde dicht nebeneinander und leicht gefächert. Die
+    inneren zeigen Brust und Kopf, die äußeren stehen schräg nach außen, sodass man ihren
+    Leib und das angehobene Vorderbein sieht. Dahinter der Wagen und Viktoria mit
+    ausgebreiteten Flügeln und dem Stab mit Kranz und Adler in der rechten Hand (vom
+    Betrachter aus links). Ursprung unten Mitte.
 
-    Alle Teilpfade laufen im selben Drehsinn, sonst entstehen Löcher, wo sie sich überdecken.
+    Bronze gegen den Himmel: eine dunkle Fläche; helle Haarlinien trennen die Pferde.
     """
-    d = ""
-    for xc, s in ((-22, -1), (-9, -1), (9, 1), (22, 1)):
-        d += rect(xc - 3.6, -8.5, 2.3, 8.5) + rect(xc + 1.3, -8.5, 2.3, 8.5)
-        d += f"M{n(xc - 4.4)} -8q0 -7.6 4.4 -7.6q4.4 0 4.4 7.6z"
-        head = [(-2.7, -12), (-1.7, -20), (-.3, -23.2), (.5, -25), (1.3, -23), (2.5, -21.6), (5.9, -15.8), (4.7, -14.1), (2.4, -16.6), (2.8, -12)]
-        d += "M" + "L".join(f"{n(xc + s * hx)} {n(hy)}" for hx, hy in (head if s > 0 else head[::-1])) + "z"
-    # Wagen und Viktoria
-    d += "M-5.6 0v-9.5q5.6 -3 11.2 0V0z"
-    d += "M-3.2 -9L-2.3 -23.5h4.6L3.2 -9z"
-    d += "M-2.4 -26.2a2.4 2.4 0 1 1 4.8 0a2.4 2.4 0 1 1 -4.8 0"
-    d += "M-1.8 -22.5q-6.5 -.5 -10.4 -8.5q6 1.4 9.4 5.2zM2.8 -25.8q3.4 -3.8 9.4 -5.2q-3.9 8 -10.4 8.5z"
-    return [path(d, fill=c["dark"], stroke="none"),
-            path("M5.6 -9V-39M2 -21.5l3.6 3.5M2.6 -45l3 1.8 3 -1.8", fill="none", stroke=c["dark"], stroke_width="1.3"),
-            circle(5.6, -41.4, 2.6, fill="none", stroke=c["dark"], stroke_width="1.3")]
+    dk = c["dark"]
+    lt = c["fac"]
+    o = []
+    # Viktoria hinter den Pferden
+    vic = ("M-2 -12L-1.7 -23.6q1.7 -1.3 3.4 0L2 -12z"
+           "M-1.7 -26.2a1.7 1.7 0 1 1 3.4 0a1.7 1.7 0 1 1 -3.4 0"
+           "M-1.4 -23.2C-4.6 -23.8 -8.2 -26.8 -10 -32.4C-7 -31.2 -4 -29 -1.6 -25.4z"
+           "M1.6 -25.4C4 -29 7 -31.2 10 -32.4C8.2 -26.8 4.6 -23.8 1.4 -23.2z")
+    o.append(path(vic, fill=dk, stroke="none"))
+    o.append(path("M-1.4 -22.6L-5 -26.2M-5.2 -15V-37.2M1.4 -22.4L3.8 -18", fill="none", stroke=dk, stroke_width="1"))
+    o.append(circle(-5.2, -39, 1.8, fill="none", stroke=dk, stroke_width=".9"))
+    o.append(path("M-5.2 -40.1v2.2M-6.3 -39h2.2M-7.3 -42q1 -1.4 2.1 -.5q1.1 -.9 2.1 .5", fill="none", stroke=dk, stroke_width=".65"))
+    # Wagen zwischen den inneren Pferden
+    o.append(path("M-5.6 -3V-10.4q5.6 -2.6 11.2 0V-3z", fill=dk, stroke=lt, stroke_width=".4"))
+
+    def outer(s):
+        """Äußeres Pferd, schräg nach außen gestellt (s = -1 links, 1 rechts)."""
+        x = lambda v: n(s * v)
+        body = (f"M{x(9.4)} -7.4C{x(9)} -10.6 {x(10.8)} -12.8 {x(13.6)} -13C{x(16.6)} -13.2 {x(19.4)} -12.6 {x(21.4)} -11.4"
+                f"C{x(23)} -10.4 {x(23.2)} -8.2 {x(22.2)} -6.8C{x(19)} -6 {x(14)} -6 {x(9.4)} -7.4z")
+        neck = (f"M{x(10)} -11.2C{x(9.8)} -14.6 {x(11.4)} -17.4 {x(13.8)} -19.6L{x(16.4)} -18.6"
+                f"C{x(15)} -16.6 {x(14.4)} -14.4 {x(14.6)} -12.2z")
+        head = (f"M{x(13.4)} -19.2L{x(13.2)} -21.6L{x(14.6)} -20.2C{x(16.4)} -19.8 {x(18.6)} -18 {x(19.6)} -16.4"
+                f"Q{x(19.8)} -15.4 {x(18.8)} -15.2C{x(17.4)} -15.6 {x(15.8)} -16.6 {x(14.6)} -17.6z")
+        legs = (f"M{x(11.2)} -7.4L{x(11)} 0M{x(13.6)} -7.6L{x(15.4)} -4.4L{x(14.4)} -2.4"
+                f"M{x(20.4)} -7L{x(21)} -3.4L{x(20.4)} 0M{x(22.2)} -8.4q1 2.6 -.4 5.6")
+        return [path(legs, fill="none", stroke=dk, stroke_width="1.2"),
+                path(body + neck + head, fill=dk, stroke=lt, stroke_width=".4")]
+
+    def inner(xc, s):
+        """Inneres Pferd von vorn, Kopf leicht nach außen gewandt."""
+        hx = xc + s * 1.1
+        chest = (f"M{n(xc - 3.3)} -6.6C{n(xc - 3.9)} -9.6 {n(xc - 3.2)} -12.4 {n(xc - 1.6)} -13.4"
+                 f"Q{n(xc)} -14 {n(xc + 1.6)} -13.4C{n(xc + 3.2)} -12.4 {n(xc + 3.9)} -9.6 {n(xc + 3.3)} -6.6"
+                 f"Q{n(xc)} -5.4 {n(xc - 3.3)} -6.6z")
+        neck = (f"M{n(xc - 2)} -12.4C{n(xc - 2)} -15 {n(hx - 1.8)} -17 {n(hx - 1.4)} -19.4"
+                f"L{n(hx + 1.4)} -19.4C{n(hx + 1.9)} -17 {n(xc + 2.1)} -15 {n(xc + 2)} -12.4z")
+        head = (f"M{n(hx - 1.4)} -20.6L{n(hx - 1.5)} -22.8L{n(hx - .5)} -21.3L{n(hx + .5)} -21.3L{n(hx + 1.5)} -22.8L{n(hx + 1.4)} -20.6"
+                f"C{n(hx + 1.6)} -19 {n(hx + 1.3 + s * .6)} -17.2 {n(hx + .8 + s * .6)} -16Q{n(hx + s * .6)} -15.2 {n(hx - .8 + s * .6)} -16"
+                f"C{n(hx - 1.3 + s * .6)} -17.2 {n(hx - 1.6)} -19 {n(hx - 1.4)} -20.6z")
+        legs = (f"M{n(xc - 1.7 * s)} -7L{n(xc - 1.9 * s)} 0M{n(xc + 1.6 * s)} -7L{n(xc + 2.8 * s)} -4.4L{n(xc + 2 * s)} -2.4")
+        return [path(legs, fill="none", stroke=dk, stroke_width="1.2"),
+                path(chest + neck + head, fill=dk, stroke=lt, stroke_width=".4")]
+
+    for s in (-1, 1):
+        o += outer(s)
+    for s in (-1, 1):
+        o += inner(s * 5.2, s)
+    # Zügel zum Wagen
+    o.append(path("M-3.4 -9.8L-12.6 -14.6M3.4 -9.8L12.6 -14.6", fill="none", stroke=dk, stroke_width=".55"))
+    return o
 
 
 def berliner_dom(c):
@@ -742,36 +839,50 @@ def berliner_dom(c):
 
 
 def rotes_rathaus(c):
+    """Rotes Rathaus: langer Backsteinbau mit drei Geschossen hoher Bogenfenster über einem
+    Sockel, flachen Eckrisaliten und dem Turm über dem Mittelportal. Der Turm ist knapp
+    dreimal so hoch wie die Fassade; oben Uhr, offene Bogengalerie, Ecktürmchen und Fahne.
+    """
     k = c["k"]
     o = []
-    # Baukörper aus Backstein mit Eckrisaliten
-    o.append(path(rect(-62, -52, 124, 52), fill=c["fac"]) + path(rect(-62, -52, 124, 52), fill=f"url(#h{k})", stroke="none"))
-    xs = list(range(-55, -18, 12)) + list(range(24, 58, 12))
-    win = "".join(f"M{x} -24V-40a3.5 3.5 0 0 1 7 0V-24z" + rect(x, -15, 7, 9) for x in xs)
-    o.append(path(win, fill=c["glass"], stroke_width=".9"))
-    o.append(path("M-62 -52h124M-62 -20h124", fill="none"))
-    for x in (-80, 62):
-        o.append(path(rect(x, -58, 18, 58), fill=c["fac"]) + path(rect(x, -58, 18, 58), fill=f"url(#h{k})", stroke="none"))
-        o.append(path(f"M{x - 1} -58L{x + 9} -68 {x + 19} -58z", fill=c["fac"]))
-        o.append(path(f"M{x + 5.5} -26V-44a3.5 3.5 0 0 1 7 0V-26z", fill=c["glass"], stroke_width=".9"))
-    # Turm mit Uhr, Galerie, Eckfialen und Fahne
-    o.append(path(rect(-14, -118, 28, 118), fill=c["fac"]) + path(rect(-14, -118, 28, 118), fill=f"url(#h{k})", stroke="none"))
-    o.append(path(rect(6, -118, 8, 118), fill=f"url(#d{k})", stroke="none"))
-    o.append(path("M-8 -62V-80a3.5 3.5 0 0 1 7 0V-62zM1 -62V-80a3.5 3.5 0 0 1 7 0V-62zM-6 0V-16a6 6 0 0 1 12 0V0z", fill=c["dark"]))
-    o.append(circle(0, -99, 7.5, fill="#fff"))
-    o.append(path("M0 -99v-5M0 -99l3.4 2", fill="none", stroke_width="1"))
-    o.append(path(rect(-11, -146, 22, 22), fill=c["fac"]) + path(rect(-11, -146, 22, 22), fill=f"url(#h{k})", stroke="none"))
-    o.append(path("M-6.5 -128V-139a2.5 2.5 0 0 1 5 0V-128zM1.5 -128V-139a2.5 2.5 0 0 1 5 0V-128z", fill=c["dark"]))
-    o.append(path("M-16.5 -124v-13l2.7 -5 2.7 5v13zM11.1 -124v-13l2.7 -5 2.7 5v13z", fill=c["fac"]))
-    o.append(path(rect(-17, -124, 34, 6), fill=c["fac"]))
-    o.append(path("M-13 -146h26M0 -146v-24l11 3.5 -11 3.5", fill=c["fac"]))
+    bw, bh = 92, 48
+    o.append(path(rect(-bw, -bh, 2 * bw, bh), fill=c["fac"]) + path(rect(-bw, -bh, 2 * bw, bh), fill=f"url(#h{k})", stroke="none"))
+    xs = [x for x in range(-84, 85, 9) if abs(x) > 18 and abs(x) < 74]
+    win = ""
+    for y0, y1 in ((-18, -26), (-29, -37.5), (-40, -45)):
+        win += "".join(f"M{x - 2.4} {y0}V{y1 + 2.4}a2.4 2.4 0 0 1 4.8 0V{y0}z" for x in xs)
+    o.append(path(win, fill=c["glass"], stroke_width=".7"))
+    o.append(path(f"M{-bw} -14h{2 * bw}M{-bw} -27.6h{2 * bw}M{-bw} -38.8h{2 * bw}", fill="none", stroke_width=".7"))
+    o.append(path("".join(f"M{x - 2.6} 0V-7a2.6 2.6 0 0 1 5.2 0V0z" for x in xs), fill=c["dark"], stroke="none"))
+    o.append(path(rect(-bw - 1.5, -bh - 3, 2 * bw + 3, 3), fill=c["fac"]))
+    o.append(path("".join(rect(x - 1.2, -bh - 6, 2.4, 3) for x in range(-88, 89, 8)), fill=c["fac"], stroke_width=".6"))
+    for x in (-bw, bw - 16):
+        o.append(path(rect(x, -bh - 6, 16, bh + 6), fill=c["fac"]) + path(rect(x, -bh - 6, 16, bh + 6), fill=f"url(#h{k})", stroke="none"))
+        o.append(path(f"M{x + 5} -18V-36a3 3 0 0 1 6 0V-18z", fill=c["glass"], stroke_width=".7"))
+        o.append(path(rect(x - 1, -bh - 9, 18, 3), fill=c["fac"]))
+    o.append(path(rect(bw - 6, -bh - 6, 6, bh + 6), fill=f"url(#d{k})", stroke="none"))
+    # Turm
+    tw = 13
+    o.append(path(rect(-tw, -112, 2 * tw, 112), fill=c["fac"]) + path(rect(-tw, -112, 2 * tw, 112), fill=f"url(#h{k})", stroke="none"))
+    o.append(path(rect(tw - 7, -112, 7, 112), fill=f"url(#d{k})", stroke="none"))
+    o.append(path(f"M-5.5 0V-15a5.5 5.5 0 0 1 11 0V0zM-7.5 -56V-74a3 3 0 0 1 6 0V-56zM1.5 -56V-74a3 3 0 0 1 6 0V-56z", fill=c["dark"]))
+    o.append(path(f"M{-tw - 1.5} -48h{2 * tw + 3}M{-tw - 1.5} -80h{2 * tw + 3}", fill="none", stroke_width=".9"))
+    o.append(circle(0, -92, 6.5, fill="#fff"))
+    o.append(path("M0 -92v-4.4M0 -92l3 1.8", fill="none", stroke_width=".9"))
+    o.append(path(rect(-tw - 2, -105, 2 * tw + 4, 3), fill=c["fac"]))
+    # offene Galerie mit Ecktürmchen
+    o.append(path(rect(-10.5, -124, 21, 19), fill=c["fac"]))
+    o.append(path("M-7.5 -108V-117a2 2 0 0 1 4 0V-108zM-2 -108V-117a2 2 0 0 1 4 0V-108zM3.5 -108V-117a2 2 0 0 1 4 0V-108z", fill=c["dark"], stroke="none"))
+    o.append(path(f"M{-tw - 2} -105v-20l2.5 -5 2.5 5v20zM{tw - 3} -105v-20l2.5 -5 2.5 5v20z", fill=c["fac"]))
+    o.append(path(rect(-11.5, -127, 23, 3), fill=c["fac"]))
+    o.append(path("M0 -127v-22l9 3 -9 3", fill=c["fac"], stroke_width="1"))
     return o
 
 
-def hochhaus(c, w=46, hgt=190):
+def hochhaus(c, w=46, hgt=190, pat="g"):
     k = c["k"]
     o = [path(rect(-w / 2, -hgt, w, hgt), fill=c["fac"])]
-    o.append(path(rect(-w / 2, -hgt, w - 9, hgt), fill=f"url(#g{k})", stroke="none"))
+    o.append(path(rect(-w / 2, -hgt, w - 9, hgt), fill=f"url(#{pat}{k})", stroke="none"))
     o.append(path(rect(w / 2 - 9, -hgt, 9, hgt), fill=f"url(#d{k})", stroke="none"))
     o.append(path(f"M{n(w / 2 - 9)} {n(-hgt)}V0", fill="none", stroke_width=".8"))
     o.append(path(f"M{n(-w / 2 + 6)} {n(-hgt)}v-8h{n(w * .4)}v8", fill=c["fac"]))
@@ -911,18 +1022,36 @@ def litfass(x, y, c):
             + path(rect(x - 6, y - 28, 5, 9) + rect(x + 1, y - 26, 5, 12) + rect(x - 6, y - 16, 6, 10), fill=c["glass"], stroke_width=".7"))
 
 
-def person(x, y, c, s=1.0, v=0):
-    """Fußgänger als kleine dunkle Figur. Ursprung Fußpunkt."""
-    if v == 0:    # gehend
-        d = "M-3.3 -21.6q3.3 -2.2 6.6 0l.9 11.6h-8.4z"
-        legs = "M-1.2 -10L-3.4 0M1.2 -10L3.2 0"
-    else:         # stehend, langer Mantel
-        d = "M-3.2 -21.6q3.2 -2.2 6.4 0l1.6 16h-9.6z"
-        legs = "M-1.5 -6V0M1.5 -6V0"
-    # die Beine zuerst, darüber Mantel und Kopf mit hellem Saum, damit die Figur vor dunklen Türen lesbar bleibt
-    inner = [path(legs, fill="none", stroke=c["dark"], stroke_width="1.8"),
-             path(d + "M-2.5 -24.8a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0", fill=c["dark"], stroke="#fff", stroke_width=".7")]
-    return place(inner, x, y, s)
+def person(x, y, c, s=1.0, v=0, flip=False):
+    """Fußgänger, etwa sieben Kopfhöhen groß. Ursprung Fußpunkt.
+
+    v: 0 Mann im Mantel, gehend; 1 stehend mit Tasche; 2 Frau im Rock, gehend; 3 mit Hund.
+    Dunkle Figur mit hellem Saum, damit sie auch vor dunklen Türen lesbar bleibt.
+    """
+    dk = c["dark"]
+    if v == 1:
+        body = "M-1.6 -21.2C-3 -20.8 -3.4 -19 -3.3 -16.4L-3.5 -6.8H3.3L3.1 -16.4C3.2 -19 2.8 -20.8 1.5 -21.2z"
+        legs = "M-1.2 -7V-.2M1.1 -7V-.2"
+        extra = "M3.2 -18.6L3.9 -12.4"
+        bag = rect(3.2, -12.8, 3.4, 4.2)
+    elif v == 2:
+        body = "M-1.4 -21.2C-2.6 -20.8 -2.9 -19 -2.7 -16.6L-2 -14.6L-4.2 -8.4H3.8L1.8 -14.6L2.5 -16.6C2.7 -19 2.4 -20.8 1.3 -21.2z"
+        legs = "M-1 -8.4L-2.6 -.2M1 -8.4L2.4 -.2"
+        extra = "M2.4 -18.6L4 -13.4"
+        bag = ""
+    else:
+        body = "M-1.6 -21.2C-3 -20.8 -3.4 -19 -3.3 -16.4L-3.8 -9.6H3.2L3 -16.4C3.1 -19 2.8 -20.8 1.5 -21.2z"
+        legs = "M-1 -9.6L-3.4 -.2M1.1 -9.6L3.2 -.2"
+        extra = "M2.8 -18.8L4.6 -12.6" if v == 0 else "M2.8 -18.6L5.6 -13.4L11 -6.4"
+        bag = ""
+    head = "M-1.75 -23.4a1.75 1.95 0 1 0 3.5 0a1.75 1.95 0 1 0 -3.5 0"
+    inner = [path(legs + extra, fill="none", stroke=dk, stroke_width="1.35"),
+             path(body + head + bag, fill=dk, stroke="#fff", stroke_width=".55")]
+    if v == 3:
+        dog = "M8.6 -5.4q3.6 -1.2 7 0l1.4 -2.2 1.4 .6 -.6 2.4q-.4 1 -1.6 1.4v3h-1.2l-.4 -2.6h-4.4l-.6 2.6h-1.2v-3q-1.4 -.6 -1.6 -2.2z"
+        inner.append(path(dog, fill=dk, stroke="#fff", stroke_width=".45"))
+        inner.append(path("M8.8 -5.4q-1.4 -1 -1.8 -3", fill="none", stroke=dk, stroke_width=".9"))
+    return place(inner, x, y, s, flip)
 
 
 def cyclist(x, y, c, flip=False):
@@ -1010,22 +1139,44 @@ def row(rng, c, x0, x1, base, scale, maker, wr, gaps=(), jitter=10):
     return out
 
 
-def trees_band(rng, c, x0, x1, base, s0, s1, density, wave=0.0, poplars=.08):
-    """Baumreihe; weiter unten stehende Bäume liegen vorn."""
+def trees_band(rng, c, x0, x1, base, s0, s1, density, wave=0.0, poplars=.08, mass=0.0, kinds=None):
+    """Baumreihe; weiter unten stehende Bäume liegen vorn.
+
+    mass > 0 legt vor die Stämme ein geschlossenes Laubdach (Höhe als Anteil einer
+    mittleren Baumhöhe), sodass nur die Kronen herausragen: ein Wald statt einzelner
+    Kugelbäume. Die Kronen sind dann unterschiedlich breit und flach.
+    """
     x = x0
     items = []
     while x < x1:
         s = rng.uniform(s0, s1)
         y = base + rng.uniform(-8, 8) + wave * math.sin(x / 90)
-        kind = POPLAR if rng.random() < poplars else None
-        items.append((y, tree(x, y, s, rng, kind)))
+        kind = POPLAR if rng.random() < poplars else (rng.choice(kinds) if kinds else None)
+        sy = s * rng.uniform(.74, .96) if mass else None
+        items.append((y, tree(x, y, s, rng, kind, sy=sy)))
         x += rng.uniform(.5, 1.1) * 70 * s / density
     items.sort(key=lambda t: t[0])
-    return leaves(c, [t for _, t in items])
+    out = [t for _, t in items]
+    if mass:
+        sm = (s0 + s1) / 2
+        top = base - mass * 110 * sm
+        d, lit, shade = f"M{n(x0 - 6)} {n(base + 10)}", "", ""
+        xx = x0 - 6
+        d += f"L{n(xx)} {n(top + 8)}"
+        while xx < x1 + 6:
+            r = rng.uniform(9, 17) * sm / .5
+            yb = top + rng.uniform(-5, 5) * sm / .5 + wave * math.sin(xx / 90)
+            d += f"A{n(r)} {n(r * .8)} 0 0 1 {n(xx + 2 * r)} {n(yb)}"
+            lit += f"M{n(xx + r * .35)} {n(yb - r * .25)}q{n(r * .4)} {n(-r * .5)} {n(r * .9)} {n(-r * .42)}"
+            shade += crescent(xx + r, yb + r * .55, r * .9)
+            xx += 2 * r * rng.uniform(.8, 1)
+        d += f"L{n(xx)} {n(base + 10)}z"
+        out.append(path(d, stroke="none") + path(shade, fill="currentColor", stroke="none") + path(lit, fill="none", stroke_width="1.1"))
+    return leaves(c, out)
 
 
-def house_row(rng, c, x0, x1, base, scale, roofs):
-    """Vordere Reihe: füllt x0 bis x1 lückenlos."""
+def house_row(rng, c, x0, x1, base, scale, roofs, floors=None):
+    """Vordere Reihe: füllt x0 bis x1 lückenlos. floors legt die Geschosszahl je Haus fest."""
     widths = []
     total = 0
     while total < (x1 - x0) / scale - 70:
@@ -1036,19 +1187,20 @@ def house_row(rng, c, x0, x1, base, scale, roofs):
     out, x = [], x0
     for i, w in enumerate(widths):
         w *= f
-        parts, _h = front_house(w, rng, c, roofs[i % len(roofs)])
+        nf = floors[i % len(floors)] if floors else None
+        parts, _h = front_house(w, rng, c, roofs[i % len(roofs)], nf)
         out.append(place(parts, x, base, scale))
         x += w * scale
     return out
 
 
-def water(rng, bank):
+def water(rng, bank, face):
     """Wellenlinien der Spree: nach vorn länger, weiter und kräftiger."""
     ds = ["", "", ""]
     y = 527.0
-    while y < H + 4:
+    while y < 726:
         t = (y - 527) / (H - 527)
-        x = bank(y) + 8 + rng.uniform(0, 46)
+        x = bank(y) + face(y) + 6 + rng.uniform(0, 46)
         while x < W:
             ln = rng.uniform(20, 56) * (1 + 1.3 * t)
             amp = 2 + 2 * t
@@ -1060,7 +1212,10 @@ def water(rng, bank):
 
 
 def build():
-    rng = random.Random(SEED)
+    def R(tag):
+        """Eigene Zufallsfolge je Bildteil: Änderungen an einem Teil verschieben die anderen nicht."""
+        return random.Random(f"{SEED}/{tag}")
+
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" stroke-linejoin="round" stroke-linecap="round">',
          defs()]
     SW = G - 14          # Gehweg-Oberkante: hier stehen die vorderen Häuser
@@ -1070,10 +1225,15 @@ def build():
     QUAY = 1962
 
     def bank(y):
-        """Linkes Spreeufer: läuft nach hinten leicht nach rechts."""
-        return QUAY + 28 + max(0, SW - 9 - y) * .07
+        """Linkes Spreeufer (Oberkante der Ufermauer): läuft nach hinten leicht nach rechts."""
+        return QUAY + 28 + (SW - 9 - y) * .07
+
+    def face(y):
+        """Sichtbare Breite der Mauerfläche zum Wasser: vorn breiter als hinten."""
+        return 3 + 22 * ((y - 516) / (H - 516)) ** 1.3
 
     # Himmel: wenige Wolken, zwei kleine Vogelzüge
+    rng = R("himmel")
     sky = [cloud(286, 124, 150, rng), cloud(742, 86, 118, rng), cloud(1118, 168, 96, rng), cloud(1404, 78, 132, rng),
            cloud(2070, 152, 140, rng), cloud(2246, 262, 92, rng), cloud(26, 236, 84, rng)]
     birds = "".join(f"M{n(x)} {n(y)}q4 -5 8 0q4 -5 8 0" for x, y in ((640, 206), (668, 194), (690, 212), (1640, 96), (1668, 110), (1016, 228)))
@@ -1082,22 +1242,22 @@ def build():
 
     # Wahrzeichen am Horizont, von West nach Ost
     lm = []
-    lm.append(place(funkturm(L), 214, 404, .94))
-    lm.append(place(hochhaus(L, 40, 118), 448, 386, 1))
-    lm.append(place(gedaechtniskirche(L), 572, 400, 1.36))
+    lm.append(place(funkturm(L), 214, 396, .94))
+    lm.append(place(hochhaus(L, 40, 118, "h"), 380, 386, 1))
+    lm.append(place(gedaechtniskirche(L), 580, 398, 1.3))
     lm.append(place(siegessaeule(L), 866, 452, 1.14))
     lm.append(place(reichstag(L), 1492, 432, .94))
     lm.append(place(hochhaus(L, 48, 200), 1902, 396, 1))
     lm.append(place(hochhaus(L, 34, 118), 1946, 396, 1))
     lm.append(place(berliner_dom(L), 1724, 404, 1.0))
     lm.append(place(fernsehturm(L), 1846, 404, .76))
-    lm.append(place(rotes_rathaus(L), 2046, 432, 1.0))
+    lm.append(place(rotes_rathaus(L), 2058, 447, 1.0))
     o.append(group(lm, stroke=L["ink"], stroke_width="1.3", fill="none"))
     o.append(group([place(kran(B), 1004, 430, .66)], stroke=B["ink"], stroke_width="1.3", fill="none"))
 
     # Spree, fernes Ufer und Oberbaumbrücke (rechts)
-    o.append(trees_band(rng, dict(leaf=FAR, hi="#d3e0d6", sh="#9ab5a5"), 2110, 2420, 470, .26, .38, 1.2, poplars=.22))
-    o.append(water(rng, bank))
+    o.append(trees_band(R("ufer-fern"), dict(leaf=FAR, hi="#d3e0d6", sh="#9ab5a5"), 2160, 2420, 470, .26, .38, 1.2, poplars=.22))
+    o.append(water(R("wasser"), bank, face))
     o.append(group([place(oberbaumbruecke(M, 430), 2196, 520, 1.0)], stroke=M["ink"], stroke_width="1.3", fill="none"))
     refl = "".join(f"M{n(x)} {n(524 + j * 5)}h{n(13 - j * 3)}" for x in (2162, 2210) for j in range(3))
     o.append(path(refl, fill="none", stroke=M["ink"], stroke_width="1"))
@@ -1105,26 +1265,25 @@ def build():
 
     # Hintere Dächerreihe. Frei bleiben der Tiergarten und die Plätze vor Kirche und Dom.
     tier = (742, 1826)
-    back = row(rng, B, -20, 2006, 408, .5, mid_house, (70, 130), gaps=[tier, (486, 650)], jitter=12)
+    back = row(R("reihe-hinten"), B, -20, 1980, 408, .5, mid_house, (70, 130), gaps=[(150, 282), tier, (420, 680)], jitter=12)
     o.append(group(back, stroke=B["ink"], stroke_width="1.6", fill="none"))
-    o.append(trees_band(rng, B, -10, 480, 432, .34, .48, .9, poplars=.12))
-    o.append(trees_band(rng, B, 476, 660, 426, .34, .46, 1.3, poplars=.0))        # vor der Gedächtniskirche
-    o.append(trees_band(rng, B, 660, 750, 432, .34, .48, .9, poplars=.12))
-    o.append(trees_band(rng, B, 1616, 1836, 426, .32, .44, 1.4, poplars=.0))      # Lustgarten vor dem Dom
-    o.append(trees_band(rng, B, 1836, 2100, 432, .32, .46, 1.0, poplars=.12))
+    o.append(trees_band(R("baeume-hinten-west"), B, -10, 150, 432, .34, .48, .9, poplars=.12, mass=.32))
+    o.append(trees_band(R("baeume-funkturm"), B, 150, 280, 434, .22, .3, 1.5, poplars=.0))
+    o.append(trees_band(R("baeume-hinten-west2"), B, 280, 420, 432, .34, .48, .9, poplars=.12, mass=.32))
+    o.append(trees_band(R("baeume-kirche"), B, 420, 680, 430, .24, .32, 1.6, poplars=.0))        # vor der Gedächtniskirche
+    o.append(trees_band(R("baeume-hinten-mitte"), B, 680, 750, 432, .34, .48, .9, poplars=.12, mass=.32))
+    o.append(trees_band(R("lustgarten"), B, 1616, 1836, 426, .32, .44, 1.4, poplars=.0, mass=.32))      # Lustgarten vor dem Dom
+    o.append(trees_band(R("baeume-hinten-ost"), B, 1836, 1975, 432, .32, .46, 1.0, poplars=.12, mass=.32))
     # Tiergarten: Baumkronen in Staffeln
-    o.append(trees_band(rng, B, tier[0], 1650, 486, .46, .66, 1.5, wave=5))
-    o.append(trees_band(rng, B, tier[0] + 20, 1640, 516, .5, .7, 1.2, wave=4, poplars=.03))
+    o.append(trees_band(R("tiergarten-hinten"), B, tier[0], 1650, 486, .46, .66, 1.5, wave=5, mass=.42, kinds=[0, 2, 2, 4, 1]))
+    o.append(trees_band(R("tiergarten-vorn"), B, tier[0] + 20, 1640, 516, .5, .7, 1.2, wave=4, poplars=.03, mass=.36, kinds=[0, 2, 2, 4, 1]))
 
     # Mittlere Reihe und Ufermauer
-    mid = row(rng, M, -30, 1992, 536, .72, mid_house, (72, 128), gaps=[(770, 1640)], jitter=14)
+    mid = row(R("reihe-mitte"), M, -30, 1992, 536, .72, mid_house, (72, 128), gaps=[(770, 1640)], jitter=14)
     o.append(group(mid, stroke=M["ink"], stroke_width="1.4", fill="none"))
-    o.append(path(f"M{n(bank(516) - 7)} 516h7L{n(bank(SW - 9))} {SW - 9}h-7z", fill="#fff", stroke="none"))
-    o.append(path(f"M{n(bank(516))} 516L{n(bank(SW - 9))} {SW - 9}", fill="none", stroke=M["ink"], stroke_width="1.3")
-             + path(f"M{n(bank(516) - 7)} 516L{n(bank(SW - 9) - 7)} {SW - 9}", fill="none", stroke=M["ink"], stroke_width=".8"))
-    o.append(trees_band(rng, M, -10, 760, 552, .56, .8, .8, poplars=.08))
-    o.append(trees_band(rng, M, 760, 1650, 566, .58, .84, 1.25, wave=5, poplars=.03))
-    o.append(trees_band(rng, M, 1650, 1990, 552, .56, .8, .8, poplars=.08))
+    o.append(trees_band(R("baeume-mitte-west"), M, -10, 760, 552, .56, .8, .8, poplars=.08, mass=.3))
+    o.append(trees_band(R("baeume-mitte"), M, 760, 1650, 566, .58, .84, 1.25, wave=5, poplars=.03, mass=.16))
+    o.append(trees_band(R("baeume-mitte-ost"), M, 1650, 1900, 552, .56, .8, .8, poplars=.08, mass=.3))
 
     # Platz vor dem Tor: Pflaster in Flucht, zwei Rasenstücke mit Brunnen
     rw0, rw1 = 150, 15
@@ -1136,11 +1295,13 @@ def build():
     rays += "".join(f"M{GAP[0]} {n(py(f))}H{GAP[1]}" for f in (.1, .17, .26, .38, .54, .75))
     plaza.append(path(rays, fill="none", stroke=B["hi"], stroke_width="1"))
     plaza.append(path(f"M{AX - rw0 - 26} {SW}L{AX - rw1 - 3} {VY}h{2 * rw1 + 6}L{AX + rw0 + 26} {SW}z", fill=PAPER, stroke="none"))
+    # Rasenstücke mit Brunnen zu beiden Seiten, zwischen Tor und den ersten Linden
     for side in (-1, 1):
-        cx, cy = AX + side * 126, py(.2)
-        plaza.append(ellipse(cx, cy, 50, 6.6, fill=LAWN, stroke=M["ink"], stroke_width="1"))
-        plaza.append(ellipse(cx, cy, 11, 2.2, fill="#fff", stroke=M["ink"], stroke_width=".9"))
-        plaza.append(path(f"M{n(cx)} {n(cy)}v-9M{n(cx - 1)} {n(cy - 8)}q-4 -2.6 -5.6 5M{n(cx + 1)} {n(cy - 8)}q4 -2.6 5.6 5", fill="none", stroke=M["ink"], stroke_width=".8"))
+        cx, cy = AX + side * 150, py(.24)
+        plaza.append(ellipse(cx, cy, 44, 6.4, fill=LAWN, stroke=M["ink"], stroke_width="1"))
+        plaza.append(ellipse(cx, cy - 1.6, 33, 3.6, fill="none", stroke=M["hi"], stroke_width=".8"))
+        plaza.append(ellipse(cx, cy, 10, 2.2, fill="#fff", stroke=M["ink"], stroke_width=".9"))
+        plaza.append(path(f"M{n(cx)} {n(cy)}v-8M{n(cx - .8)} {n(cy - 7.4)}q-3.6 -2.4 -5.2 4.6M{n(cx + .8)} {n(cy - 7.4)}q3.6 -2.4 5.2 4.6", fill="none", stroke=M["ink"], stroke_width=".75"))
     o.append(group(plaza))
     hedge = f"M{GAP[0]} {VY}v-6" + "q4 -3.4 8 0" * ((GAP[1] - GAP[0]) // 8) + "v6z"
     o.append(path(hedge, fill=M["leaf"], stroke="none"))
@@ -1169,8 +1330,9 @@ def build():
     o.append(group(road, stroke=F["ink"]))
     # Fußgänger auf dem Platz, hinten klein
     folk = []
-    for dx, f, v in ((-300, .5, 0), (-286, .5, 1), (330, .62, 0), (-410, .8, 1), (262, .34, 0), (274, .34, 1), (-230, .3, 0), (420, .86, 0), (436, .86, 1), (-120, .12, 0), (96, .12, 1), (-360, .2, 0)):
-        folk.append(person(AX + dx * (.42 + .58 * f), py(f), M if f < .45 else F, .3 + .62 * f, v))
+    for dx, f, v in ((-300, .5, 0), (-286, .5, 1), (330, .62, 2), (-410, .8, 3), (330, .36, 0), (344, .36, 2), (-250, .4, 2),
+                     (420, .86, 0), (436, .86, 1), (-100, .1, 0), (92, .1, 1), (-330, .14, 2), (250, .12, 0)):
+        folk.append(person(AX + dx * (.42 + .58 * f), py(f), M if f < .45 else F, .3 + .62 * f, v, flip=dx > 0))
     o.append(group(folk))
     veh = []
     for u, f, kind in ((-36, .2, "car"), (38, .3, "bus"), (-110, .48, "car"), (38, .74, "car")):
@@ -1178,8 +1340,9 @@ def build():
         veh.append(place(parts, rx(u, f), py(f), 1.5 * f))
     o.append(group(veh, stroke=F["ink"], stroke_width="1.2", fill="none"))
     # Linden in Flucht, hinten zuerst; das vorderste Paar steht vor den Hausecken
+    rng = R("linden")
     lind, near = [], []
-    for i in range(5, -1, -1):
+    for i in range(2, -1, -1):
         f = 1 / (1 + i * .4)
         y = VY + (SW - 4 - VY) * f
         for side in (-1, 1):
@@ -1189,23 +1352,46 @@ def build():
 
     # Vordere Häuserreihe, links und rechts des Boulevards
     roofs = ["mansard", "gable", "mansard", "steep", "tower", "mansard", "gable", "steep", "mansard", "tower"]
-    front = house_row(rng, F, -46, GAP[0], SW, .86, roofs) + house_row(rng, F, GAP[1], QUAY - 2, SW, .86, roofs[3:] + roofs[:3])
+    # Traufhöhen wechseln: dazwischen ein älteres, niedrigeres Haus, damit die Reihe atmet
+    front = (house_row(R("vorn-links"), F, -46, GAP[0], SW, .86, roofs, floors=[5, 4, 5, 3, 5, 4, 5, 5])
+             + house_row(R("vorn-rechts"), F, GAP[1], QUAY - 2, SW, .86, roofs[3:] + roofs[:3], floors=[4, 5, 3, 5, 4]))
     o.append(group(front, stroke=F["ink"], stroke_width="1.45", fill="none"))
     o.append(group(near))
 
     # Ufer vorn und Schiff
     o.append(group([boat(2150, 618, F, .9)], stroke=F["ink"], stroke_width="1.4", fill="none"))
-    o.append(path(f"M{QUAY - 2} {SW}h30v-9h-30zM{QUAY + 28} {H}V{SW - 9}", fill="#fff", stroke=F["ink"], stroke_width="1.5"))
+    # Ufermauer bis zur Querstraße: oben die Uferpromenade, rechts die Mauerfläche zum Wasser
+    # mit Steinlagen, die in die Tiefe laufen.
+    yb = SW - 2
+    ys = [516 + (yb - 516) * i / 16 for i in range(17)]
+    top = " ".join(f"{n(bank(y))} {n(y)}" for y in ys)
+    foot = " ".join(f"{n(bank(y) + face(y))} {n(y)}" for y in reversed(ys))
+    o.append(path(f"M{n(bank(516) - 7)} 516L{n(bank(yb) - 7)} {yb}H{n(bank(yb))}L{n(bank(516))} 516z", fill="#fff", stroke="none"))
+    o.append(path(f"M{top}L{foot}z", fill="#fff", stroke=M["ink"], stroke_width="1.1"))
+    courses = "".join("M" + " L".join(f"{n(bank(y) + face(y) * fr)} {n(y)}" for y in ys[5:]) for fr in (.34, .68))
+    o.append(path(courses, fill="none", stroke=M["ink"], stroke_width=".6"))
+    o.append(path(f"M{n(bank(516) - 7)} 516L{n(bank(yb) - 7)} {yb}", fill="none", stroke=M["ink"], stroke_width=".8"))
+    # Die Querstraße führt auf einer Brücke über die Spree: Brüstung an der hinteren
+    # Gehwegkante, Pfeiler mit Deckplatten, am Brückenkopf eine Laterne.
+    bx0 = bank(SW) - 8
+    o.append(path(rect(bx0, SW - 15, W + 8 - bx0, 15), fill="#fff", stroke="none"))
+    o.append(path(rect(bx0, SW - 12, W + 8 - bx0, 10), fill="url(#vF)", stroke="none"))
+    piers = [bx0] + [x for x in frange(bx0 + 96, W + 40, 104)]
+    o.append(path("".join(rect(x, SW - 18, 12, 18) for x in piers), fill="#fff", stroke=F["ink"], stroke_width="1.3"))
+    o.append(path("".join(rect(x - 2, SW - 21, 16, 3) for x in piers), fill="#fff", stroke=F["ink"], stroke_width="1.2"))
+    o.append(path(f"M{n(bx0)} {SW - 13.5}H{W + 8}M{n(bx0)} {SW - 2}H{W + 8}", fill="none", stroke=F["ink"], stroke_width="1.3"))
+    o.append(group([lamp(bx0 + 6, SW - 21)], stroke=F["ink"], stroke_width="1.3", fill="none"))
 
     # Gehweg und Straße
-    st = [path(f"M-4 {SW}H{AX - rw0 - 26}M{AX + rw0 + 26} {SW}H{QUAY + 28}M-4 {G}H{AX - rw0 - 30}M{AX + rw0 + 30} {G}H{QUAY + 28}", fill="none", stroke_width="1.6"),
-          path(f"M-4 {G + 24}H{QUAY + 28}", fill="none", stroke_dasharray="26 22", stroke_width="1.2", stroke=M["ink"]),
-          path(f"M-4 {H - 5}H{QUAY + 28}", fill="none", stroke_width="1.2", stroke=M["ink"])]
-    pave = "".join(f"M{n(xx)} {SW}v14" for xx in frange(8, QUAY + 20, 22) if not AX - rw0 - 30 < xx < AX + rw0 + 30)
+    st = [path(f"M-4 {SW}H{AX - rw0 - 26}M{AX + rw0 + 26} {SW}H{W + 4}M-4 {G}H{AX - rw0 - 30}M{AX + rw0 + 30} {G}H{W + 4}", fill="none", stroke_width="1.6"),
+          path(f"M-4 {G + 24}H{W + 4}", fill="none", stroke_dasharray="26 22", stroke_width="1.2", stroke=M["ink"]),
+          path(f"M-4 {H - 5}H{W + 4}", fill="none", stroke_width="1.2", stroke=M["ink"])]
+    pave = "".join(f"M{n(xx)} {SW}v14" for xx in frange(8, W, 22) if not AX - rw0 - 30 < xx < AX + rw0 + 30)
     st.append(path(pave, fill="none", stroke_width=".7", stroke=B["ink"]))
     o.append(group(st, stroke=F["ink"]))
 
     # Straßenbäume, Laternen, Litfaßsäulen vor den Häusern
+    rng = R("strasse")
     street, trees_f, taken = [], [], []
     for a, b in ((30, GAP[0] - 70), (GAP[1] + 70, QUAY - 30)):
         x, k = a + rng.uniform(0, 40), 0
@@ -1224,14 +1410,16 @@ def build():
             k += 1
     trees_f.append(tree(QUAY + 12, SW - 9, .66, rng, 3))
     # Fußgänger auf dem Gehweg: nur in den Lücken zwischen Bäumen und Laternen
+    rng = R("leute")
     walkers = []
     x = 70.0
     while x < QUAY - 40:
         if all(abs(x - t) > 38 for t in taken) and not GAP[0] - 44 < x < GAP[1] + 44:
-            v = rng.randrange(2)
-            walkers.append(person(x, G - 3, F, rng.uniform(.96, 1.06), v))
-            if rng.random() < .45:
-                walkers.append(person(x + 9.5, G - 3, F, rng.uniform(.84, .98), 1 - v))
+            v = rng.choice([0, 2, 0, 1, 2, 3])
+            fl = rng.random() < .5
+            walkers.append(person(x, G - 3, F, rng.uniform(.96, 1.06), v, flip=fl))
+            if v != 3 and rng.random() < .45:
+                walkers.append(person(x + (-9.5 if fl else 9.5), G - 3, F, rng.uniform(.9, 1), rng.choice([0, 1, 2]), flip=fl))
             x += rng.uniform(150, 300)
         else:
             x += 12
@@ -1243,7 +1431,7 @@ def build():
     # Rechtsverkehr: die hintere Spur fährt nach links, die vordere nach rechts
     tr = [car(204, G + 13, F, flip=True), car(280, G + 37, F, kind=1), car(490, G + 37, F), bus(790, G + 13, F, flip=True),
           cyclist(900, G + 15, F, flip=True), car(990, G + 37, F, kind=2), car(1384, G + 13, F, flip=True, kind=1),
-          cyclist(1552, G + 39, F), car(1702, G + 13, F, flip=True), car(1750, G + 37, F)]
+          cyclist(1552, G + 39, F), car(1702, G + 13, F, flip=True), car(1750, G + 37, F), cyclist(2230, G + 15, F, flip=True)]
     o.append(group(tr, stroke=F["ink"], stroke_width="1.3", fill="none"))
 
     o.append("</svg>")

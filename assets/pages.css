@@ -747,26 +747,27 @@ body {
 .certification-note {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 22px;
+  gap: 16px;
+  margin-top: 24px;
   max-width: 360px;
 }
 .certification-note img {
-  width: 96px;
+  width: 88px;
   height: auto;
-  flex: 0 0 96px;
+  flex: 0 0 88px;
 }
 .certification-note figcaption {
   min-width: 0;
   font-size: 12px;
+  line-height: 1.5;
   color: var(--muted);
 }
 .certification-note strong {
   display: block;
   color: var(--ink);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
-  margin-bottom: 5px;
+  margin-bottom: 2px;
 }
 .renovation-section {
   border-bottom: 1px solid var(--line);

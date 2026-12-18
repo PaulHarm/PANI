@@ -9,6 +9,12 @@ den beiden Startseiten die alten Anker (`prinzipien`, `gruender`, `reporting`,
 `mieter`). Die Fehlerseite verweist weiter mit führendem Schrägstrich.
 Weiterleitungsseiten haben keinen Footer und bleiben unberührt.
 Die Zeichnung selbst kommt aus `_tools/stadt.py`.
+
+Aufbau: oben Bildmarke, Satz, Kontakt, Siegel und die drei Linkspalten, darunter
+der Bildnachweis der Seite (gehört zum Foto der Seite, nicht zur Zeichnung), dann
+die Zeichnung über die ganze Breite und unter ihr wie eine Bildunterschrift die
+Copyright-Zeile. Diese Leiste ist so hoch, dass die schwebende Mieterservice-Pille
+am Seitenende auf ihr liegt und nichts von der Zeichnung verdeckt.
 """
 import re
 from pathlib import Path
@@ -55,8 +61,10 @@ def footer(name, html):
     cv = re.search(r"footer-berlin\.svg\?v=([0-9a-f]+)", old)
     cv = cv.group(1) if cv else "0"
     credit = re.search(r'          <span class="footer-credit">.*?</span>\n', old, re.S)
-    credit = credit.group(0) if credit else ""
+    credit = f'        <p class="footer-note">\n{credit.group(0)}        </p>\n' if credit else ""
     ident = (lambda i: f' id="{i}"' if home and i else "")
+    # Je Satz eine Zeile: die Spannen halten "Personally led." und "At home in Berlin." zusammen.
+    tag = " ".join(f"<span>{x}</span>" for x in re.split(r"(?<=\.) ", t["tag"]))
     cols = "".join(
         f'<div class="footer-col"><span class="footer-col-title">{head}</span>'
         + "".join(f'<a href="{pre}{u}"{ident(i)}>{n}</a>' for u, n, i in links)
@@ -69,7 +77,7 @@ def footer(name, html):
           <div class="footer-brand">
             <a class="brand" href="{brand}"><svg class="brand-mark" aria-hidden="true">
                 <use href="{pre}assets/icons.svg?v={v}#pani" /></svg><span class="brand-text"><span class="brand-name">PANI</span><span class="brand-sub">Hausverwaltung</span></span></a>
-            <p{ident("prinzipien")}>{t["tag"]}</p>
+            <p{ident("prinzipien")}>{tag}</p>
             <address class="footer-contact">
               <a href="{pre}{t["about"]}#vor-ort" aria-label="{t["addr"]}: Westfälische Straße 62, 10709 Berlin">Westfälische Straße 62, 10709 Berlin</a><a href="tel:+493023125150">030 23125 150</a><a href="mailto:info@pani-hv.de">info@pani-hv.de</a>
             </address>
@@ -84,11 +92,11 @@ def footer(name, html):
             {cols}
           </nav>
         </div>
-        <div class="footer-bottom">
-          <span>© PANI Hausverwaltung, Berlin</span>
-{credit}        </div>
-      </div>
+{credit}      </div>
       <img class="footer-city" src="{pre}assets/footer-berlin.svg?v={cv}" width="2400" height="800" loading="lazy" decoding="async" alt="{t["city"]}">
+      <div class="wrap footer-bottom">
+        <span>© PANI Hausverwaltung, Berlin</span>
+      </div>
     </footer>
 '''
 
