@@ -69,19 +69,27 @@
     });
   }
 
-  // Start page: while the full-screen picture is under the header, the header
+  // Pages whose first section carries data-hero (start page, service pages
+  // with a photo head): while that picture is under the header, the header
   // is clear. Without this class it stays white, so nothing depends on it.
   const hero = document.querySelector("[data-hero]");
   const header = document.querySelector(".site-header");
   if (hero && header && typeof IntersectionObserver !== "undefined") {
+    // Solid again a little before the picture ends, so anchors that stop
+    // just below it (scroll-padding) never show a clear header on white.
+    const inset = header.offsetHeight + 120;
+    // Set the first state right away instead of waiting for the observer's
+    // first report, so the header does not flash white on load.
+    header.classList.toggle(
+      "is-clear",
+      hero.getBoundingClientRect().bottom > inset,
+    );
     new IntersectionObserver(
       (entries) => {
         for (const entry of entries)
           header.classList.toggle("is-clear", entry.isIntersecting);
       },
-      // Solid again a little before the picture ends, so anchors that stop
-      // just below it (scroll-padding) never show a clear header on white.
-      { rootMargin: `-${header.offsetHeight + 120}px 0px 0px 0px`, threshold: 0 },
+      { rootMargin: `-${inset}px 0px 0px 0px`, threshold: 0 },
     ).observe(hero);
   }
   // Desktop: the floating tenant pill steps back while the contact form is
