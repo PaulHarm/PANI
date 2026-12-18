@@ -44,7 +44,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "assets"
 BREITEN = (720, 1440)
-SIZES = "(max-width: 700px) min(100vw, 540px), 660px"
+SIZES = "(max-width: 860px) min(100vw, 600px), (max-width: 1440px) 55vw, 800px"  # Haus unter dem Titelbild, bis 680 px hoch
 SAETTIGUNG, AUFHELLEN = 0.5, 0.12      # Grundbild: so viel Farbe bleibt, so weit geht es Richtung Weiß
 SCHATTENFARBE = (25, 56, 45)           # --green-dark
 
@@ -152,12 +152,12 @@ def block(hoehe, groesse, punkte):
     def img(name, extra=""):
         quellen = ", ".join(f"assets/haus-{name}-{b}.webp {b}w" for b in BREITEN)
         return (f'{e}<img class="house-layer" data-house="{name}" src="assets/haus-{name}-{BREITEN[0]}.webp" '
-                f'srcset="{quellen}" sizes="{SIZES}" width="{BREITEN[-1]}" height="{hoehe}" alt="" decoding="async"{extra}>')
+                f'srcset="{quellen}" sizes="{SIZES}" width="{BREITEN[-1]}" height="{hoehe}" alt="" loading="lazy" decoding="async"{extra}>')
 
     return "\n".join([
         '<div class="property-house" aria-hidden="true">',
         img("aus"),
-        img("weg", ' fetchpriority="high"'),
+        img("weg"),
         img("miethaus"),
         img("wohnung"),
         f'{e}<svg class="house-outline" viewBox="0 0 {groesse[0]} {groesse[1]}" focusable="false">'
