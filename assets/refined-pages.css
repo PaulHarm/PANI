@@ -205,27 +205,6 @@ body:not(.home-page) .brand-sub {
   min-width: 0;
   position: relative;
   padding: 0 18px;
-  --step-delay: 0ms;
-}
-
-.service-process-step:nth-child(2) {
-  --step-delay: 110ms;
-}
-
-.service-process-step:nth-child(3) {
-  --step-delay: 220ms;
-}
-
-.service-process-step:nth-child(4) {
-  --step-delay: 330ms;
-}
-
-.service-process-step:nth-child(5) {
-  --step-delay: 440ms;
-}
-
-.service-process-step.is-revealed .service-process-copy {
-  animation: service-rise 700ms var(--motion-ease) var(--step-delay) both;
 }
 
 .service-process-copy {
@@ -253,9 +232,11 @@ body:not(.home-page) .brand-sub {
   align-items: end;
 }
 
+/* Slideshow der besonderen Anforderungen: Folie zwischen zwei Haarlinien,
+   darunter eine Leiste mit Punkten, Zähler und Pfeilen. Bewegt wird nur auf
+   Bedienung: data-direction setzt services.js erst beim ersten Wechsel. */
 .special-carousel {
   border-top: 1px solid var(--line);
-  padding-top: 14px;
   --slide-offset: 24px;
 }
 
@@ -271,18 +252,18 @@ body:not(.home-page) .brand-sub {
 .special-carousel-toolbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  gap: 8px 20px;
   min-height: 44px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
 }
 
 .special-carousel-position {
-  color: var(--green);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0;
+  margin-left: auto;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
-  min-width: 62px;
 }
 
 .special-carousel-controls {
@@ -333,23 +314,21 @@ body:not(.home-page) .brand-sub {
   touch-action: pan-y pinch-zoom;
 }
 
+/* Bild und Text auf den Spalten von Abschnittstitel und Einleitung. */
 .special-slide {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   align-items: center;
-  gap: 48px;
+  gap: 28px var(--page-gap);
   min-width: 0;
-  padding: 22px 0 14px;
-  border-bottom: 1px solid var(--line);
+  padding-block: clamp(24px, 3vw, 40px);
 }
 
 .services-page .special-slide .catalog-art {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  place-items: center;
+  place-items: center start;
   width: 100%;
-  min-height: 380px;
-  height: 380px;
   padding: 0;
   background: transparent;
   border: 0;
@@ -363,8 +342,14 @@ body:not(.home-page) .brand-sub {
 .services-page .special-slide .scene {
   position: relative;
   width: 100%;
-  max-width: 489px;
+  max-width: 600px;
   aspect-ratio: 760 / 590;
+}
+
+/* Die Zeichenflaeche ist oben und unten leer: die Raender ragen aus dem
+   Bildfeld, damit Folie und Haarlinien nicht weit auseinanderstehen. */
+.services-page .special-carousel.is-ready .special-slide .scene {
+  margin-block: -5% -5%;
 }
 
 .services-page .special-slide .scene-house {
@@ -385,12 +370,9 @@ body:not(.home-page) .brand-sub {
   height: 100%;
 }
 
-.scene-card {
-  filter: drop-shadow(0 10px 16px rgba(25, 56, 45, 0.16));
-}
-
-/* Das Licht geht an, sobald die Folie erscheint: das Haus in der Sonne legt
-   sich vom Dach abwaerts ueber das Haus ohne Sonne. */
+/* Das Licht geht an, sobald eine Folie gewählt wird: das Haus in der Sonne
+   legt sich vom Dach abwaerts ueber das Haus ohne Sonne. Vor der ersten
+   Bedienung steht das Haus schon im Licht. */
 .scene-lit {
   -webkit-mask: linear-gradient(to bottom, #000 40%, transparent 60%) 0 0 /
     100% 300% no-repeat;
@@ -398,7 +380,7 @@ body:not(.home-page) .brand-sub {
     no-repeat;
 }
 
-.special-carousel.is-revealed .is-active .scene-lit {
+.special-carousel[data-direction] .is-active .scene-lit {
   animation: scene-lights 1500ms var(--motion-ease) 260ms both;
 }
 
@@ -416,12 +398,14 @@ body:not(.home-page) .brand-sub {
 }
 
 .special-slide p {
-  max-width: 500px;
-  color: var(--muted);
+  max-width: 30em;
+  margin-bottom: 14px;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .special-slide .text-link {
-  margin-top: 24px;
+  margin-top: 0;
 }
 
 .special-carousel.is-ready .special-carousel-track {
@@ -458,24 +442,22 @@ body:not(.home-page) .brand-sub {
   transition: none;
 }
 
-.special-carousel.is-ready .special-slide.is-active .catalog-item-copy {
+.special-carousel.is-ready[data-direction] .special-slide.is-active .catalog-item-copy {
   animation: slide-copy-in 650ms var(--motion-ease) 120ms both;
 }
 
-.special-carousel.is-ready .special-slide.is-active .catalog-art {
+.special-carousel.is-ready[data-direction] .special-slide.is-active .catalog-art {
   animation: slide-art-in 700ms var(--motion-ease) 80ms both;
 }
 
-.special-carousel:not(.is-ready) .special-carousel-toolbar,
-.special-carousel:not(.is-ready) .special-carousel-dots {
+.special-carousel:not(.is-ready) .special-carousel-toolbar {
   display: none;
 }
 
+/* Punkte links an der Spaltenkante, als kurze Striche mit voller Tippfläche. */
 .special-carousel-dots {
   display: flex;
-  justify-content: center;
-  gap: 4px;
-  padding-top: 8px;
+  margin-left: -2px;
 }
 
 .carousel-dot {
@@ -491,7 +473,8 @@ body:not(.home-page) .brand-sub {
   content: "";
   position: absolute;
   inset: 20px 2px;
-  background: #bdc9bf;
+  /* Salbei mit 3.4:1 auf Weiß, damit die Punkte als Bedienelement lesbar sind. */
+  background: #7f9085;
   transform: scaleX(0.55);
   transition:
     transform 400ms var(--motion-ease),
@@ -504,11 +487,11 @@ body:not(.home-page) .brand-sub {
   background: var(--green);
 }
 
-.special-carousel.is-revealed .is-active .scene-detail {
+.special-carousel[data-direction] .is-active .scene-detail {
   animation: service-rise 900ms var(--motion-ease) 160ms both;
 }
 
-.special-carousel.is-revealed .is-active .scene-stroke {
+.special-carousel[data-direction] .is-active .scene-stroke {
   stroke-dasharray: 1;
   animation: scene-draw 1200ms var(--motion-ease) 260ms both;
 }
@@ -518,19 +501,19 @@ body:not(.home-page) .brand-sub {
   transform-origin: center bottom;
 }
 
-.special-carousel.is-revealed .is-active .scene-bar {
+.special-carousel[data-direction] .is-active .scene-bar {
   animation: scene-bar-rise 850ms var(--motion-ease) 240ms both;
 }
 
-.special-carousel.is-revealed .is-active .scene-bar-2 {
+.special-carousel[data-direction] .is-active .scene-bar-2 {
   animation-delay: 320ms;
 }
 
-.special-carousel.is-revealed .is-active .scene-bar-3 {
+.special-carousel[data-direction] .is-active .scene-bar-3 {
   animation-delay: 400ms;
 }
 
-.special-carousel.is-revealed .is-active .scene-paper {
+.special-carousel[data-direction] .is-active .scene-paper {
   animation: paper-arrive 1000ms var(--motion-ease) 220ms both;
 }
 
@@ -607,6 +590,89 @@ body:not(.home-page) .brand-sub {
   }
 }
 
+/* Ohne JavaScript stehen die vier Folien untereinander und lesen sich wie das
+   Verzeichnis der Verwaltungsarten: Szene und Titel links, Satz und Link
+   rechts, Haarlinien zwischen den Zeilen. */
+.special-carousel:not(.is-ready) {
+  --house: clamp(150px, 16vw, 260px);
+}
+
+.special-carousel:not(.is-ready) .special-slide {
+  grid-template-rows: 1fr auto auto 1fr;
+  gap: 0 var(--page-gap);
+  padding-block: clamp(18px, 2.2vw, 30px);
+  border-bottom: 1px solid var(--line);
+}
+
+.special-carousel:not(.is-ready) .catalog-item-copy {
+  display: contents;
+}
+
+.services-page .special-carousel:not(.is-ready) .special-slide .catalog-art {
+  grid-area: 1 / 1 / -1 / 2;
+  width: var(--house);
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+.special-carousel:not(.is-ready) .special-slide h3 {
+  grid-area: 1 / 1 / -1 / 2;
+  align-self: center;
+  margin: 0;
+  padding-left: calc(var(--house) + clamp(24px, 3vw, 48px));
+  font-size: var(--heading-card);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.special-carousel:not(.is-ready) .special-slide p {
+  grid-area: 2 / 2;
+  margin: 0 0 6px;
+}
+
+.special-carousel:not(.is-ready) .special-slide .text-link {
+  grid-area: 3 / 2;
+}
+
+@media (max-width: 800px) {
+  .special-carousel:not(.is-ready) {
+    --house: 116px;
+  }
+
+  .special-carousel:not(.is-ready) .special-slide {
+    grid-template-columns: var(--house) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 0 18px;
+    padding-block: 18px 10px;
+  }
+
+  .services-page .special-carousel:not(.is-ready) .special-slide .catalog-art {
+    grid-area: 1 / 1;
+    max-height: none;
+  }
+
+  .services-page .special-carousel:not(.is-ready) .special-slide .scene {
+    width: 100%;
+  }
+
+  .special-carousel:not(.is-ready) .special-slide h3 {
+    grid-area: 1 / 2;
+    padding-left: 0;
+    font-size: 22px;
+    font-weight: 400;
+  }
+
+  .special-carousel:not(.is-ready) .special-slide p {
+    grid-area: 2 / 1 / 3 / -1;
+    margin: 14px 0 2px;
+  }
+
+  .special-carousel:not(.is-ready) .special-slide .text-link {
+    grid-area: 3 / 1 / 4 / -1;
+  }
+}
+
 /* Überschrift links, Einleitung rechts unten, wie in den übrigen Abschnitten. */
 .development-heading {
   display: grid;
@@ -626,10 +692,13 @@ body:not(.home-page) .brand-sub {
   gap: 38px;
 }
 
+/* Weitere Leistungen: das Foto randlos oben, darunter Titel, Satz und Weg. */
 .development-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   min-width: 0;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
 }
 
 .development-photo {
@@ -653,79 +722,38 @@ body:not(.home-page) .brand-sub {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
-}
-
-.development-photo.is-revealed {
-  animation: photo-uncover 900ms var(--motion-ease) both;
-}
-
-@keyframes photo-uncover {
-  from {
-    opacity: 0.5;
-    clip-path: inset(0 0 8% 0);
-  }
-  to {
-    opacity: 1;
-    clip-path: inset(0);
-  }
 }
 
 .development-photo-construction img {
   object-position: 62% center;
 }
 
-.development-card:hover .development-photo img,
-.development-card:focus-within .development-photo img {
-  transform: scale(1.025);
-}
-
-.development-card .catalog-art {
-  min-height: 270px;
-  margin-bottom: 22px;
-}
-
-.development-card .catalog-art svg {
-  height: 270px;
-}
-
 .development-card h3 {
-  margin-block: 8px 12px;
+  margin-bottom: 12px;
   color: var(--green-dark);
 }
 
 .development-card p {
-  max-width: 560px;
-  color: var(--muted);
+  max-width: 30em;
+  margin-bottom: 14px;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .development-card .text-link {
-  margin-top: 16px;
+  margin-top: auto;
 }
 
-.services-page .catalog-primary .catalog-art {
-  background: var(--paper);
-  min-height: 220px;
-  padding: 12px;
-  overflow: hidden;
+/* Die ganze Spalte ist über den Link klickbar. */
+.development-card .text-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
-.services-page .catalog-art {
-  background: var(--paper);
-  min-height: 270px;
-  padding: 12px;
-  overflow: hidden;
-}
-
-.services-page .catalog-art svg {
-  width: 100%;
-  max-width: 520px;
-  height: 260px;
-  color: var(--green);
-}
-
-.services-page .catalog-primary .catalog-art svg {
-  height: 280px;
+.development-card:hover .text-link {
+  color: var(--accent);
+  text-decoration-color: currentColor;
 }
 
 
@@ -891,10 +919,6 @@ body:not(.home-page) .field select option {
     gap: 26px;
   }
 
-  .service-process-step:nth-child(n) {
-    --step-delay: 0ms;
-  }
-
   .services-page .special-slide .catalog-art {
     min-height: 0;
     height: auto;
@@ -906,6 +930,12 @@ body:not(.home-page) .field select option {
      dass sie in der Hoehe passt. */
   .services-page .special-slide .scene {
     width: 84.7%;
+  }
+
+  /* Die Szene bestimmt die Höhe; ihre leeren Ränder ragen hinaus. */
+  .services-page .special-carousel.is-ready .special-slide .catalog-art {
+    aspect-ratio: auto;
+    max-height: none;
   }
 
   .development-grid {
@@ -988,14 +1018,20 @@ body:not(.home-page) .field select option {
     padding-top: 16px;
   }
 
-  .services-page .catalog-art,
-  .services-page .catalog-primary .catalog-art {
-    min-height: 250px;
+  .special-carousel-toolbar {
+    gap: 8px 12px;
+  }
+}
+
+/* Sehr schmal: die Punkte bekommen eine eigene Zeile, Zähler und Pfeile
+   stehen darunter rechts. */
+@media (max-width: 400px) {
+  .special-carousel-dots {
+    flex-basis: 100%;
   }
 
-  .services-page .catalog-art svg,
-  .services-page .catalog-primary .catalog-art svg {
-    height: 250px;
+  .special-carousel-toolbar {
+    flex-wrap: wrap;
   }
 }
 
@@ -1022,11 +1058,6 @@ body:not(.home-page) .field select option {
   body:not(.home-page) *::after {
     animation: none !important;
     transition: none !important;
-  }
-
-  .development-card:hover .development-photo img,
-  .development-card:focus-within .development-photo img {
-    transform: none;
   }
 
   .carousel-button:hover .icon {
