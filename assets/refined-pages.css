@@ -291,19 +291,23 @@ body:not(.home-page) .brand-sub {
   background: none;
 }
 
+/* Weiß und Papierton wechseln: Verwaltung weiß, Zusammenarbeit getönt,
+   Besondere Anforderungen weiß, Weiterentwicklung getönt. */
+.services-page .development-section {
+  background: var(--paper);
+}
+
 .services-page {
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.process-journey {
-  position: relative;
-  padding-top: 10px;
-}
-
+/* Ablauf wie die Schritte der Leistungsseiten (.steps-plain): Haarlinie
+   oben, Zwischentitel, Text in voller Größe, ohne Einzug gegen die
+   Überschrift. Spalten und Umbrüche wie dort. */
 .service-process {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0;
+  gap: 36px;
   padding: 0;
   margin: 0;
   list-style: none;
@@ -311,17 +315,12 @@ body:not(.home-page) .brand-sub {
 
 .service-process-step {
   min-width: 0;
-  position: relative;
-  padding: 0 18px;
-}
-
-.service-process-copy {
-  padding-left: 18px;
-  border-left: 1px solid var(--line);
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
 }
 
 .service-process-step h3 {
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   color: var(--green-dark);
 }
 
@@ -329,10 +328,9 @@ body:not(.home-page) .brand-sub {
   color: var(--muted);
 }
 
-/* In den fünf schmalen Spalten steht der Text eine Stufe kleiner. */
-@media (min-width: 1001px) {
-  .service-process-step p {
-    font-size: var(--text-small);
+@media (max-width: 1050px) {
+  .service-process {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -969,7 +967,7 @@ body:not(.home-page) .field select option {
   color: var(--muted);
 }
 
-.tenant-emergency-call a {
+.tenant-emergency-call > a {
   display: inline-flex;
   align-items: center;
   gap: 16px;
@@ -993,14 +991,14 @@ body:not(.home-page) .field select option {
   color: #fff;
 }
 
-.tenant-emergency-call a:hover {
+.tenant-emergency-call > a:hover {
   color: var(--accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
 }
 
-.tenant-emergency-call a:hover .icon {
+.tenant-emergency-call > a:hover .icon {
   background: var(--accent);
 }
 
@@ -1165,29 +1163,6 @@ body:not(.home-page) .field select option {
   max-width: 800px;
 }
 
-@media (max-width: 1000px) {
-  .service-process {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  .process-journey {
-    padding-top: 4px;
-  }
-
-  .service-process-step {
-    display: grid;
-    grid-template-columns: 48px minmax(0, 1fr);
-    gap: 18px;
-    padding: 0;
-  }
-
-  .service-process-copy {
-    padding-left: 0;
-    border-left: 0;
-  }
-}
-
 @media (max-width: 800px) {
   .services-section-lead,
   .development-heading {
@@ -1195,24 +1170,8 @@ body:not(.home-page) .field select option {
   }
 
   .service-process {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 32px;
-  }
-
-  .process-journey {
-    padding-top: 4px;
-  }
-
-  .service-process-step {
-    display: grid;
-    grid-template-columns: 48px minmax(0, 1fr);
-    gap: 18px;
-    padding: 0;
-  }
-
-  .service-process-copy {
-    padding-left: 0;
-    border-left: 0;
   }
 
   .special-heading {
@@ -1261,24 +1220,15 @@ body:not(.home-page) .field select option {
 
 @media (max-width: 560px) {
   .service-process {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  .process-journey {
-    padding-top: 4px;
+    gap: 0;
   }
 
   .service-process-step {
-    display: grid;
-    grid-template-columns: 48px minmax(0, 1fr);
-    gap: 18px;
-    padding: 0;
+    padding-block: 18px 20px;
   }
 
-  .service-process-copy {
-    padding-left: 0;
-    border-left: 0;
+  .service-process-step h3 {
+    margin-bottom: 8px;
   }
 
   .special-slide {
@@ -1300,23 +1250,6 @@ body:not(.home-page) .field select option {
 
   .special-carousel-toolbar {
     flex-wrap: wrap;
-  }
-}
-
-/* Ablauf ohne Nummern und Kreise: am Desktop Spalten mit Linie links,
-   darunter eine Liste mit Linie oben. */
-@media (max-width: 1000px) {
-  .service-process-plain {
-    gap: 0;
-  }
-
-  .service-process-plain .service-process-step {
-    display: block;
-  }
-
-  .service-process-plain .service-process-copy {
-    padding-block: 20px 22px;
-    border-top: 1px solid var(--line);
   }
 }
 
@@ -1496,10 +1429,6 @@ body:not(.home-page) .field select option {
 
 .reporting-figures-copy p + p {
   margin-top: 14px;
-}
-
-.reporting-figures-copy .text-link {
-  margin-top: 10px;
 }
 
 .report-sheet {

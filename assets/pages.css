@@ -644,10 +644,11 @@ body:not(.home-page) .section {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+/* Platzhalter-Hinweis der Rechtsseiten: zwischen zwei Haarlinien statt im
+   Kasten mit Leiste. */
 .legal-copy .legal-warning {
-  border-left: 3px solid var(--green);
-  padding: 14px 20px;
-  background: var(--wash);
+  padding-block: 14px;
+  border-block: 1px solid var(--line);
   font-size: 14px;
 }
 .tenant-button {
@@ -940,12 +941,6 @@ body {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.experience-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 64px;
-}
 .experience-figure {
   margin: 0;
   min-width: 0;
@@ -975,31 +970,37 @@ body {
 .phone-figure figcaption {
   text-wrap: balance;
 }
-/* Mieterportal: Der Titelbereich ist zugleich der Inhalt. Der Titel steht
-   auf derselben Höhe wie auf den übrigen Seiten ohne Foto. */
-.portal-page #top {
-  padding-block: calc(var(--intro-top) + 44px + var(--intro-gap))
-    var(--section-space);
-  background: var(--paper);
+/* Mieterportal: Titelbereich wie auf den übrigen Seiten ohne Foto; die
+   Absätze rechts stehen untereinander, der Platzhalter-Hinweis klein
+   zwischen Haarlinie und Kontaktzeile. Darunter das Telefon als eigener
+   Abschnitt in der Textspalte, damit es an der Einleitung ausgerichtet ist. */
+.portal-page .page-intro p + p {
+  margin-top: 18px;
 }
-.portal-copy {
-  align-self: start;
-  max-width: 650px;
-}
-.portal-copy h1 {
-  margin-bottom: 28px;
-  color: var(--green-dark);
-}
-.portal-copy p {
-  margin-block: 18px;
-}
-.portal-copy .button {
-  margin-top: 16px;
-}
-.portal-status {
-  font-size: 14px;
-  padding-top: 20px;
+.page-intro .portal-status {
+  padding-top: 18px;
   border-top: 1px solid var(--line);
+  font-size: var(--text-small);
+}
+.portal-phone .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: var(--page-gap);
+}
+.portal-phone .phone-figure {
+  grid-column: 2;
+  justify-self: start;
+}
+/* Schmal, wenn auch der Titelbereich einspaltig wird: das Telefon mittig. */
+@media (max-width: 900px) {
+  .portal-phone .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portal-phone .phone-figure {
+    grid-column: 1;
+    max-width: 310px;
+    justify-self: center;
+  }
 }
 .service-report-link {
   margin-top: 24px;
@@ -1074,9 +1075,6 @@ body {
   .renovation-copy {
     max-width: 750px;
   }
-  .experience-grid {
-    gap: 36px;
-  }
 }
 @media (max-width: 800px) {
   .founders,
@@ -1105,20 +1103,6 @@ body {
   .detail-section .steps:has(.step:nth-child(4)),
   .detail-section .steps:has(.step:nth-child(5)) {
     grid-template-columns: 1fr;
-  }
-  .experience-grid {
-    grid-template-columns: 1fr;
-  }
-  .experience-figure {
-    max-width: 580px;
-    width: 100%;
-    justify-self: center;
-  }
-  .phone-figure {
-    max-width: 310px;
-  }
-  .portal-copy {
-    order: -1;
   }
 }
 @media (max-width: 560px) {
@@ -1697,8 +1681,8 @@ body {
 
 /* ==========================================================
    Bereich: wechsel-seiten (wechsel.html, en-switch.html)
-   Ablauf in fünf Schritten, Fragen zum Wechsel und Kontaktblock
-   "Direkt mit uns sprechen" (Runde 2).
+   Ablauf in fünf Schritten, Fragen zum Wechsel und das Band mit den
+   Kontaktangaben (Runde 2).
    ========================================================== */
 /* Ablauf: eine echte Abfolge, deshalb mit Nummern. Die Liste ist ein <ol>,
    die sichtbare Nummer setzt CSS (ohne CSS bleibt die Nummer des Browsers).
@@ -1719,6 +1703,7 @@ body {
   display: grid;
   grid-template-columns: var(--step-no) minmax(0, 1fr);
   column-gap: 18px;
+  align-items: baseline;
   padding-bottom: var(--step-gap);
 }
 .switch-step:last-child {
@@ -1742,12 +1727,10 @@ body {
   width: 1px;
   background: var(--step-rule);
 }
+/* Titel in der Größe der gemeinsamen Zwischentitel (--heading-card). */
 .switch-page .switch-step h3 {
   grid-column: 2;
   margin: 0;
-  font-size: 1.375rem;
-  font-weight: 400;
-  line-height: 1.15;
   color: var(--green-dark);
 }
 .switch-step p {
@@ -1895,6 +1878,52 @@ body {
     gap: 32px;
   }
 }
+/* Wechselseite: ein Abschluss statt zwei. Die Kontaktangaben stehen im Band
+   rechts unter Text und Schaltfläche, als Liste zwischen hellen Haarlinien;
+   der Titel links reicht über alle drei Zeilen. */
+.switch-cta h2 {
+  grid-row: span 3;
+}
+.switch-cta .switch-contact-list {
+  grid-column: 2;
+  margin-top: clamp(40px, 4.5vw, 56px);
+}
+.switch-cta .switch-contact-item {
+  border-top-color: rgba(255, 255, 255, 0.24);
+}
+.switch-cta .switch-contact-item:last-child {
+  border-bottom-color: rgba(255, 255, 255, 0.24);
+}
+.switch-cta .switch-contact-item > .icon {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.82);
+}
+.switch-cta .visit-label {
+  color: rgba(255, 255, 255, 0.82);
+}
+.switch-cta .switch-contact-value,
+.switch-cta .switch-contact-item address,
+.switch-cta .switch-contact-item .text-link {
+  color: #fff;
+}
+.switch-cta .switch-contact-item .text-link {
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+}
+.switch-cta .switch-contact-value:hover,
+.switch-cta .switch-contact-item .text-link:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+@media (max-width: 800px) {
+  .switch-cta .switch-contact-list {
+    grid-column: 1;
+  }
+}
 @media (max-width: 560px) {
   .switch-page .about-faq {
     gap: 28px;
@@ -1913,10 +1942,10 @@ body {
 /* ==========================================================
    Bereich: ueber-uns (ueber-uns.html, en-about.html)
    Abschnitt "Wo und was wir verwalten" und Hinweis zum Wechsel.
+   Die Flächen wechseln mit der Reihenfolge der Abschnitte (Weiß, Papierton);
+   der Hinweis zum Wechsel steht vor "Vor Ort", damit vor dem Band nur ein
+   Abschluss mit Kontaktangaben folgt.
    ========================================================== */
-.about-page .detail-section.visit-section {
-  background: var(--white);
-}
 .about-facts-head {
   max-width: 640px;
 }
@@ -1936,20 +1965,24 @@ body {
   padding-top: 26px;
   border-top: 1px solid var(--line);
 }
+/* Die Bezeichnung steht als Beschriftung unter der Zahl, nicht als Etikett
+   darüber. */
 .about-fact-label {
   display: block;
+  margin-top: 8px;
   font-size: var(--text-small);
   line-height: 1.4;
   color: var(--muted);
 }
 .about-page .about-fact-value {
-  margin-top: 10px;
+  margin-top: 0;
   font: 300 var(--heading-section) / 1.08 var(--serif);
   letter-spacing: -0.02em;
   color: var(--green-dark);
   overflow-wrap: normal;
 }
-.about-fact-value + p {
+.about-fact-value + p,
+.about-fact-label + p {
   margin-top: 16px;
   max-width: 38ch;
   line-height: 1.65;
@@ -2009,7 +2042,8 @@ body {
   .about-page .about-fact-value {
     grid-area: value;
   }
-  .about-fact-value + p {
+  .about-fact-value + p,
+  .about-fact-label + p {
     grid-area: copy;
     margin-top: 0;
   }
@@ -2031,7 +2065,8 @@ body {
     display: block;
     padding-block: 30px 34px;
   }
-  .about-fact-value + p {
+  .about-fact-value + p,
+  .about-fact-label + p {
     margin-top: 14px;
   }
   .about-fact-links {
@@ -2045,8 +2080,8 @@ body {
   }
 }
 /* Seitengebunden (Runde 2): die Verweise unter "Was wir verwalten" als Liste
-   zwischen Haarlinien, der Hinweis zum Wechsel als ruhige Zeile direkt vor
-   dem Abschluss. Die Grundregeln teilt die Seite "Hausverwaltung verkaufen". */
+   zwischen Haarlinien. Die Grundregeln teilt die Seite "Hausverwaltung
+   verkaufen". */
 /* Die zweite Spalte beginnt dort, wo in den übrigen Abschnitten der Text
    neben der Überschrift steht (5 zu 7). */
 .about-page .about-facts-list {
@@ -2066,10 +2101,6 @@ body {
   text-decoration: underline;
   text-decoration-color: currentColor;
 }
-.about-page .detail-section.about-switch {
-  padding-block: clamp(48px, 5vw, 80px);
-  background: var(--white);
-}
 @media (max-width: 1050px) {
   .about-page .about-facts-list {
     grid-template-columns: minmax(0, 1fr);
@@ -2081,6 +2112,14 @@ body {
   .about-page .about-fact {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     column-gap: var(--page-gap);
+  }
+  /* Mit Bezeichnung: Zahl, darunter die Bezeichnung, rechts der Text. */
+  .about-page .about-fact:has(> .about-fact-label) {
+    grid-template-areas:
+      "value copy"
+      "label copy"
+      ". links";
+    grid-template-rows: auto 1fr auto;
   }
   /* Die Verweisliste schließt den letzten Eintrag selbst mit einer Haarlinie. */
   .about-page .about-fact:last-child {

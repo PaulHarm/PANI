@@ -17,10 +17,10 @@
     <link rel="manifest" href="site.webmanifest?v=c8bea46b5a">
     <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="stylesheet" href="assets/site.css?v=ae878da411">
-    <link rel="stylesheet" href="assets/pages.css?v=0f368f8e13">
-    <link rel="stylesheet" href="assets/refined-pages.css?v=d1ead1fda7">
+    <link rel="stylesheet" href="assets/pages.css?v=7227313499">
+    <link rel="stylesheet" href="assets/refined-pages.css?v=f1e9997822">
     <script src="assets/site.js?v=21e77339e1" defer></script>
-    <script src="assets/services.js?v=e2e206d2f5" defer></script>
+    <script src="assets/services.js?v=7710de7e67" defer></script>
     <!-- kopf:ende -->
 
     <meta content="Our Services | PANI Property Management Berlin" property="og:title">
@@ -34,6 +34,26 @@
     <meta content="630" property="og:image:height">
     <meta content="Berlin streetscape, not a managed property" property="og:image:alt">
     <meta content="summary_large_image" name="twitter:card">
+    <script type="application/ld+json" data-gen="breadcrumb">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.pani-hv.de/en.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Services",
+            "item": "https://www.pani-hv.de/en-services.html"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -73,6 +93,9 @@
     <main class="services-page" id="main">
       <header class="page-intro catalog-intro" id="top">
         <div class="wrap">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="en.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Services</span>
+          </nav>
           <h1>Our services.</h1>
           <p>
             From a single apartment to a portfolio: we look after your property.
@@ -345,7 +368,7 @@
           </div>
         </div>
       </section>
-      <section class="catalog-section" id="weiterentwicklung" aria-labelledby="development-title">
+      <section class="catalog-section development-section" id="weiterentwicklung" aria-labelledby="development-title">
         <div class="wrap">
           <div class="development-heading">
             <h2 id="development-title">
