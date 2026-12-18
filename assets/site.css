@@ -848,12 +848,19 @@ summary:focus-visible {
   text-underline-offset: 4px;
 }
 /* Footer: helle Fläche, darunter die gezeichnete Stadt (assets/footer-berlin.svg,
-   erzeugt von _tools/stadt.py). Die Papierfarbe der Zeichnung ist dieselbe. */
+   erzeugt von _tools/stadt.py). Die Papierfarbe der Zeichnung ist dieselbe; die
+   Zeichnung beginnt mit Himmel und braucht deshalb keine Trennlinie. Unter ihr steht
+   wie eine Bildunterschrift die Copyright-Zeile, so hoch, dass die schwebende
+   Mieterservice-Pille am Seitenende dort liegt und nicht auf der Zeichnung. */
 .site-footer {
   background: #f7f8f5;
   color: var(--ink);
   border-top: 1px solid var(--line);
-  padding: 72px 0 0;
+  padding: 80px 0 0;
+}
+/* Nach dem dunklen Abschlussband der Unterseiten genügt die Farbkante. */
+main:has(> .detail-cta:last-child) + .site-footer {
+  border-top-color: transparent;
 }
 .footer-top {
   display: flex;
@@ -864,15 +871,26 @@ summary:focus-visible {
 .footer-brand {
   max-width: 340px;
 }
-.site-footer p {
-  color: var(--muted);
-  font-size: 15px;
-  margin-top: 18px;
+.footer-brand .brand {
+  min-height: 44px;
+}
+.footer-brand > p {
+  margin-top: 26px;
+  max-width: 13em;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--green-dark);
+}
+.footer-brand > p span {
+  display: inline-block;
 }
 .footer-contact {
   display: grid;
   justify-items: start;
-  margin-top: 14px;
+  margin-top: 18px;
   font-style: normal;
   font-size: 14px;
   color: var(--ink);
@@ -882,10 +900,12 @@ summary:focus-visible {
   align-items: center;
   min-height: 44px;
 }
+/* Die Spaltentitel stehen auf der Schriftlinie der Bildmarke. */
 .footer-links {
   display: grid;
   grid-template-columns: repeat(3, auto);
-  gap: 32px 72px;
+  gap: 32px 64px;
+  padding-top: 12px;
   font-size: 14px;
 }
 .footer-col {
@@ -897,44 +917,54 @@ summary:focus-visible {
   margin-bottom: 6px;
   font-family: var(--serif);
   font-size: 17px;
+  font-weight: 400;
+  line-height: 1.3;
   color: var(--green-dark);
 }
 .footer-links a {
   min-height: 44px;
   display: flex;
   align-items: center;
+  padding-block: 4px;
+  line-height: 1.45;
   color: var(--muted);
 }
 .footer-links a:hover,
 .footer-contact a:hover,
-.footer-bottom a:hover {
+.footer-note a:hover {
   color: var(--green);
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-color: #9db3a4;
 }
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 18px;
-  border-top: 1px solid var(--line);
-  padding-top: 20px;
-  margin-top: 48px;
+/* Bildnachweis des Fotos der Seite: klein unter den Spalten. */
+.footer-note {
+  margin-top: 36px;
   font-size: 12px;
+  line-height: 1.6;
   color: var(--muted);
+  text-align: right;
 }
-.footer-bottom a {
+.footer-note a {
+  display: inline-block;
+  padding-block: 14px;
+  margin-block: -14px;
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-.footer-credit {
-  text-align: right;
 }
 .footer-city {
   display: block;
   width: 100%;
   height: auto;
-  margin-top: 8px;
+  margin-top: clamp(16px, 3vw, 40px);
+}
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  min-height: 96px;
+  padding-block: 16px;
+  font-size: 12px;
+  color: var(--muted);
 }
 .tenant-hero {
   background: var(--wash);
@@ -1064,11 +1094,14 @@ summary:focus-visible {
   .footer-top {
     flex-wrap: wrap;
   }
-  .footer-bottom {
-    flex-direction: column;
+  .footer-links {
+    padding-top: 0;
   }
-  .footer-credit {
+  .footer-note {
     text-align: left;
+  }
+  .footer-bottom {
+    min-height: 64px;
   }
   .contact-details {
     margin-top: 20px;
@@ -1272,20 +1305,37 @@ summary:focus-visible {
     margin-top: 18px;
   }
   .site-footer {
-    padding-top: 48px;
+    padding-top: 56px;
   }
   .footer-links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 24px;
     width: 100%;
   }
-  .footer-bottom {
-    margin-top: 32px;
+  /* Die dritte Spalte läuft über beide Spalten und bricht selbst in zwei um,
+     statt allein unter den anderen zu stehen. */
+  .footer-col:last-child {
+    grid-column: 1 / -1;
+    display: block;
+    column-count: 2;
+    column-gap: 24px;
   }
+  .footer-col:last-child .footer-col-title {
+    display: block;
+    column-span: all;
+  }
+  .footer-col:last-child a {
+    break-inside: avoid;
+  }
+  .footer-note {
+    margin-top: 28px;
+  }
+  /* Mobiler Zuschnitt: von der Siegessäule rechts bis vor das Rote Rathaus, mit Tor
+     und Fernsehturm; die Höhe wächst mit, damit der Ausschnitt gleich bleibt. */
   .footer-city {
-    height: 300px;
+    height: clamp(300px, 76vw, 420px);
     object-fit: cover;
-    object-position: 64% 100%;
+    object-position: 68% 100%;
   }
   .tenant-hero {
     padding: 42px 0 32px;
@@ -1350,6 +1400,9 @@ summary:focus-visible {
   h2,
   .contact-copy h2 {
     font-size: 31px;
+  }
+  .footer-city {
+    object-position: 66% 100%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
