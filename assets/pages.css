@@ -1605,8 +1605,135 @@ body {
 
 /* ==========================================================
    Bereich: wechsel-seiten (wechsel.html, en-switch.html)
-   Kontaktblock "Direkt zu Ihrem Wechsel" und mehr Freiraum mobil.
+   Ablauf in fünf Schritten, Fragen zum Wechsel und Kontaktblock
+   "Direkt mit uns sprechen" (Runde 2).
    ========================================================== */
+/* Ablauf: eine echte Abfolge, deshalb mit Nummern. Die Liste ist ein <ol>,
+   die sichtbare Nummer setzt CSS (ohne CSS bleibt die Nummer des Browsers).
+   Ab 1280 px waagerecht: eine Haarlinie, auf der die Nummern sitzen. Darunter
+   senkrecht: die Linie verbindet die Nummern am linken Rand. */
+.switch-steps {
+  --step-no: 1.75rem;
+  --step-rule: #b2beb5;
+  --step-gap: 32px;
+  counter-reset: switch-step;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.switch-step {
+  counter-increment: switch-step;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--step-no) minmax(0, 1fr);
+  column-gap: 18px;
+  padding-bottom: var(--step-gap);
+}
+.switch-step:last-child {
+  padding-bottom: 0;
+}
+.switch-step::before {
+  content: counter(switch-step);
+  content: counter(switch-step) / "";
+  grid-row: 1 / span 2;
+  font: 400 1.375rem/1.15 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--green);
+}
+/* Verbindung zur nächsten Nummer, oben und unten mit etwas Luft. */
+.switch-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 2.1rem;
+  bottom: 8px;
+  left: 0.4rem;
+  width: 1px;
+  background: var(--step-rule);
+}
+.switch-page .switch-step h3 {
+  grid-column: 2;
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--green-dark);
+}
+.switch-step p {
+  grid-column: 2;
+  max-width: 34em;
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+@media (min-width: 801px) and (max-width: 1279px) {
+  .switch-route-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--page-gap);
+    align-items: start;
+  }
+  .detail-section .switch-route-grid h2 {
+    margin-bottom: 0;
+  }
+}
+@media (min-width: 1280px) {
+  .switch-steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: var(--step-gap);
+  }
+  /* Gemeinsame Zeilen (subgrid), damit alle Beschreibungen auf einer Höhe
+     beginnen, auch wenn ein Titel zweizeilig wird. */
+  .switch-step {
+    grid-row: span 3;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    padding-bottom: 0;
+  }
+  .switch-step::before {
+    grid-row: 1;
+  }
+  .switch-page .switch-step h3,
+  .switch-step p {
+    grid-column: 1;
+  }
+  /* Waagerecht: die Linie läuft von der Nummer bis kurz vor die nächste. */
+  .switch-step:not(:last-child)::after {
+    top: 0.79rem;
+    bottom: auto;
+    left: 1.6rem;
+    right: calc(-1 * var(--step-gap) + 10px);
+    width: auto;
+    height: 1px;
+  }
+  .switch-page .switch-step h3 {
+    margin-top: 22px;
+  }
+}
+
+/* Fragen und Antworten: aufklappbar mit <details>, also ohne Skript und mit
+   Tab, Eingabe- und Leertaste bedienbar. Die Frage in Fraunces wie die
+   Auswahl der Startseite, die Antwort in Plex. */
+.switch-page .about-faq summary {
+  min-height: 44px;
+  padding: 20px 0;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--green-dark);
+}
+.switch-page .about-faq summary:hover {
+  color: var(--accent);
+}
+.switch-page .about-faq details p {
+  margin: 0;
+  padding: 0 2.5rem 24px 0;
+}
+
+/* Kontaktblock: Überschrift links, rechts Telefon, E-Mail und Anschrift als
+   Liste mit Haarlinien. Nummer und Adresse sind hier der Inhalt selbst und
+   stehen deshalb in Fraunces, größer als der Text. */
 .switch-contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -1618,7 +1745,7 @@ body {
 }
 .switch-contact-copy > p {
   margin-top: 20px;
-  max-width: 420px;
+  max-width: 26em;
 }
 .switch-contact-list {
   list-style: none;
@@ -1630,16 +1757,16 @@ body {
   grid-template-columns: 22px minmax(0, 1fr);
   column-gap: 18px;
   align-items: start;
-  padding: 22px 0;
+  padding: 20px 0 16px;
   border-top: 1px solid var(--line);
 }
 .switch-contact-item:last-child {
   border-bottom: 1px solid var(--line);
 }
 .switch-contact .switch-contact-item > .icon {
-  width: 22px;
-  height: 22px;
-  margin-top: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
   color: var(--green);
 }
 .switch-contact-item > div {
@@ -1649,8 +1776,11 @@ body {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: var(--text-lead);
-  line-height: 1.4;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: var(--green-dark);
   white-space: nowrap;
 }
@@ -1661,34 +1791,30 @@ body {
   font-style: normal;
   line-height: 1.6;
   color: var(--ink);
-  margin-top: 6px;
+  margin-top: 8px;
 }
 .switch-contact-item .text-link {
-  margin-top: 8px;
+  margin-top: 4px;
   color: var(--green);
 }
 @media (max-width: 800px) {
   .switch-contact-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
+    gap: 32px;
   }
 }
 @media (max-width: 560px) {
-  .switch-page .detail-section .steps {
-    gap: 36px;
-  }
   .switch-page .about-faq {
-    gap: 32px;
+    gap: 28px;
   }
-  .switch-page .about-faq summary {
-    padding: 20px 0;
-  }
-  .switch-contact-grid {
-    gap: 32px;
+  .switch-page .about-faq details p {
+    padding-right: 0;
   }
   .switch-contact-item {
     column-gap: 16px;
-    padding: 24px 0;
+  }
+  .switch-contact-value {
+    font-size: 1.375rem;
   }
 }
 
