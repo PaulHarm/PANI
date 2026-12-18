@@ -564,38 +564,6 @@ main > [data-hero]:not(.home-hero) {
   gap: 26px;
   margin-top: 30px;
 }
-.work-grid {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 90px;
-  align-items: center;
-}
-.work-copy h2 {
-  max-width: 420px;
-}
-.work-copy > p {
-  margin-top: 20px;
-  max-width: 420px;
-}
-.work-points {
-  list-style: none;
-  padding: 0;
-  margin: 24px 0;
-  display: grid;
-  gap: 16px;
-}
-.work-points li {
-  display: flex;
-  gap: 12px;
-  font-size: 14px;
-  align-items: flex-start;
-}
-.work-points .icon {
-  color: var(--green);
-  margin-top: 3px;
-  width: 18px;
-  height: 18px;
-}
 .report {
   border: 1px solid var(--line);
   border-radius: 4px;
@@ -975,7 +943,6 @@ main:has(> .detail-cta:last-child) + .site-footer {
   .desktop-nav a {
     font-size: 13px;
   }
-  .work-grid,
   .contact-grid {
     gap: 50px;
   }
@@ -1005,13 +972,10 @@ main:has(> .detail-cta:last-child) + .site-footer {
   .section {
     padding-block: 72px;
   }
-  .work-grid,
   .contact-grid {
     grid-template-columns: 1fr;
     gap: 38px;
   }
-  .work-copy h2,
-  .work-copy > p,
   .contact-copy > p {
     max-width: 590px;
   }
@@ -1101,15 +1065,6 @@ main:has(> .detail-cta:last-child) + .site-footer {
   .eyebrow {
     font-size: 12px;
     margin-bottom: 13px;
-  }
-  .work-copy > p {
-    font-size: 15px;
-  }
-  .work-grid {
-    gap: 24px;
-  }
-  .work-points {
-    margin-block: 20px;
   }
   .report {
     padding: 20px 17px;

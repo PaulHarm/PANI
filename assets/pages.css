@@ -497,12 +497,6 @@ body:not(.home-page) .section {
   padding: 0;
   border: 0;
 }
-.detail-section .step .no {
-  color: var(--green);
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 14px;
-  font-size: var(--text-small);
-}
 .detail-section .step .t {
   font-size: var(--heading-card);
   margin-block: 18px 12px;
@@ -952,15 +946,6 @@ body {
   align-items: center;
   gap: 64px;
 }
-.experience-copy h2 {
-  margin-bottom: 24px;
-}
-.experience-copy p {
-  margin-block: 18px;
-}
-.experience-copy .text-link {
-  margin-top: 16px;
-}
 .experience-figure {
   margin: 0;
   min-width: 0;
@@ -1149,12 +1134,6 @@ body {
   .detail-cta .button {
     justify-self: stretch;
     justify-content: space-between;
-  }
-  .detail-section .step .no {
-    border-bottom: 0;
-    padding-bottom: 0;
-    padding-top: 3px;
-    line-height: 1.25;
   }
   .detail-section .step .t {
     margin-block: 0 8px;
