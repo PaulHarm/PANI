@@ -113,218 +113,218 @@
               <div class="enquiry-bar" aria-hidden="true"><span data-progress-bar></span></div>
               <p class="enquiry-preset" data-preset hidden></p>
             </div>
-        <fieldset class="enquiry-step" data-step="objekt" data-type="single" aria-labelledby="step-objekt-title">
-          <legend class="enquiry-legend">Was dürfen wir betreuen?</legend>
+        <fieldset class="enquiry-step" data-step="objekt" data-type="single" aria-labelledby="step-objekt-title" aria-describedby="step-objekt-help step-objekt-error">
+          <legend class="enquiry-legend" aria-hidden="true">Was dürfen wir betreuen?</legend>
           <div class="enquiry-step-head">
             <span class="enquiry-step-number" aria-hidden="true">01</span>
             <h2 class="enquiry-question" id="step-objekt-title" tabindex="-1">Was dürfen wir betreuen?</h2>
-            <p class="enquiry-help">Wählen Sie, was am ehesten passt. Wenn Sie unsicher sind, nehmen Sie die letzte Karte, wir klären das im Gespräch.</p>
-            <p class="enquiry-error" data-error role="alert" hidden></p>
+            <p class="enquiry-help" id="step-objekt-help">Wählen Sie, was am ehesten passt. Wenn Sie unsicher sind, nehmen Sie die letzte Karte, wir klären das im Gespräch.</p>
+            <p class="enquiry-error" id="step-objekt-error" data-error role="alert" hidden></p>
           </div>
           <div class="enquiry-options">
             <label class="choice">
-              <input type="radio" name="objekt" value="weg" required>
-              <span class="choice-art choice-house is-part" style="--b:61.4%" aria-hidden="true"><img class="house-base" src="assets/bau-einzel-blass-360.webp" srcset="assets/bau-einzel-blass-360.webp 360w, assets/bau-einzel-blass-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="620" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-einzel-weg-360.webp" srcset="assets/bau-einzel-weg-360.webp 360w, assets/bau-einzel-weg-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="620" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Eigentümer&shy;gemeinschaft (WEG)</strong><small>Ein Haus mit mehreren Eigentümern. Wir betreuen das Gemeinschafts&shy;eigentum: Dach, Fassade, Treppenhaus, Abrechnung, Versammlung.</small></span>
+              <input type="radio" name="objekt" value="weg" aria-labelledby="c-objekt-weg" aria-describedby="c-objekt-weg-text" required>
+              <span class="choice-art choice-house is-part" style="--b:61.4%" aria-hidden="true"><img class="house-base" src="assets/bau-einzel-blass-360.webp" srcset="assets/bau-einzel-blass-360.webp 360w, assets/bau-einzel-blass-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="620" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-einzel-weg-360.webp" srcset="assets/bau-einzel-weg-360.webp 360w, assets/bau-einzel-weg-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="620" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-objekt-weg"><strong>Eigentümer&shy;gemeinschaft (WEG)</strong></span><small id="c-objekt-weg-text">Ein Haus mit mehreren Eigentümern. Wir betreuen das Gemeinschafts&shy;eigentum: Dach, Fassade, Treppenhaus, Abrechnung, Versammlung.</small></span>
             </label>
             <label class="choice">
-              <input type="radio" name="objekt" value="miethaus" required>
-              <span class="choice-art choice-house is-part" style="--b:61.4%" aria-hidden="true"><img class="house-base" src="assets/bau-einzel-blass-360.webp" srcset="assets/bau-einzel-blass-360.webp 360w, assets/bau-einzel-blass-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="620" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-einzel-licht-360.webp" srcset="assets/bau-einzel-licht-360.webp 360w, assets/bau-einzel-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="620" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Miethaus</strong><small>Das ganze Haus gehört Ihnen oder Ihrer Familie. Wir kümmern uns um Vermietung, Mieteingänge, Betriebskosten und Instandhaltung.</small></span>
+              <input type="radio" name="objekt" value="miethaus" aria-labelledby="c-objekt-miethaus" aria-describedby="c-objekt-miethaus-text" required>
+              <span class="choice-art choice-house is-part" style="--b:61.4%" aria-hidden="true"><img class="house-base" src="assets/bau-einzel-blass-360.webp" srcset="assets/bau-einzel-blass-360.webp 360w, assets/bau-einzel-blass-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="620" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-einzel-licht-360.webp" srcset="assets/bau-einzel-licht-360.webp 360w, assets/bau-einzel-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="620" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-objekt-miethaus"><strong>Miethaus</strong></span><small id="c-objekt-miethaus-text">Das ganze Haus gehört Ihnen oder Ihrer Familie. Wir kümmern uns um Vermietung, Mieteingänge, Betriebskosten und Instandhaltung.</small></span>
             </label>
             <label class="choice">
-              <input type="radio" name="objekt" value="wohnung" required>
-              <span class="choice-art choice-house is-part" style="--b:61.4%" aria-hidden="true"><img class="house-base" src="assets/bau-einzel-blass-360.webp" srcset="assets/bau-einzel-blass-360.webp 360w, assets/bau-einzel-blass-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="620" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-einzel-wohnung-360.webp" srcset="assets/bau-einzel-wohnung-360.webp 360w, assets/bau-einzel-wohnung-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="620" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Einzelne Wohnung</strong><small>Sie besitzen eine vermietete Wohnung in einem Haus. Wir betreuen Mietvertrag, Abrechnung und die Abstimmung mit Ihren Mietern (Sondereigentum, kurz SEV).</small></span>
+              <input type="radio" name="objekt" value="wohnung" aria-labelledby="c-objekt-wohnung" aria-describedby="c-objekt-wohnung-text" required>
+              <span class="choice-art choice-house is-part" style="--b:61.4%" aria-hidden="true"><img class="house-base" src="assets/bau-einzel-blass-360.webp" srcset="assets/bau-einzel-blass-360.webp 360w, assets/bau-einzel-blass-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="620" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-einzel-wohnung-360.webp" srcset="assets/bau-einzel-wohnung-360.webp 360w, assets/bau-einzel-wohnung-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="620" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-objekt-wohnung"><strong>Einzelne Wohnung</strong></span><small id="c-objekt-wohnung-text">Sie besitzen eine vermietete Wohnung in einem Haus. Wir betreuen Mietvertrag, Abrechnung und die Abstimmung mit Ihren Mietern (Sondereigentum, kurz SEV).</small></span>
             </label>
             <label class="choice">
-              <input type="radio" name="objekt" value="zinshaus" required>
-              <span class="choice-art choice-house" style="--b:98.0%" aria-hidden="true"><img class="house-base" src="assets/bau-gruppe-ruhe-360.webp" srcset="assets/bau-gruppe-ruhe-360.webp 360w, assets/bau-gruppe-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="348" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-gruppe-licht-360.webp" srcset="assets/bau-gruppe-licht-360.webp 360w, assets/bau-gruppe-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="348" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Mehrere Häuser</strong><small>Zinshäuser oder ein Bestand mit mehreren Häusern. Wir arbeiten mit Investoren und Bestandshaltern und liefern regelmäßiges Reporting.</small></span>
+              <input type="radio" name="objekt" value="zinshaus" aria-labelledby="c-objekt-zinshaus" aria-describedby="c-objekt-zinshaus-text" required>
+              <span class="choice-art choice-house" style="--b:98.0%" aria-hidden="true"><img class="house-base" src="assets/bau-gruppe-ruhe-360.webp" srcset="assets/bau-gruppe-ruhe-360.webp 360w, assets/bau-gruppe-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="348" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-gruppe-licht-360.webp" srcset="assets/bau-gruppe-licht-360.webp 360w, assets/bau-gruppe-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="348" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-objekt-zinshaus"><strong>Mehrere Häuser</strong></span><small id="c-objekt-zinshaus-text">Zinshäuser oder ein Bestand mit mehreren Häusern. Wir arbeiten mit Investoren und Bestandshaltern und liefern regelmäßiges Reporting.</small></span>
             </label>
             <label class="choice">
-              <input type="radio" name="objekt" value="offen" required>
-              <span class="choice-art choice-house is-open" style="--b:61.4%" aria-hidden="true"><img class="house-base" src="assets/bau-einzel-blass-360.webp" srcset="assets/bau-einzel-blass-360.webp 360w, assets/bau-einzel-blass-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="620" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Noch offen</strong><small>Sanierung, Baubetreuung, Erbschaft oder eine Mischung. Beschreiben Sie es kurz am Ende, wir sortieren es ein.</small></span>
+              <input type="radio" name="objekt" value="offen" aria-labelledby="c-objekt-offen" aria-describedby="c-objekt-offen-text" required>
+              <span class="choice-art choice-house is-open" style="--b:61.4%" aria-hidden="true"><img class="house-base" src="assets/bau-einzel-blass-360.webp" srcset="assets/bau-einzel-blass-360.webp 360w, assets/bau-einzel-blass-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="620" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-objekt-offen"><strong>Noch offen</strong></span><small id="c-objekt-offen-text">Sanierung, Baubetreuung, Erbschaft oder eine Mischung. Beschreiben Sie es kurz am Ende, wir sortieren es ein.</small></span>
             </label>
           </div>
         </fieldset>
-        <fieldset class="enquiry-step" data-step="groesse" data-type="single" aria-labelledby="step-groesse-title">
-          <legend class="enquiry-legend">Wie viele Einheiten hat das Objekt?</legend>
+        <fieldset class="enquiry-step" data-step="groesse" data-type="single" aria-labelledby="step-groesse-title" aria-describedby="step-groesse-help step-groesse-error">
+          <legend class="enquiry-legend" aria-hidden="true">Wie viele Einheiten hat das Objekt?</legend>
           <div class="enquiry-step-head">
             <span class="enquiry-step-number" aria-hidden="true">02</span>
             <h2 class="enquiry-question" id="step-groesse-title" tabindex="-1">Wie viele Einheiten hat das Objekt?</h2>
-            <p class="enquiry-help">Eine Einheit ist eine Wohnung oder ein Gewerberaum. Eine Schätzung genügt, bei mehreren Häusern die Summe.</p>
-            <p class="enquiry-error" data-error role="alert" hidden></p>
+            <p class="enquiry-help" id="step-groesse-help">Eine Einheit ist eine Wohnung oder ein Gewerberaum. Eine Schätzung genügt, bei mehreren Häusern die Summe.</p>
+            <p class="enquiry-error" id="step-groesse-error" data-error role="alert" hidden></p>
           </div>
           <div class="enquiry-options">
             <label class="choice">
-              <input type="radio" name="groesse" value="bis-10">
-              <span class="choice-art choice-house" style="--b:55.7%" aria-hidden="true"><img class="house-base" src="assets/bau-einzel-ruhe-360.webp" srcset="assets/bau-einzel-ruhe-360.webp 360w, assets/bau-einzel-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="620" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-einzel-licht-360.webp" srcset="assets/bau-einzel-licht-360.webp 360w, assets/bau-einzel-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="620" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Bis 10 Einheiten</strong><small>Kleines Haus oder kleine Gemeinschaft.</small></span>
+              <input type="radio" name="groesse" value="bis-10" aria-labelledby="c-groesse-bis-10" aria-describedby="c-groesse-bis-10-text">
+              <span class="choice-art choice-house" style="--b:55.7%" aria-hidden="true"><img class="house-base" src="assets/bau-einzel-ruhe-360.webp" srcset="assets/bau-einzel-ruhe-360.webp 360w, assets/bau-einzel-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="620" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-einzel-licht-360.webp" srcset="assets/bau-einzel-licht-360.webp 360w, assets/bau-einzel-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="620" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-groesse-bis-10"><strong>Bis 10 Einheiten</strong></span><small id="c-groesse-bis-10-text">Kleines Haus oder kleine Gemeinschaft.</small></span>
             </label>
             <label class="choice">
-              <input type="radio" name="groesse" value="11-30">
-              <span class="choice-art choice-house" style="--b:72.5%" aria-hidden="true"><img class="house-base" src="assets/bau-mittel-ruhe-360.webp" srcset="assets/bau-mittel-ruhe-360.webp 360w, assets/bau-mittel-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="437" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-mittel-licht-360.webp" srcset="assets/bau-mittel-licht-360.webp 360w, assets/bau-mittel-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="437" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>11 bis 30 Einheiten</strong><small>Typisches Berliner Wohnhaus, oft mit Seitenflügel.</small></span>
+              <input type="radio" name="groesse" value="11-30" aria-labelledby="c-groesse-11-30" aria-describedby="c-groesse-11-30-text">
+              <span class="choice-art choice-house" style="--b:72.5%" aria-hidden="true"><img class="house-base" src="assets/bau-mittel-ruhe-360.webp" srcset="assets/bau-mittel-ruhe-360.webp 360w, assets/bau-mittel-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="437" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-mittel-licht-360.webp" srcset="assets/bau-mittel-licht-360.webp 360w, assets/bau-mittel-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="437" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-groesse-11-30"><strong>11 bis 30 Einheiten</strong></span><small id="c-groesse-11-30-text">Typisches Berliner Wohnhaus, oft mit Seitenflügel.</small></span>
             </label>
             <label class="choice">
-              <input type="radio" name="groesse" value="31-80">
-              <span class="choice-art choice-house" style="--b:74.6%" aria-hidden="true"><img class="house-base" src="assets/bau-gross-ruhe-360.webp" srcset="assets/bau-gross-ruhe-360.webp 360w, assets/bau-gross-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="464" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-gross-licht-360.webp" srcset="assets/bau-gross-licht-360.webp 360w, assets/bau-gross-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="464" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>31 bis 80 Einheiten</strong><small>Großes Haus, Vorder- und Hinterhaus oder mehrere Aufgänge.</small></span>
+              <input type="radio" name="groesse" value="31-80" aria-labelledby="c-groesse-31-80" aria-describedby="c-groesse-31-80-text">
+              <span class="choice-art choice-house" style="--b:74.6%" aria-hidden="true"><img class="house-base" src="assets/bau-gross-ruhe-360.webp" srcset="assets/bau-gross-ruhe-360.webp 360w, assets/bau-gross-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="464" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-gross-licht-360.webp" srcset="assets/bau-gross-licht-360.webp 360w, assets/bau-gross-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="464" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-groesse-31-80"><strong>31 bis 80 Einheiten</strong></span><small id="c-groesse-31-80-text">Großes Haus, Vorder- und Hinterhaus oder mehrere Aufgänge.</small></span>
             </label>
             <label class="choice">
-              <input type="radio" name="groesse" value="ueber-80">
-              <span class="choice-art choice-house" style="--b:98.0%" aria-hidden="true"><img class="house-base" src="assets/bau-anlage-ruhe-360.webp" srcset="assets/bau-anlage-ruhe-360.webp 360w, assets/bau-anlage-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="344" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-anlage-licht-360.webp" srcset="assets/bau-anlage-licht-360.webp 360w, assets/bau-anlage-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="344" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Über 80 Einheiten</strong><small>Große Anlage oder mehrere Häuser zusammen.</small></span>
+              <input type="radio" name="groesse" value="ueber-80" aria-labelledby="c-groesse-ueber-80" aria-describedby="c-groesse-ueber-80-text">
+              <span class="choice-art choice-house" style="--b:98.0%" aria-hidden="true"><img class="house-base" src="assets/bau-anlage-ruhe-360.webp" srcset="assets/bau-anlage-ruhe-360.webp 360w, assets/bau-anlage-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="344" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-anlage-licht-360.webp" srcset="assets/bau-anlage-licht-360.webp 360w, assets/bau-anlage-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="344" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-groesse-ueber-80"><strong>Über 80 Einheiten</strong></span><small id="c-groesse-ueber-80-text">Große Anlage oder mehrere Häuser zusammen.</small></span>
             </label>
             <label class="choice">
-              <input type="radio" name="groesse" value="unbekannt">
-              <span class="choice-art choice-house is-open" style="--b:55.7%" aria-hidden="true"><img class="house-base" src="assets/bau-einzel-blass-360.webp" srcset="assets/bau-einzel-blass-360.webp 360w, assets/bau-einzel-blass-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="620" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Weiß ich nicht</strong><small>Kein Problem. Wir fragen im Gespräch nach.</small></span>
+              <input type="radio" name="groesse" value="unbekannt" aria-labelledby="c-groesse-unbekannt" aria-describedby="c-groesse-unbekannt-text">
+              <span class="choice-art choice-house is-open" style="--b:55.7%" aria-hidden="true"><img class="house-base" src="assets/bau-einzel-blass-360.webp" srcset="assets/bau-einzel-blass-360.webp 360w, assets/bau-einzel-blass-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="620" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-groesse-unbekannt"><strong>Weiß ich nicht</strong></span><small id="c-groesse-unbekannt-text">Kein Problem. Wir fragen im Gespräch nach.</small></span>
             </label>
           </div>
         </fieldset>
-        <fieldset class="enquiry-step" data-step="rolle" data-type="single" aria-labelledby="step-rolle-title">
-          <legend class="enquiry-legend">Welche Rolle haben Sie in der Gemeinschaft?</legend>
+        <fieldset class="enquiry-step" data-step="rolle" data-type="single" aria-labelledby="step-rolle-title" aria-describedby="step-rolle-help step-rolle-error">
+          <legend class="enquiry-legend" aria-hidden="true">Welche Rolle haben Sie in der Gemeinschaft?</legend>
           <div class="enquiry-step-head">
             <span class="enquiry-step-number" aria-hidden="true">03</span>
             <h2 class="enquiry-question" id="step-rolle-title" tabindex="-1">Welche Rolle haben Sie in der Gemeinschaft?</h2>
-            <p class="enquiry-help">Diese Frage stellen wir nur bei einer Eigentümergemeinschaft. So wissen wir, mit wem wir sprechen und wer die Entscheidung trifft.</p>
-            <p class="enquiry-error" data-error role="alert" hidden></p>
+            <p class="enquiry-help" id="step-rolle-help">Diese Frage stellen wir nur bei einer Eigentümergemeinschaft. So wissen wir, mit wem wir sprechen und wer die Entscheidung trifft.</p>
+            <p class="enquiry-error" id="step-rolle-error" data-error role="alert" hidden></p>
           </div>
           <div class="enquiry-options">
             <label class="choice">
-              <input type="radio" name="rolle" value="eigentuemer">
-              <span class="choice-art choice-house" style="--b:77.1%" aria-hidden="true"><img class="house-base" src="assets/karte-eigentuemer-ruhe-360.webp" srcset="assets/karte-eigentuemer-ruhe-360.webp 360w, assets/karte-eigentuemer-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="498" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-eigentuemer-licht-360.webp" srcset="assets/karte-eigentuemer-licht-360.webp 360w, assets/karte-eigentuemer-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="498" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Eigentümer</strong><small>Sie besitzen eine oder mehrere Wohnungen im Haus.</small></span>
+              <input type="radio" name="rolle" value="eigentuemer" aria-labelledby="c-rolle-eigentuemer" aria-describedby="c-rolle-eigentuemer-text">
+              <span class="choice-art choice-house" style="--b:77.1%" aria-hidden="true"><img class="house-base" src="assets/karte-eigentuemer-ruhe-360.webp" srcset="assets/karte-eigentuemer-ruhe-360.webp 360w, assets/karte-eigentuemer-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="498" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-eigentuemer-licht-360.webp" srcset="assets/karte-eigentuemer-licht-360.webp 360w, assets/karte-eigentuemer-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="498" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-rolle-eigentuemer"><strong>Eigentümer</strong></span><small id="c-rolle-eigentuemer-text">Sie besitzen eine oder mehrere Wohnungen im Haus.</small></span>
             </label>
             <label class="choice">
-              <input type="radio" name="rolle" value="beirat">
-              <span class="choice-art choice-house" style="--b:72.7%" aria-hidden="true"><img class="house-base" src="assets/karte-beirat-ruhe-360.webp" srcset="assets/karte-beirat-ruhe-360.webp 360w, assets/karte-beirat-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="528" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-beirat-licht-360.webp" srcset="assets/karte-beirat-licht-360.webp 360w, assets/karte-beirat-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="528" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Verwaltungsbeirat</strong><small>Sie sprechen für den Beirat oder die Gemeinschaft.</small></span>
+              <input type="radio" name="rolle" value="beirat" aria-labelledby="c-rolle-beirat" aria-describedby="c-rolle-beirat-text">
+              <span class="choice-art choice-house" style="--b:72.7%" aria-hidden="true"><img class="house-base" src="assets/karte-beirat-ruhe-360.webp" srcset="assets/karte-beirat-ruhe-360.webp 360w, assets/karte-beirat-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="528" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-beirat-licht-360.webp" srcset="assets/karte-beirat-licht-360.webp 360w, assets/karte-beirat-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="528" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-rolle-beirat"><strong>Verwaltungsbeirat</strong></span><small id="c-rolle-beirat-text">Sie sprechen für den Beirat oder die Gemeinschaft.</small></span>
             </label>
             <label class="choice">
-              <input type="radio" name="rolle" value="vertreter">
-              <span class="choice-art choice-house" style="--b:60.4%" aria-hidden="true"><img class="house-base" src="assets/karte-vertreter-ruhe-360.webp" srcset="assets/karte-vertreter-ruhe-360.webp 360w, assets/karte-vertreter-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="636" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-vertreter-licht-360.webp" srcset="assets/karte-vertreter-licht-360.webp 360w, assets/karte-vertreter-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="636" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Vertreter der Eigentümer</strong><small>Bevollmächtigter, Makler, Notar oder Rechtsanwalt.</small></span>
+              <input type="radio" name="rolle" value="vertreter" aria-labelledby="c-rolle-vertreter" aria-describedby="c-rolle-vertreter-text">
+              <span class="choice-art choice-house" style="--b:60.4%" aria-hidden="true"><img class="house-base" src="assets/karte-vertreter-ruhe-360.webp" srcset="assets/karte-vertreter-ruhe-360.webp 360w, assets/karte-vertreter-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="636" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-vertreter-licht-360.webp" srcset="assets/karte-vertreter-licht-360.webp 360w, assets/karte-vertreter-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="636" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-rolle-vertreter"><strong>Vertreter der Eigentümer</strong></span><small id="c-rolle-vertreter-text">Bevollmächtigter, Makler, Notar oder Rechtsanwalt.</small></span>
             </label>
             <label class="choice">
-              <input type="radio" name="rolle" value="andere">
-              <span class="choice-art choice-house" style="--b:83.7%" aria-hidden="true"><img class="house-base" src="assets/karte-andere-ruhe-360.webp" srcset="assets/karte-andere-ruhe-360.webp 360w, assets/karte-andere-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="459" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-andere-licht-360.webp" srcset="assets/karte-andere-licht-360.webp 360w, assets/karte-andere-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="459" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Andere Rolle</strong><small>Zum Beispiel Mieter oder Interessent. Wir ordnen das im Gespräch ein.</small></span>
+              <input type="radio" name="rolle" value="andere" aria-labelledby="c-rolle-andere" aria-describedby="c-rolle-andere-text">
+              <span class="choice-art choice-house" style="--b:83.7%" aria-hidden="true"><img class="house-base" src="assets/karte-andere-ruhe-360.webp" srcset="assets/karte-andere-ruhe-360.webp 360w, assets/karte-andere-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="459" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-andere-licht-360.webp" srcset="assets/karte-andere-licht-360.webp 360w, assets/karte-andere-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="459" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-rolle-andere"><strong>Andere Rolle</strong></span><small id="c-rolle-andere-text">Zum Beispiel Mieter oder Interessent. Wir ordnen das im Gespräch ein.</small></span>
             </label>
           </div>
         </fieldset>
-        <fieldset class="enquiry-step" data-step="situation" data-type="single" aria-labelledby="step-situation-title">
-          <legend class="enquiry-legend">Wie ist die Verwaltung heute geregelt?</legend>
+        <fieldset class="enquiry-step" data-step="situation" data-type="single" aria-labelledby="step-situation-title" aria-describedby="step-situation-help step-situation-error">
+          <legend class="enquiry-legend" aria-hidden="true">Wie ist die Verwaltung heute geregelt?</legend>
           <div class="enquiry-step-head">
             <span class="enquiry-step-number" aria-hidden="true">04</span>
             <h2 class="enquiry-question" id="step-situation-title" tabindex="-1">Wie ist die Verwaltung heute geregelt?</h2>
-            <p class="enquiry-help">Damit wissen wir, ob eine Übergabe ansteht und wie eilig es ist. Diese Anfrage geht nur an uns.</p>
-            <p class="enquiry-error" data-error role="alert" hidden></p>
+            <p class="enquiry-help" id="step-situation-help">Damit wissen wir, ob eine Übergabe ansteht und wie eilig es ist. Diese Anfrage geht nur an uns.</p>
+            <p class="enquiry-error" id="step-situation-error" data-error role="alert" hidden></p>
           </div>
           <div class="enquiry-options">
             <label class="choice">
-              <input type="radio" name="situation" value="wechsel" required>
-              <span class="choice-art choice-house" style="--b:90.0%" aria-hidden="true"><img class="house-base" src="assets/karte-wechsel-ruhe-360.webp" srcset="assets/karte-wechsel-ruhe-360.webp 360w, assets/karte-wechsel-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="306" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-wechsel-licht-360.webp" srcset="assets/karte-wechsel-licht-360.webp 360w, assets/karte-wechsel-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="306" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Verwaltung wechseln</strong><small>Es gibt eine Verwaltung, Sie möchten wechseln. Wir stimmen die Übernahme mit Ihnen und der bisherigen Verwaltung ab.</small></span>
+              <input type="radio" name="situation" value="wechsel" aria-labelledby="c-situation-wechsel" aria-describedby="c-situation-wechsel-text" required>
+              <span class="choice-art choice-house" style="--b:90.0%" aria-hidden="true"><img class="house-base" src="assets/karte-wechsel-ruhe-360.webp" srcset="assets/karte-wechsel-ruhe-360.webp 360w, assets/karte-wechsel-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="306" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-wechsel-licht-360.webp" srcset="assets/karte-wechsel-licht-360.webp 360w, assets/karte-wechsel-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="306" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-situation-wechsel"><strong>Verwaltung wechseln</strong></span><small id="c-situation-wechsel-text">Es gibt eine Verwaltung, Sie möchten wechseln. Wir stimmen die Übernahme mit Ihnen und der bisherigen Verwaltung ab.</small></span>
             </label>
             <label class="choice">
-              <input type="radio" name="situation" value="selbst" required>
-              <span class="choice-art choice-house" style="--b:90.0%" aria-hidden="true"><img class="house-base" src="assets/karte-selbst-ruhe-360.webp" srcset="assets/karte-selbst-ruhe-360.webp 360w, assets/karte-selbst-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="406" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-selbst-licht-360.webp" srcset="assets/karte-selbst-licht-360.webp 360w, assets/karte-selbst-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="406" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Bisher selbst verwaltet</strong><small>Eigentümer, Familie oder Beirat verwalten selbst und möchten die Aufgaben abgeben.</small></span>
+              <input type="radio" name="situation" value="selbst" aria-labelledby="c-situation-selbst" aria-describedby="c-situation-selbst-text" required>
+              <span class="choice-art choice-house" style="--b:90.0%" aria-hidden="true"><img class="house-base" src="assets/karte-selbst-ruhe-360.webp" srcset="assets/karte-selbst-ruhe-360.webp 360w, assets/karte-selbst-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="406" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-selbst-licht-360.webp" srcset="assets/karte-selbst-licht-360.webp 360w, assets/karte-selbst-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="406" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-situation-selbst"><strong>Bisher selbst verwaltet</strong></span><small id="c-situation-selbst-text">Eigentümer, Familie oder Beirat verwalten selbst und möchten die Aufgaben abgeben.</small></span>
             </label>
             <label class="choice">
-              <input type="radio" name="situation" value="neu" required>
-              <span class="choice-art choice-house" style="--b:90.0%" aria-hidden="true"><img class="house-base" src="assets/karte-neu-ruhe-360.webp" srcset="assets/karte-neu-ruhe-360.webp 360w, assets/karte-neu-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="408" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-neu-licht-360.webp" srcset="assets/karte-neu-licht-360.webp 360w, assets/karte-neu-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="408" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Neu gekauft oder geerbt</strong><small>Nach Kauf, Erbschaft oder Neubau gab es noch keine Verwaltung. Wir richten alles von Anfang an ein.</small></span>
+              <input type="radio" name="situation" value="neu" aria-labelledby="c-situation-neu" aria-describedby="c-situation-neu-text" required>
+              <span class="choice-art choice-house" style="--b:90.0%" aria-hidden="true"><img class="house-base" src="assets/karte-neu-ruhe-360.webp" srcset="assets/karte-neu-ruhe-360.webp 360w, assets/karte-neu-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="408" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-neu-licht-360.webp" srcset="assets/karte-neu-licht-360.webp 360w, assets/karte-neu-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="408" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-situation-neu"><strong>Neu gekauft oder geerbt</strong></span><small id="c-situation-neu-text">Nach Kauf, Erbschaft oder Neubau gab es noch keine Verwaltung. Wir richten alles von Anfang an ein.</small></span>
             </label>
             <label class="choice">
-              <input type="radio" name="situation" value="gekuendigt" required>
-              <span class="choice-art choice-house" style="--b:89.9%" aria-hidden="true"><img class="house-base" src="assets/karte-gekuendigt-ruhe-360.webp" srcset="assets/karte-gekuendigt-ruhe-360.webp 360w, assets/karte-gekuendigt-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="427" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-gekuendigt-licht-360.webp" srcset="assets/karte-gekuendigt-licht-360.webp 360w, assets/karte-gekuendigt-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="427" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Verwaltung endet bald</strong><small>Die Verwaltung wurde gekündigt oder läuft aus. Nennen Sie am Ende gern das Datum.</small></span>
+              <input type="radio" name="situation" value="gekuendigt" aria-labelledby="c-situation-gekuendigt" aria-describedby="c-situation-gekuendigt-text" required>
+              <span class="choice-art choice-house" style="--b:89.9%" aria-hidden="true"><img class="house-base" src="assets/karte-gekuendigt-ruhe-360.webp" srcset="assets/karte-gekuendigt-ruhe-360.webp 360w, assets/karte-gekuendigt-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="427" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-gekuendigt-licht-360.webp" srcset="assets/karte-gekuendigt-licht-360.webp 360w, assets/karte-gekuendigt-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="427" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-situation-gekuendigt"><strong>Verwaltung endet bald</strong></span><small id="c-situation-gekuendigt-text">Die Verwaltung wurde gekündigt oder läuft aus. Nennen Sie am Ende gern das Datum.</small></span>
             </label>
             <label class="choice">
-              <input type="radio" name="situation" value="sonstiges" required>
-              <span class="choice-art choice-house" style="--b:90.0%" aria-hidden="true"><img class="house-base" src="assets/karte-sonstiges-ruhe-360.webp" srcset="assets/karte-sonstiges-ruhe-360.webp 360w, assets/karte-sonstiges-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="423" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-sonstiges-licht-360.webp" srcset="assets/karte-sonstiges-licht-360.webp 360w, assets/karte-sonstiges-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="423" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Etwas anderes</strong><small>Zum Beispiel Sanierung, Baumaßnahme oder erst einmal informieren. Sie erklären es uns im Gespräch.</small></span>
+              <input type="radio" name="situation" value="sonstiges" aria-labelledby="c-situation-sonstiges" aria-describedby="c-situation-sonstiges-text" required>
+              <span class="choice-art choice-house" style="--b:90.0%" aria-hidden="true"><img class="house-base" src="assets/karte-sonstiges-ruhe-360.webp" srcset="assets/karte-sonstiges-ruhe-360.webp 360w, assets/karte-sonstiges-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="423" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-sonstiges-licht-360.webp" srcset="assets/karte-sonstiges-licht-360.webp 360w, assets/karte-sonstiges-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="423" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-situation-sonstiges"><strong>Etwas anderes</strong></span><small id="c-situation-sonstiges-text">Zum Beispiel Sanierung, Baumaßnahme oder erst einmal informieren. Sie erklären es uns im Gespräch.</small></span>
             </label>
           </div>
         </fieldset>
-        <fieldset class="enquiry-step" data-step="themen" data-type="multi" aria-labelledby="step-themen-title">
-          <legend class="enquiry-legend">Welche Themen stehen an?</legend>
+        <fieldset class="enquiry-step" data-step="themen" data-type="multi" aria-labelledby="step-themen-title" aria-describedby="step-themen-help step-themen-error">
+          <legend class="enquiry-legend" aria-hidden="true">Welche Themen stehen an?</legend>
           <div class="enquiry-step-head">
             <span class="enquiry-step-number" aria-hidden="true">05</span>
             <h2 class="enquiry-question" id="step-themen-title" tabindex="-1">Welche Themen stehen an?</h2>
-            <p class="enquiry-help">Mehrfachauswahl möglich. Sie können den Schritt auch überspringen.</p>
-            <p class="enquiry-error" data-error role="alert" hidden></p>
+            <p class="enquiry-help" id="step-themen-help">Mehrfachauswahl möglich. Sie können den Schritt auch überspringen.</p>
+            <p class="enquiry-error" id="step-themen-error" data-error role="alert" hidden></p>
           </div>
           <div class="enquiry-options">
             <label class="choice">
-              <input type="checkbox" name="themen" value="sanierung">
-              <span class="choice-art choice-house" style="--b:61.9%" aria-hidden="true"><img class="house-base" src="assets/bau-geruest-ruhe-360.webp" srcset="assets/bau-geruest-ruhe-360.webp 360w, assets/bau-geruest-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="620" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-geruest-licht-360.webp" srcset="assets/bau-geruest-licht-360.webp 360w, assets/bau-geruest-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="620" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Sanierung oder Bau</strong><small>Energetisch oder baulich, geplant oder im Rückstand. Wir begleiten von der Planung bis zur Abnahme.</small></span>
+              <input type="checkbox" name="themen" value="sanierung" aria-labelledby="c-themen-sanierung" aria-describedby="c-themen-sanierung-text">
+              <span class="choice-art choice-house" style="--b:61.9%" aria-hidden="true"><img class="house-base" src="assets/bau-geruest-ruhe-360.webp" srcset="assets/bau-geruest-ruhe-360.webp 360w, assets/bau-geruest-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="620" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-geruest-licht-360.webp" srcset="assets/bau-geruest-licht-360.webp 360w, assets/bau-geruest-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="620" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-themen-sanierung"><strong>Sanierung oder Bau</strong></span><small id="c-themen-sanierung-text">Energetisch oder baulich, geplant oder im Rückstand. Wir begleiten von der Planung bis zur Abnahme.</small></span>
             </label>
             <label class="choice">
-              <input type="checkbox" name="themen" value="abrechnung">
-              <span class="choice-art choice-house" style="--b:48.1%" aria-hidden="true"><img class="house-base" src="assets/karte-abrechnung-ruhe-360.webp" srcset="assets/karte-abrechnung-ruhe-360.webp 360w, assets/karte-abrechnung-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="798" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-abrechnung-licht-360.webp" srcset="assets/karte-abrechnung-licht-360.webp 360w, assets/karte-abrechnung-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="798" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Abrechnung aufholen</strong><small>Offene Abrechnungen, fehlende Belege, Unterlagen sortieren.</small></span>
+              <input type="checkbox" name="themen" value="abrechnung" aria-labelledby="c-themen-abrechnung" aria-describedby="c-themen-abrechnung-text">
+              <span class="choice-art choice-house" style="--b:48.1%" aria-hidden="true"><img class="house-base" src="assets/karte-abrechnung-ruhe-360.webp" srcset="assets/karte-abrechnung-ruhe-360.webp 360w, assets/karte-abrechnung-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="798" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-abrechnung-licht-360.webp" srcset="assets/karte-abrechnung-licht-360.webp 360w, assets/karte-abrechnung-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="798" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-themen-abrechnung"><strong>Abrechnung aufholen</strong></span><small id="c-themen-abrechnung-text">Offene Abrechnungen, fehlende Belege, Unterlagen sortieren.</small></span>
             </label>
             <label class="choice">
-              <input type="checkbox" name="themen" value="vermietung">
-              <span class="choice-art choice-house" style="--b:61.9%" aria-hidden="true"><img class="house-base" src="assets/bau-einzel-eineaus-360.webp" srcset="assets/bau-einzel-eineaus-360.webp 360w, assets/bau-einzel-eineaus-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="620" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-einzel-eine-360.webp" srcset="assets/bau-einzel-eine-360.webp 360w, assets/bau-einzel-eine-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="620" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Leerstand oder Neuvermietung</strong><small>Leere Einheiten, Mieterwechsel, Mietverträge.</small></span>
+              <input type="checkbox" name="themen" value="vermietung" aria-labelledby="c-themen-vermietung" aria-describedby="c-themen-vermietung-text">
+              <span class="choice-art choice-house" style="--b:61.9%" aria-hidden="true"><img class="house-base" src="assets/bau-einzel-eineaus-360.webp" srcset="assets/bau-einzel-eineaus-360.webp 360w, assets/bau-einzel-eineaus-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="620" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-einzel-eine-360.webp" srcset="assets/bau-einzel-eine-360.webp 360w, assets/bau-einzel-eine-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="620" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-themen-vermietung"><strong>Leerstand oder Neuvermietung</strong></span><small id="c-themen-vermietung-text">Leere Einheiten, Mieterwechsel, Mietverträge.</small></span>
             </label>
             <label class="choice">
-              <input type="checkbox" name="themen" value="reporting">
-              <span class="choice-art choice-house" style="--b:41.3%" aria-hidden="true"><img class="house-base" src="assets/karte-reporting-ruhe-360.webp" srcset="assets/karte-reporting-ruhe-360.webp 360w, assets/karte-reporting-ruhe-720.webp 634w" sizes="(max-width: 600px) 110px, 280px" width="634" height="818" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-reporting-licht-360.webp" srcset="assets/karte-reporting-licht-360.webp 360w, assets/karte-reporting-licht-720.webp 634w" sizes="(max-width: 600px) 110px, 280px" width="634" height="818" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Regelmäßiges Reporting</strong><small>Zahlen und Berichte für Eigentümer oder Investoren.</small></span>
+              <input type="checkbox" name="themen" value="reporting" aria-labelledby="c-themen-reporting" aria-describedby="c-themen-reporting-text">
+              <span class="choice-art choice-house" style="--b:41.3%" aria-hidden="true"><img class="house-base" src="assets/karte-reporting-ruhe-360.webp" srcset="assets/karte-reporting-ruhe-360.webp 360w, assets/karte-reporting-ruhe-720.webp 634w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="634" height="818" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-reporting-licht-360.webp" srcset="assets/karte-reporting-licht-360.webp 360w, assets/karte-reporting-licht-720.webp 634w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="634" height="818" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-themen-reporting"><strong>Regelmäßiges Reporting</strong></span><small id="c-themen-reporting-text">Zahlen und Berichte für Eigentümer oder Investoren.</small></span>
             </label>
             <label class="choice">
-              <input type="checkbox" name="themen" value="keine">
-              <span class="choice-art choice-house" style="--b:62.0%" aria-hidden="true"><img class="house-base" src="assets/bau-einzel-ruhe-360.webp" srcset="assets/bau-einzel-ruhe-360.webp 360w, assets/bau-einzel-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="620" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-einzel-licht-360.webp" srcset="assets/bau-einzel-licht-360.webp 360w, assets/bau-einzel-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="620" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Nichts Besonderes</strong><small>Laufende Verwaltung, sonst nichts Dringendes.</small></span>
+              <input type="checkbox" name="themen" value="keine" aria-labelledby="c-themen-keine" aria-describedby="c-themen-keine-text">
+              <span class="choice-art choice-house" style="--b:62.0%" aria-hidden="true"><img class="house-base" src="assets/bau-einzel-ruhe-360.webp" srcset="assets/bau-einzel-ruhe-360.webp 360w, assets/bau-einzel-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="620" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/bau-einzel-licht-360.webp" srcset="assets/bau-einzel-licht-360.webp 360w, assets/bau-einzel-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="620" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-themen-keine"><strong>Nichts Besonderes</strong></span><small id="c-themen-keine-text">Laufende Verwaltung, sonst nichts Dringendes.</small></span>
             </label>
           </div>
         </fieldset>
-        <fieldset class="enquiry-step" data-step="lage" data-type="single" aria-labelledby="step-lage-title">
-          <legend class="enquiry-legend">Wo steht das Objekt?</legend>
+        <fieldset class="enquiry-step" data-step="lage" data-type="single" aria-labelledby="step-lage-title" aria-describedby="step-lage-help step-lage-error">
+          <legend class="enquiry-legend" aria-hidden="true">Wo steht das Objekt?</legend>
           <div class="enquiry-step-head">
             <span class="enquiry-step-number" aria-hidden="true">06</span>
             <h2 class="enquiry-question" id="step-lage-title" tabindex="-1">Wo steht das Objekt?</h2>
-            <p class="enquiry-help">PANI betreut Häuser in ganz Berlin. Die Lage hilft uns, Termine vor Ort zu planen. Die Adresse können Sie im nächsten Schritt nennen, müssen es aber nicht.</p>
-            <p class="enquiry-error" data-error role="alert" hidden></p>
+            <p class="enquiry-help" id="step-lage-help">PANI betreut Häuser in ganz Berlin. Die Lage hilft uns, Termine vor Ort zu planen. Die Adresse können Sie im nächsten Schritt nennen, müssen es aber nicht.</p>
+            <p class="enquiry-error" id="step-lage-error" data-error role="alert" hidden></p>
           </div>
           <div class="enquiry-options">
             <label class="choice">
-              <input type="radio" name="lage" value="berlin-ring" required>
-              <span class="choice-art choice-house" style="--b:89.3%" aria-hidden="true"><img class="house-base" src="assets/karte-berlin-ring-ruhe-360.webp" srcset="assets/karte-berlin-ring-ruhe-360.webp 360w, assets/karte-berlin-ring-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="430" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-berlin-ring-licht-360.webp" srcset="assets/karte-berlin-ring-licht-360.webp 360w, assets/karte-berlin-ring-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="430" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Innerhalb des S-Bahn-Rings</strong><small>Zum Beispiel Charlottenburg, Mitte, Prenzlauer Berg, Kreuzberg, Schöneberg.</small></span>
+              <input type="radio" name="lage" value="berlin-ring" aria-labelledby="c-lage-berlin-ring" aria-describedby="c-lage-berlin-ring-text" required>
+              <span class="choice-art choice-house" style="--b:89.3%" aria-hidden="true"><img class="house-base" src="assets/karte-berlin-ring-ruhe-360.webp" srcset="assets/karte-berlin-ring-ruhe-360.webp 360w, assets/karte-berlin-ring-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="430" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-berlin-ring-licht-360.webp" srcset="assets/karte-berlin-ring-licht-360.webp 360w, assets/karte-berlin-ring-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="430" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-lage-berlin-ring"><strong>Innerhalb des S-Bahn-Rings</strong></span><small id="c-lage-berlin-ring-text">Zum Beispiel Charlottenburg, Mitte, Prenzlauer Berg, Kreuzberg, Schöneberg.</small></span>
             </label>
             <label class="choice">
-              <input type="radio" name="lage" value="berlin-aussen" required>
-              <span class="choice-art choice-house" style="--b:89.5%" aria-hidden="true"><img class="house-base" src="assets/karte-berlin-aussen-ruhe-360.webp" srcset="assets/karte-berlin-aussen-ruhe-360.webp 360w, assets/karte-berlin-aussen-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="429" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-berlin-aussen-licht-360.webp" srcset="assets/karte-berlin-aussen-licht-360.webp 360w, assets/karte-berlin-aussen-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="429" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Berlin, außerhalb des Rings</strong><small>Zum Beispiel Steglitz, Spandau, Pankow, Reinickendorf, Köpenick.</small></span>
+              <input type="radio" name="lage" value="berlin-aussen" aria-labelledby="c-lage-berlin-aussen" aria-describedby="c-lage-berlin-aussen-text" required>
+              <span class="choice-art choice-house" style="--b:89.5%" aria-hidden="true"><img class="house-base" src="assets/karte-berlin-aussen-ruhe-360.webp" srcset="assets/karte-berlin-aussen-ruhe-360.webp 360w, assets/karte-berlin-aussen-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="429" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-berlin-aussen-licht-360.webp" srcset="assets/karte-berlin-aussen-licht-360.webp 360w, assets/karte-berlin-aussen-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="429" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-lage-berlin-aussen"><strong>Berlin, außerhalb des Rings</strong></span><small id="c-lage-berlin-aussen-text">Zum Beispiel Steglitz, Spandau, Pankow, Reinickendorf, Köpenick.</small></span>
             </label>
             <label class="choice">
-              <input type="radio" name="lage" value="mehrere" required>
-              <span class="choice-art choice-house" style="--b:82.6%" aria-hidden="true"><img class="house-base" src="assets/karte-mehrere-ruhe-360.webp" srcset="assets/karte-mehrere-ruhe-360.webp 360w, assets/karte-mehrere-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="465" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-mehrere-licht-360.webp" srcset="assets/karte-mehrere-licht-360.webp 360w, assets/karte-mehrere-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="465" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Mehrere Standorte</strong><small>Häuser in verschiedenen Teilen Berlins.</small></span>
+              <input type="radio" name="lage" value="mehrere" aria-labelledby="c-lage-mehrere" aria-describedby="c-lage-mehrere-text" required>
+              <span class="choice-art choice-house" style="--b:82.6%" aria-hidden="true"><img class="house-base" src="assets/karte-mehrere-ruhe-360.webp" srcset="assets/karte-mehrere-ruhe-360.webp 360w, assets/karte-mehrere-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="465" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-mehrere-licht-360.webp" srcset="assets/karte-mehrere-licht-360.webp 360w, assets/karte-mehrere-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="465" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-lage-mehrere"><strong>Mehrere Standorte</strong></span><small id="c-lage-mehrere-text">Häuser in verschiedenen Teilen Berlins.</small></span>
             </label>
             <label class="choice">
-              <input type="radio" name="lage" value="ausserhalb" required>
-              <span class="choice-art choice-house" style="--b:82.1%" aria-hidden="true"><img class="house-base" src="assets/karte-ausserhalb-ruhe-360.webp" srcset="assets/karte-ausserhalb-ruhe-360.webp 360w, assets/karte-ausserhalb-ruhe-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="468" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-ausserhalb-licht-360.webp" srcset="assets/karte-ausserhalb-licht-360.webp 360w, assets/karte-ausserhalb-licht-720.webp 720w" sizes="(max-width: 600px) 110px, 280px" width="720" height="468" alt="" loading="lazy" decoding="async" /></span>
-              <span class="choice-text"><strong>Außerhalb Berlins</strong><small>Wir betreuen Häuser in Berlin. Schreiben Sie uns trotzdem kurz, wir sagen offen, ob es passt.</small></span>
+              <input type="radio" name="lage" value="ausserhalb" aria-labelledby="c-lage-ausserhalb" aria-describedby="c-lage-ausserhalb-text" required>
+              <span class="choice-art choice-house" style="--b:82.1%" aria-hidden="true"><img class="house-base" src="assets/karte-ausserhalb-ruhe-360.webp" srcset="assets/karte-ausserhalb-ruhe-360.webp 360w, assets/karte-ausserhalb-ruhe-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="468" alt="" loading="lazy" decoding="async" /><img class="house-lit" src="assets/karte-ausserhalb-licht-360.webp" srcset="assets/karte-ausserhalb-licht-360.webp 360w, assets/karte-ausserhalb-licht-720.webp 720w" sizes="(max-width: 600px) 96px, (max-width: 700px) 112px, 184px" width="720" height="468" alt="" loading="lazy" decoding="async" /></span>
+              <span class="choice-text"><span class="choice-name" id="c-lage-ausserhalb"><strong>Außerhalb Berlins</strong></span><small id="c-lage-ausserhalb-text">Wir betreuen Häuser in Berlin. Schreiben Sie uns trotzdem kurz, wir sagen offen, ob es passt.</small></span>
             </label>
           </div>
         </fieldset>
-        <fieldset class="enquiry-step enquiry-contact" data-step="kontakt" data-type="contact" aria-labelledby="step-kontakt-title">
-          <legend class="enquiry-legend">Wie erreichen wir Sie?</legend>
+        <fieldset class="enquiry-step enquiry-contact" data-step="kontakt" data-type="contact" aria-labelledby="step-kontakt-title" aria-describedby="step-kontakt-help">
+          <legend class="enquiry-legend" aria-hidden="true">Wie erreichen wir Sie?</legend>
           <div class="enquiry-step-head">
             <span class="enquiry-step-number" aria-hidden="true">07</span>
             <h2 class="enquiry-question" id="step-kontakt-title" tabindex="-1">Wie erreichen wir Sie?</h2>
-            <p class="enquiry-help"><span hidden data-js-only>Über dem Formular sehen Sie Ihre Auswahl als Zusammenfassung. Jeden Punkt können Sie dort über „Ändern“ anpassen. </span>Mit „E-Mail vorbereiten“ entsteht aus Ihren Angaben ein Entwurf. Wir versuchen, ihn in Ihrem E-Mail-Programm zu öffnen. Sie können den Text auch kopieren.</p>
+            <p class="enquiry-help" id="step-kontakt-help"><span hidden data-js-only>Über dem Formular sehen Sie Ihre Auswahl als Zusammenfassung. Jeden Punkt können Sie dort über „Ändern“ anpassen. </span>Mit „E-Mail vorbereiten“ entsteht aus Ihren Angaben ein Entwurf. Wir versuchen, ihn in Ihrem E-Mail-Programm zu öffnen. Sie können den Text auch kopieren.</p>
           </div>
           <div class="enquiry-summary" data-summary hidden>
             <h3>Ihre Angaben</h3>
