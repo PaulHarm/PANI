@@ -742,16 +742,6 @@ body:not(.home-page) .brand-sub {
   background: var(--paper);
 }
 
-/* Muster-Update der Reporting-Seite: Haarlinie statt Schatten. */
-body:not(.home-page) .report {
-  box-shadow: none;
-}
-
-.report .sample,
-.report .status {
-  font-size: var(--text-label);
-}
-
 .tenant-main {
   padding-block: var(--section-space);
 }
@@ -1031,5 +1021,365 @@ body:not(.home-page) .field select option {
 
   .carousel-button:hover .icon {
     translate: none;
+  }
+}
+
+/* Bereich: reporting (Runde 2) */
+/* Reporting-Seite unterhalb des Titelbereichs: zwei Musterbelege, das
+   Eigentümer-Update und der Kennzahlen-Report. Beide sind ein Blatt mit
+   Haarlinie, ohne Schatten, mit einem gerahmten Muster-Vermerk. Zahlen stehen
+   in Plex mit gleichbreiten Ziffern, weil die lokale Fraunces-Teilmenge keine
+   hat. Die Spalten folgen dem Titelbereich (7 zu 5), damit Blatt und
+   Einleitung an derselben Linie beginnen. */
+.reporting-update-grid,
+.reporting-figures-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: var(--page-gap);
+}
+
+.reporting-copy > p {
+  max-width: 30em;
+  margin-top: 24px;
+}
+
+.reporting-points {
+  max-width: 30em;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.reporting-points li {
+  padding-block: 13px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+
+/* Muster-Update */
+.report-wrap {
+  margin: 0;
+  min-width: 0;
+}
+
+.report {
+  padding: clamp(20px, 2.4vw, 34px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.report-head {
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+}
+
+.report-head strong {
+  font: 500 var(--text-lead) / 1.2 var(--serif);
+  letter-spacing: 0.04em;
+  color: var(--green-dark);
+}
+
+/* Der Muster-Vermerk: gerahmt wie ein Stempel, damit niemand das Blatt für
+   echte Objektdaten hält. */
+.report .sample,
+.report-stamp {
+  padding: 2px 9px;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--green);
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  white-space: normal;
+}
+
+.report-title {
+  margin: 24px 0 4px;
+  font: 400 var(--heading-card) / 1.15 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+.report-subtitle,
+.report-list p,
+.report-foot,
+.report-caption {
+  font-size: var(--text-small);
+}
+
+.report-list {
+  margin-top: 22px;
+}
+
+.report-list li {
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 14px;
+  padding-block: 16px;
+  font-size: var(--text-small);
+}
+
+.report-list strong {
+  margin-bottom: 2px;
+  font-size: var(--text-lead);
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.report-list .icon {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+}
+
+.report .status {
+  grid-column: auto;
+  padding: 0;
+  font-size: var(--text-small);
+  line-height: 1.7;
+  color: var(--muted);
+  background: none;
+}
+
+.report .status-pending {
+  font-weight: 600;
+  color: var(--green-dark);
+}
+
+.report-foot {
+  align-items: flex-start;
+  margin: 0;
+  padding-top: 18px;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.report-foot .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--green);
+}
+
+.report-caption {
+  margin-top: 16px;
+  text-align: left;
+  color: var(--muted);
+}
+
+/* Kennzahlen: auf Papierton ein breites Blatt, Kopfzeile mit dem Hauptwert,
+   darunter links der Verlauf, rechts zwei Werte. */
+.reporting-figures {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+
+.reporting-figures-head {
+  align-items: start;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.reporting-figures-head h2 {
+  max-width: 12em;
+}
+
+.reporting-figures-copy p + p {
+  margin-top: 14px;
+}
+
+.reporting-figures-copy .text-link {
+  margin-top: 10px;
+}
+
+.report-sheet {
+  --sheet-pad: clamp(20px, 2.6vw, 36px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 24%, 320px);
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.report-sheet dl,
+.report-sheet dd {
+  margin: 0;
+}
+
+.report-sheet dt {
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+.report-kpi {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 18px;
+  padding: var(--sheet-pad);
+  border-bottom: 1px solid var(--line);
+}
+
+.report-kpi dt {
+  flex-basis: 100%;
+  margin-bottom: 6px;
+}
+
+.report-value,
+.report-facts dd {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--green-dark);
+  white-space: nowrap;
+}
+
+.report-value {
+  font-size: var(--heading-section);
+  line-height: 1.05;
+}
+
+.report-delta {
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+
+.report-stamp {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  justify-self: end;
+  align-self: start;
+  margin: var(--sheet-pad) var(--sheet-pad) 0 0;
+}
+
+/* Das Diagramm dehnt sich auf die Breite des Blatts und behält eine eigene
+   Höhe (preserveAspectRatio="none"). Linien und Endpunkt behalten dabei ihre
+   Strichstärke; der Endpunkt ist ein Strich der Länge null mit runder Kappe,
+   so bleibt er rund. */
+.report-chart {
+  grid-column: 1;
+  grid-row: 2;
+  display: block;
+  width: 100%;
+  height: clamp(200px, 12rem + 8vw, 360px);
+  padding: var(--sheet-pad);
+  overflow: visible;
+}
+
+.report-grid line {
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.report-chart .draw-line {
+  fill: none;
+  stroke: var(--green-dark);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.report-chart .dl-dot {
+  fill: none;
+  stroke: var(--green-dark);
+  stroke-width: 9;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.report-facts {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  border-left: 1px solid var(--line);
+}
+
+.report-facts > div {
+  padding: var(--sheet-pad);
+}
+
+.report-facts > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.report-facts dd {
+  margin-top: 6px;
+  font-size: var(--heading-card);
+  line-height: 1.1;
+}
+
+@media (max-width: 800px) {
+  .reporting-update-grid,
+  .reporting-figures-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reporting-update-grid {
+    row-gap: 40px;
+  }
+
+  .report-wrap {
+    justify-self: start;
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .reporting-figures-copy {
+    margin-top: 20px;
+  }
+
+  .report-sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-stamp {
+    justify-self: start;
+    margin: var(--sheet-pad) var(--sheet-pad) 0;
+  }
+
+  .report-kpi {
+    grid-row: 2;
+  }
+
+  .report-chart {
+    grid-row: 3;
+  }
+
+  .report-facts {
+    grid-column: 1;
+    grid-row: 4;
+    grid-template-rows: none;
+    grid-template-columns: 1fr 1fr;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .report-facts > div + div {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+/* Der Stand rückt unter den Text, wenn das Blatt schmal wird: auf dem Handy
+   und in der zweispaltigen Ansicht bis 1100 px, wo das Blatt nur fünf
+   Zwölftel breit ist. */
+@media (max-width: 560px), (min-width: 801px) and (max-width: 1100px) {
+  .report-list li {
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 4px 12px;
+  }
+
+  .report .status {
+    grid-column: 2;
+    justify-self: start;
   }
 }
