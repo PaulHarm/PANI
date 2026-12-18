@@ -752,8 +752,11 @@ body:not(.home-page) .report {
   font-size: var(--text-label);
 }
 
+/* Mieterservice unterhalb des Titelbereichs: zuerst der Weg für dringende
+   Fälle als eigene Zeile, darunter wie im Kontaktbereich der Startseite links
+   die direkten Wege, rechts das Formular. Spalten 5 zu 7 wie dort. */
 .tenant-main {
-  padding-block: var(--section-space);
+  padding-block: 0 var(--section-space);
 }
 
 .tenant-main .contact-copy,
@@ -802,28 +805,234 @@ body:not(.home-page) .field select option {
   color: var(--ink);
 }
 
-.tenant-main .form-heading {
-  font-size: var(--heading-card);
-  color: var(--green-dark);
-}
-
-/* Hinweis für dringende Fälle: wie die Statuszeile der Formulare, mit grüner
-   Linie links statt Kasten in der Akzentfarbe. */
+/* Hinweis für dringende Fälle: kein Kasten, sondern eine Zeile zwischen
+   Haarlinien direkt unter dem Titel, damit er mobil vor allem anderen steht.
+   Titel links, Text und Nummer rechts, in den Spalten des Titelbereichs
+   darüber. Deutlich macht ihn die Nummer selbst: groß gesetzt, mit
+   Telefonzeichen auf grünem Grund, als ganze Fläche tippbar. */
 .tenant-emergency {
-  margin-top: 28px;
-  padding: 18px 20px;
-  background: var(--wash);
-  border-left: 3px solid var(--green);
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: var(--page-gap);
+  align-items: start;
+  padding-block: clamp(32px, 3.4vw, 48px);
+  border-bottom: 1px solid var(--line);
 }
 
-.tenant-emergency strong,
-.tenant-emergency a {
+.tenant-main .tenant-emergency h2 {
+  grid-row: 1 / span 2;
+  font-size: var(--heading-card);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   color: var(--green-dark);
 }
 
 .tenant-emergency p {
-  margin-top: 4px;
+  grid-column: 2;
+  max-width: 40em;
+  line-height: 1.6;
+}
+
+.tenant-emergency-call {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 22px;
   font-size: var(--text-small);
+  color: var(--muted);
+}
+
+.tenant-emergency-call a {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  font-family: Fraunces, Georgia, serif;
+  font-size: var(--heading-card);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--green-dark);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.tenant-emergency-call .icon {
+  width: 48px;
+  height: 48px;
+  padding: 14px;
+  border-radius: 50%;
+  background: var(--green-dark);
+  color: #fff;
+}
+
+.tenant-emergency-call a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.tenant-emergency-call a:hover .icon {
+  background: var(--accent);
+}
+
+@media (min-width: 801px) {
+  .tenant-main .contact-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--page-gap);
+  }
+}
+
+.tenant-main .contact-grid {
+  padding-top: var(--section-space);
+}
+
+/* Linke Spalte: die E-Mail-Adresse und die beiden Hinweise als Zeilen
+   zwischen Haarlinien, wie die Kontaktzeilen der Startseite. */
+.tenant-main .contact-details {
+  margin-top: clamp(28px, 3.4vw, 48px);
+  border-top: 1px solid var(--line);
+}
+
+.tenant-main .contact-details a {
+  display: flex;
+  gap: 18px;
+  min-height: 72px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--green-dark);
+  font-size: var(--text-lead);
+  overflow-wrap: anywhere;
+}
+
+.tenant-main .contact-details a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.tenant-main .contact-details .icon {
+  color: var(--green);
+}
+
+.tenant-main .tenant-guidance {
+  gap: 0;
+  margin-top: 0;
+}
+
+.tenant-guidance > div {
+  padding-block: 22px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tenant-main .tenant-guidance h3 {
+  margin-bottom: 8px;
+  font-size: var(--heading-card);
+  color: var(--green-dark);
+}
+
+.tenant-guidance p {
+  max-width: 36em;
+  line-height: 1.6;
+}
+
+/* Rechte Spalte: das Formular in den Maßen der Startseite. */
+.tenant-main .form-heading {
+  margin-bottom: 12px;
+  font-size: var(--heading-card);
+  line-height: 1.15;
+  color: var(--green-dark);
+}
+
+.tenant-main .form-explanation {
+  max-width: 44em;
+  margin-bottom: 28px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.tenant-main .form-bottom {
+  margin-top: 24px;
+}
+
+.tenant-main .privacy-note {
+  max-width: 40em;
+  line-height: 1.6;
+}
+
+/* Fehler erst nach einer Eingabe oder dem Absenden zeigen (:user-invalid),
+   nicht schon beim Laden: Rahmen und Beschriftung in der Akzentfarbe, unten
+   eine kräftigere Linie. Die Meldung selbst kommt vom Browser. */
+.tenant-main .field:has(:user-invalid) {
+  color: var(--accent);
+}
+
+.tenant-main .field :is(input, select, textarea):user-invalid {
+  border-color: var(--accent);
+  border-bottom-width: 2px;
+}
+
+/* Statuszeile und Entwurf: auf Weiß eine Haarlinie statt der getönten
+   Fläche; der Entwurfstext in der Schrift der Felder. */
+.tenant-main .form-status:not(:empty) {
+  margin-top: 28px;
+  padding: 20px 0 0;
+  background: none;
+  border-left: 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.6;
+}
+
+.tenant-main .draft-panel {
+  margin-top: 16px;
+}
+
+.tenant-main .draft-text {
+  min-height: 220px;
+  padding: 12px 14px;
+  font-size: var(--text-lead);
+}
+
+.tenant-main noscript p {
+  font-size: var(--text-lead);
+  line-height: 1.6;
+}
+
+.tenant-main noscript a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 800px) {
+  .tenant-emergency {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tenant-main .tenant-emergency h2 {
+    grid-row: auto;
+    margin-bottom: 14px;
+  }
+
+  .tenant-emergency p {
+    grid-column: 1;
+  }
+
+  .tenant-main .contact-grid {
+    row-gap: clamp(40px, 8vw, 56px);
+  }
+}
+
+/* Unter etwa 22 px Fraunces in 400 statt 300. */
+@media (max-width: 700px) {
+  .tenant-main .tenant-emergency h2,
+  .tenant-main .tenant-guidance h3,
+  .tenant-main .form-heading {
+    font-weight: 400;
+  }
 }
 
 .legal-copy .legal-warning {
