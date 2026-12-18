@@ -981,10 +981,18 @@ body {
 }
 @keyframes report-draw {
   from {
-    stroke-dashoffset: 1;
+    transform: scaleX(0);
   }
   to {
-    stroke-dashoffset: 0;
+    transform: scaleX(1);
+  }
+}
+@keyframes report-dot {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 @keyframes phone-notice {
@@ -1000,12 +1008,20 @@ body {
   animation: energy-enter 0.55s backwards;
   animation-delay: var(--delay);
 }
-.report-graphic.is-visible .draw-line {
-  stroke-dasharray: 1;
-  animation: report-draw 1.8s ease both;
+/* Reporting: die Linie des Musterreports zeichnet sich einmal von links nach
+   rechts, wenn das Blatt ins Bild kommt (die Maske .dl-reveal wächst auf
+   volle Breite); danach erscheint der Endpunkt. Ohne JavaScript und bei
+   reduzierter Bewegung steht die fertige Linie da. Eine Maske statt
+   stroke-dasharray, weil die Linie mit vector-effect gezeichnet wird. */
+.report-sheet .dl-reveal {
+  transform-box: fill-box;
+  transform-origin: 0 0;
 }
-.report-graphic.is-visible .dl2 {
-  animation-delay: 0.4s;
+.report-sheet.is-visible .dl-reveal {
+  animation: report-draw 1.6s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+.report-sheet.is-visible .dl-dot {
+  animation: report-dot 0.35s ease 1.5s both;
 }
 .phone-figure.is-visible .notif-dot {
   animation: phone-notice 1.5s ease 2;
