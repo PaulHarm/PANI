@@ -34,6 +34,20 @@
   --width: 1160px;
   --gutter: 48px;
   --header-height: 86px;
+  /* Raster aller Seiten: links 5, rechts 7 von 12 Teilen, dazwischen eine
+     Spaltenlücke. Die linke Spalte ist eine Länge statt 5fr, damit auch
+     Raster mit mehr Spalten oder eigenem Rand (Foto-Kopf) dieselbe Achse
+     treffen. 100 % bezieht sich auf das Raster, in dem der Wert steht; die
+     Spaltenlücke dieses Rasters muss var(--grid-gap) sein, sonst verfehlt
+     die zweite Spalte die Achse. */
+  --grid-share: calc(5 / 12);
+  --grid-gap: clamp(32px, 4.5vw, 64px);
+  --grid-start: calc((100% - var(--grid-gap)) * var(--grid-share));
+  --grid-cols: minmax(0, var(--grid-start)) minmax(0, 1fr);
+  /* für Titelbereiche: wird ein Titelwort breiter als die Spalte, wächst sie
+     mit, statt dass das Wort in die Nachbarspalte läuft (wirkungslos, wo
+     der Titel overflow-wrap: anywhere trägt) */
+  --grid-cols-title: minmax(min-content, var(--grid-start)) minmax(0, 1fr);
 }
 * {
   box-sizing: border-box;

@@ -17,7 +17,7 @@ body:not(.home-page) {
   --text-lead: 1.0625rem;
   --text-secondary: 1.0625rem;
   --section-space: clamp(3rem, 2.1rem + 3.9vw, 5rem);
-  --page-gap: clamp(32px, 4.5vw, 64px);
+  --page-gap: var(--grid-gap);
   --intro-top: clamp(8px, 1.2vw, 16px);
   --intro-gap: clamp(24px, 4vw, 56px);
   --intro-bottom: clamp(44px, 5.5vw, 80px);
@@ -74,8 +74,8 @@ body:not(.home-page) .section {
 .page-intro > .wrap,
 .tenant-hero > .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  column-gap: var(--page-gap);
+  grid-template-columns: var(--grid-cols-title);
+  column-gap: var(--grid-gap);
   align-items: baseline;
 }
 .page-intro .breadcrumbs {
@@ -162,7 +162,7 @@ body:not(.home-page) .section {
 }
 .catalog-heading {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: var(--grid-cols);
   gap: 18px var(--page-gap);
   align-items: end;
   margin-bottom: clamp(28px, 3vw, 44px);
@@ -266,7 +266,7 @@ body:not(.home-page) .section {
 .catalog-types .catalog-item {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: var(--grid-cols);
   grid-template-rows: 1fr auto auto 1fr;
   column-gap: var(--page-gap);
   padding-block: clamp(18px, 2.2vw, 30px);
@@ -536,7 +536,7 @@ body:not(.home-page) .section {
 /* Wer das Objekt betreut: Überschrift links, Text und Verweis rechts. */
 .founders {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: var(--grid-cols);
   column-gap: var(--page-gap);
   align-items: start;
 }
@@ -562,8 +562,8 @@ body:not(.home-page) .section {
 }
 .detail-cta .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  column-gap: var(--page-gap);
+  grid-template-columns: var(--grid-cols-title);
+  column-gap: var(--grid-gap);
   align-items: baseline;
 }
 .detail-cta .wrap > div {
@@ -774,8 +774,8 @@ body {
 }
 .renovation-grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 54px;
+  grid-template-columns: var(--grid-cols);
+  gap: var(--grid-gap);
   align-items: start;
 }
 .renovation-copy h2 {
@@ -942,9 +942,9 @@ body {
 }
 .experience-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: var(--grid-cols-title);
   align-items: center;
-  gap: 64px;
+  gap: var(--grid-gap);
 }
 .experience-figure {
   margin: 0;
@@ -1075,7 +1075,7 @@ body {
     max-width: 750px;
   }
   .experience-grid {
-    gap: 36px;
+    gap: 36px var(--grid-gap);
   }
 }
 @media (max-width: 800px) {
@@ -1235,7 +1235,7 @@ body {
    zwischen Haarlinien. Name und Aufgabe stehen links, der Text rechts. */
 .about-team-grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: var(--grid-cols);
   grid-template-areas:
     "head people"
     "copy people";
@@ -1320,7 +1320,7 @@ body {
 }
 .about-faq {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: var(--grid-cols);
   gap: var(--page-gap);
 }
 .about-faq details {
@@ -1379,7 +1379,7 @@ body {
   }
   /* Über die ganze Breite dieselbe Teilung wie die Kennzahlen darunter. */
   .team-member {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: var(--grid-cols);
     column-gap: var(--page-gap);
   }
 }
@@ -1426,7 +1426,7 @@ body {
 }
 .visit-grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: var(--grid-cols);
   column-gap: var(--page-gap);
   row-gap: 56px;
   align-items: start;
@@ -1759,7 +1759,7 @@ body {
 @media (min-width: 801px) and (max-width: 1279px) {
   .switch-route-grid {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: var(--grid-cols);
     column-gap: var(--page-gap);
     align-items: start;
   }
@@ -1828,7 +1828,7 @@ body {
    stehen deshalb in Fraunces, größer als der Text. */
 .switch-contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: var(--grid-cols);
   gap: var(--page-gap);
   align-items: start;
 }
@@ -1968,7 +1968,7 @@ body {
 }
 .about-switch-grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: var(--grid-cols);
   gap: var(--page-gap);
   align-items: start;
 }
@@ -2050,7 +2050,7 @@ body {
 /* Die zweite Spalte beginnt dort, wo in den übrigen Abschnitten der Text
    neben der Überschrift steht (5 zu 7). */
 .about-page .about-facts-list {
-  grid-template-columns: minmax(0, 5fr) minmax(0, 3.5fr) minmax(0, 3.5fr);
+  grid-template-columns: minmax(0, var(--grid-start)) minmax(0, 1fr) minmax(0, 1fr);
   gap: 0 var(--page-gap);
 }
 .about-page .about-fact-links {
@@ -2079,7 +2079,7 @@ body {
     margin-top: 16px;
   }
   .about-page .about-fact {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: var(--grid-cols);
     column-gap: var(--page-gap);
   }
   /* Die Verweisliste schließt den letzten Eintrag selbst mit einer Haarlinie. */

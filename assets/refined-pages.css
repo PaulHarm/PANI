@@ -42,9 +42,15 @@ body:not(.home-page) .brand-sub {
   position: relative;
   isolation: isolate;
   display: grid;
+  /* Spalten wie überall (site.css, --grid-share): die Titelspalte schließt
+     die Spaltenlücke ein, den Abstand hält der Innenabstand des Titels; die
+     Einleitung beginnt auf der Achse der übrigen Abschnitte. Mindestens
+     6,3 Titelgrößen plus Innenabstand breit, damit Wörter wie
+     "Baubetreuung" knapp über 1100 px nicht mitten im Wort brechen. */
   grid-template-columns:
-    [full-start] var(--edge) [text-start] minmax(0, 1fr)
-    [side-start] minmax(300px, 440px) [text-end] var(--edge) [full-end];
+    [full-start] var(--edge) [text-start]
+    minmax(calc(var(--heading-page) * 6.3 + clamp(40px, 5vw, 80px)), calc((100% - 2 * var(--edge) - var(--grid-gap)) * var(--grid-share) + var(--grid-gap)))
+    [side-start] minmax(0, 1fr) [text-end] var(--edge) [full-end];
   grid-template-rows: auto 1fr auto auto var(--hero-foot);
   column-gap: 0;
   min-height: clamp(560px, 78svh, 880px);
