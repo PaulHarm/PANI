@@ -936,18 +936,6 @@ summary:focus-visible {
   height: auto;
   margin-top: 8px;
 }
-.tenant-hero {
-  background: var(--wash);
-  padding: 70px 0 48px;
-}
-.tenant-hero h1 {
-  font-size: var(--heading-page);
-  max-width: 850px;
-}
-.tenant-hero p {
-  max-width: 600px;
-  margin-top: 22px;
-}
 .tenant-main {
   padding-block: 55px;
 }
@@ -1286,15 +1274,6 @@ summary:focus-visible {
     height: 300px;
     object-fit: cover;
     object-position: 64% 100%;
-  }
-  .tenant-hero {
-    padding: 42px 0 32px;
-  }
-  .tenant-hero h1 {
-    font-size: 40px;
-  }
-  .tenant-hero p {
-    font-size: 15px;
   }
   .tenant-main {
     padding-top: 34px;

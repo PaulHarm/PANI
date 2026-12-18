@@ -2,7 +2,12 @@
    Startseite. Die Breite ist dieselbe, damit Kopfzeile und Footer beim
    Seitenwechsel nicht springen. Überschriften in Fraunces mit Gewicht 300 in
    drei Größen (Seite, Abschnitt, Zwischentitel), Text mit 17 px, Bedienung und
-   Beiwerk mit 14 px; ein Abstand zwischen Abschnitten, eine Spaltenlücke. */
+   Beiwerk mit 14 px; ein Abstand zwischen Abschnitten, eine Spaltenlücke.
+   Der Abschnittsabstand ist etwas knapper als die Kapitel der Startseite:
+   Unterseiten haben mehr Abschnitte, zwei Abstände übereinander ergeben am
+   Bildschirm noch 160 px Luft zwischen zwei Inhalten. Die drei Werte für den
+   Titelbereich halten den Titel auf allen Seiten auf derselben Höhe, mit und
+   ohne Brotkrumen. */
 body:not(.home-page) {
   --width: 1440px;
   --paper: #f7f8f5;
@@ -11,8 +16,11 @@ body:not(.home-page) {
   --heading-card: clamp(1.25rem, 1.05rem + 0.85vw, 1.75rem);
   --text-lead: 1.0625rem;
   --text-secondary: 1.0625rem;
-  --section-space: clamp(3.5rem, 2.4rem + 4.4vw, 6rem);
+  --section-space: clamp(3rem, 2.1rem + 3.9vw, 5rem);
   --page-gap: clamp(32px, 4.5vw, 64px);
+  --intro-top: clamp(8px, 1.2vw, 16px);
+  --intro-gap: clamp(24px, 4vw, 56px);
+  --intro-bottom: clamp(44px, 5.5vw, 80px);
 }
 body:not(.home-page) main {
   font-size: var(--text-lead);
@@ -37,33 +45,48 @@ body:not(.home-page) main {
   line-height: 1.15;
   letter-spacing: -0.01em;
 }
+/* Unter 620 px Fensterbreite ist der Zwischentitel kleiner als 22 px; dort
+   trägt Fraunces 300 nicht mehr, daher 400 ohne enge Laufweite. */
+@media (max-width: 619px) {
+  :where(body:not(.home-page) main) h3 {
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+}
 body:not(.home-page) .section {
   padding-block: var(--section-space);
 }
-/* Titelbereich der Seiten ohne Foto: Papierton wie der Footer, der Titel
-   links, Einleitung und Aktion rechts unten. */
+/* Titelbereich der Seiten ohne Foto, gebaut wie ein Kapitelanfang der
+   Startseite: Papierton wie der Footer, der Titel links, Einleitung und
+   Aktion rechts, die erste Zeile auf der Schriftlinie der ersten Titelzeile.
+   Die Brotkrumen stehen klein direkt unter der Kopfzeile; ohne sie bleibt
+   derselbe Raum frei, damit der Titel beim Seitenwechsel nicht springt. */
 .page-intro,
 .tenant-hero {
-  padding-block: clamp(36px, 5vw, 72px) clamp(36px, 4.4vw, 64px);
+  padding-block: calc(var(--intro-top) + 44px + var(--intro-gap))
+    var(--intro-bottom);
   background: var(--paper);
   border-bottom: 1px solid var(--line);
+}
+.page-intro:has(> .wrap > .breadcrumbs) {
+  padding-top: var(--intro-top);
 }
 .page-intro > .wrap,
 .tenant-hero > .wrap {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   column-gap: var(--page-gap);
-  align-items: end;
+  align-items: baseline;
 }
 .page-intro .breadcrumbs {
   grid-column: 1 / -1;
-  margin-bottom: clamp(20px, 3vw, 44px);
+  margin-bottom: var(--intro-gap);
 }
 .page-intro h1,
 .tenant-hero h1 {
   grid-column: 1;
   grid-row: span 2;
-  max-width: none;
+  max-width: 15em;
   font-size: var(--heading-page);
   color: var(--green-dark);
 }
@@ -76,15 +99,14 @@ body:not(.home-page) .section {
 .tenant-hero p {
   max-width: 30em;
   margin-top: 0;
-  padding-bottom: 0.35em;
   font-size: var(--text-lead);
   line-height: 1.55;
   text-wrap: pretty;
 }
 .page-intro .hero-actions {
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 22px;
+  gap: 12px 28px;
+  margin-top: 28px;
 }
 /* Die Rechtsseiten tragen im eingefrorenen Inhalt noch ein Etikett über dem
    Titel. Es bleibt im HTML und wird hier ausgeblendet. */
@@ -240,8 +262,7 @@ body:not(.home-page) .section {
   .page-intro p,
   .tenant-hero p {
     max-width: 600px;
-    margin-top: 20px;
-    padding-bottom: 0;
+    margin-top: 22px;
   }
 }
 @media (max-width: 800px) {
@@ -386,10 +407,13 @@ body:not(.home-page) .section {
   color: var(--muted);
   margin-bottom: 28px;
 }
+/* Tippfläche auch bei "Home" 44 px breit, ohne den Abstand zu ändern. */
 .breadcrumbs a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  margin-inline: -4px;
+  padding-inline: 4px;
   color: var(--green);
   text-decoration: underline;
   text-decoration-color: #b2beb5;
@@ -589,17 +613,30 @@ body:not(.home-page) .section {
   max-width: 800px;
 }
 .legal-copy p {
-  margin-block: 18px;
-  line-height: 1.8;
+  margin-block: 16px;
+  line-height: 1.65;
 }
-.legal-copy h2 {
-  font-size: var(--heading-card);
-  margin-bottom: 20px;
-}
+/* Rechtstexte: Abschnitt und Unterabschnitt in einer Größe, damit die
+   Ansicht mit Titel, Zwischentitel, Text und Hinweis auskommt. */
 .legal-copy h2,
 .legal-copy h3 {
+  font-size: var(--heading-card);
   overflow-wrap: anywhere;
   hyphens: auto;
+}
+.legal-copy h2 {
+  margin-top: 40px;
+  margin-bottom: 4px;
+}
+.legal-copy > h2:first-child,
+.legal-copy > .legal-warning + h2 {
+  margin-top: 28px;
+}
+@media (max-width: 619px) {
+  .legal-copy h2 {
+    font-weight: 400;
+    letter-spacing: 0;
+  }
 }
 .error-page {
   min-height: 100svh;
@@ -617,8 +654,7 @@ body:not(.home-page) .section {
   margin-top: 16px;
 }
 .legal-copy h3 {
-  font-size: 1.25rem;
-  margin-top: 30px;
+  margin-top: 40px;
 }
 .legal-copy a {
   text-decoration: underline;
@@ -946,10 +982,15 @@ body {
   max-width: 290px;
   justify-self: center;
 }
+/* Mieterportal: Der Titelbereich ist zugleich der Inhalt. Der Titel steht
+   auf derselben Höhe wie auf den übrigen Seiten ohne Foto. */
 .portal-page #top {
+  padding-block: calc(var(--intro-top) + 44px + var(--intro-gap))
+    var(--section-space);
   background: var(--paper);
 }
 .portal-copy {
+  align-self: start;
   max-width: 650px;
 }
 .portal-copy h1 {
