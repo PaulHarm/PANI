@@ -179,6 +179,7 @@ body:not(.home-page) .brand-sub {
 .detail-hero p {
   grid-column: side-start / text-end;
   grid-row: 3;
+  max-width: 30em;
   margin: 0;
   padding-top: 48px;
   color: #ffffffeb;
@@ -326,7 +327,7 @@ body:not(.home-page) .brand-sub {
 
 .services-section-lead {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: var(--grid-cols);
   align-items: end;
   gap: 18px var(--page-gap);
   margin-bottom: clamp(28px, 3vw, 44px);
@@ -477,7 +478,7 @@ body:not(.home-page) .brand-sub {
 /* Bild und Text auf den Spalten von Abschnittstitel und Einleitung. */
 .special-slide {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: var(--grid-cols);
   align-items: center;
   gap: 28px var(--page-gap);
   min-width: 0;
@@ -836,7 +837,7 @@ body:not(.home-page) .brand-sub {
 /* Überschrift links, Einleitung rechts unten, wie in den übrigen Abschnitten. */
 .development-heading {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: var(--grid-cols);
   align-items: end;
   gap: 18px var(--page-gap);
   margin-bottom: clamp(28px, 3vw, 44px);
@@ -990,7 +991,7 @@ body:not(.home-page) .field select option {
    Telefonzeichen auf grünem Grund, als ganze Fläche tippbar. */
 .tenant-emergency {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: var(--grid-cols);
   column-gap: var(--page-gap);
   align-items: start;
   padding-block: clamp(32px, 3.4vw, 48px);
@@ -1058,7 +1059,7 @@ body:not(.home-page) .field select option {
 
 @media (min-width: 801px) {
   .tenant-main .contact-grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: var(--grid-cols);
     column-gap: var(--page-gap);
   }
 }
@@ -1334,7 +1335,7 @@ body:not(.home-page) .field select option {
 .reporting-update-grid,
 .reporting-figures-head {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: var(--grid-cols);
   column-gap: var(--page-gap);
 }
 

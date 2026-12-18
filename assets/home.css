@@ -85,9 +85,10 @@ html.no-intro {
     linear-gradient(
       to top,
       rgba(16, 40, 31, 0.9) 0,
-      rgba(16, 40, 31, 0.62) max(30%, 220px),
-      rgba(16, 40, 31, 0.44) 440px,
-      rgba(16, 40, 31, 0.14) max(62%, 640px)
+      rgba(16, 40, 31, 0.7) max(30%, 240px),
+      rgba(16, 40, 31, 0.62) max(52%, 460px),
+      rgba(16, 40, 31, 0.5) max(64%, 600px),
+      rgba(16, 40, 31, 0.12) max(82%, 760px)
     );
 }
 /* Raster wie auf allen Seiten (site.css). Der Titel ist zu groß für die

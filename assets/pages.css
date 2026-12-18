@@ -537,7 +537,7 @@ body:not(.home-page) .section {
   ~ .detail-section
   > .wrap:has(> .scope) {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: var(--grid-cols);
   column-gap: var(--page-gap);
   align-items: baseline;
 }
@@ -1043,7 +1043,7 @@ body {
 }
 .portal-phone .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: var(--grid-cols);
   column-gap: var(--page-gap);
 }
 .portal-phone .phone-figure {
