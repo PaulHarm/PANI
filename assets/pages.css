@@ -978,9 +978,15 @@ body {
   color: var(--muted);
   margin-top: 18px;
 }
+/* Telefon des Portal-Ausblicks: so groß, dass die Schrift im Bildschirm
+   nicht unter 12 px fällt (14 Einheiten im viewBox von 340). */
 .phone-figure {
-  max-width: 290px;
+  width: 100%;
+  max-width: 330px;
   justify-self: center;
+}
+.phone-figure figcaption {
+  text-wrap: balance;
 }
 /* Mieterportal: Der Titelbereich ist zugleich der Inhalt. Der Titel steht
    auf derselben Höhe wie auf den übrigen Seiten ohne Foto. */
@@ -1122,7 +1128,7 @@ body {
     justify-self: center;
   }
   .phone-figure {
-    max-width: 270px;
+    max-width: 310px;
   }
   .portal-copy {
     order: -1;
@@ -1215,9 +1221,10 @@ body {
     100dvh - var(--header-height) - env(safe-area-inset-bottom, 0px)
   );
 }
+/* Hinweis auf das geplante Portal: eine ruhige Schlusszeile vor dem Footer. */
 .portal-preview-note {
   border-top: 1px solid var(--line);
-  padding-block: 28px;
+  padding-block: clamp(32px, 3.4vw, 48px);
 }
 .portal-preview-note .wrap {
   display: flex;
