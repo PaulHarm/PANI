@@ -38,28 +38,6 @@ html {
 html.no-intro {
   --hero-start: 0.1s;
 }
-.home-page .site-header {
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease;
-}
-/* Kopfzeile über dem Titelbild: durchsichtig, solange das Bild darunter liegt
-   (Klasse von site.js) und kein Menü offen ist. Ohne JavaScript bleibt sie weiß. */
-.home-page .site-header.is-clear:not(:has(.nav-item:hover, .nav-item.is-open, .nav-item:focus-within, .mobile-nav:not([hidden]))) {
-  background: transparent;
-  border-bottom-color: transparent;
-}
-.home-page .site-header.is-clear:not(:has(.nav-item:hover, .nav-item.is-open, .nav-item:focus-within, .mobile-nav:not([hidden]))) :is(.brand, .desktop-nav > a, .nav-item > a, .nav-menu-toggle, .language, .menu-toggle) {
-  color: #fff;
-}
-.home-page .site-header.is-clear:not(:has(.nav-item:hover, .nav-item.is-open, .nav-item:focus-within, .mobile-nav:not([hidden]))) .menu-toggle {
-  border-color: #ffffff66;
-}
-.home-page .site-header.is-clear:not(:has(.nav-item:hover, .nav-item.is-open, .nav-item:focus-within, .mobile-nav:not([hidden]))) .contact-button {
-  background: #fff;
-  border-color: #fff;
-  color: var(--green);
-}
 /* Titelbild über die ganze Fensterfläche. Drei Schriftgrößen: Titel, Text, Bedienung. */
 .home-hero {
   position: relative;

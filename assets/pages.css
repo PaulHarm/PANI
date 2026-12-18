@@ -454,6 +454,20 @@ body:not(.home-page) .section {
 .detail-section h2 {
   margin-bottom: clamp(28px, 3vw, 44px);
 }
+/* Leistungsseiten: Arbeitsseiten mit vielen kurzen Abschnitten. Etwas
+   weniger Luft zwischen den Abschnitten und unter den Titeln hält den
+   Rhythmus, ohne die Seiten nur länger zu machen. */
+.detail-page .detail-section {
+  padding-block: clamp(3rem, 1.9rem + 3.6vw, 5rem);
+}
+.detail-page .detail-section h2 {
+  margin-bottom: clamp(24px, 2.4vw, 36px);
+}
+@media (max-width: 800px) {
+  .detail-page .detail-section :is(.usps, .scope) li {
+    padding-block: 13px;
+  }
+}
 .tenant-main h2 {
   font-size: var(--heading-section);
 }
@@ -516,9 +530,21 @@ body:not(.home-page) .section {
 .detail-section .steps-plain .step .t {
   margin-top: 0;
 }
+/* Unter 22 px (schmaler als 612 px) wirkt Fraunces 300 zu zart: Die
+   Zwischentitel der Leistungsseiten stehen dort in 400. */
+@media (max-width: 611px) {
+  .detail-page .detail-section .step .t,
+  .detail-page .energy-heading h3,
+  .detail-page .succession-page .about-fact-value {
+    font-weight: 400;
+  }
+}
 .detail-section .note {
   margin-top: 26px;
   font-size: var(--text-small);
+}
+.detail-page .detail-section .note {
+  margin-top: 22px;
 }
 .detail-section .note a,
 .detail-section .founders-note a {
@@ -745,6 +771,9 @@ body {
 .renovation-section {
   border-bottom: 1px solid var(--line);
 }
+.detail-page .renovation-section {
+  padding-block: clamp(3rem, 1.9rem + 3.6vw, 5rem);
+}
 .section + .renovation-section {
   border-top: 1px solid var(--line);
 }
@@ -785,6 +814,7 @@ body {
   min-width: 0;
 }
 .energy-tool legend {
+  padding: 0;
   font-size: var(--text-small);
   margin-bottom: 14px;
 }
@@ -841,19 +871,26 @@ body {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 10px;
+  font-size: var(--text-label);
+  line-height: 1.2;
   white-space: nowrap;
 }
 .energy-option .baseline-label {
   top: -21px;
 }
 .energy-option .target-label {
-  bottom: -23px;
+  bottom: -24px;
   visibility: hidden;
   font-weight: 600;
 }
 .energy-option input:checked ~ .target-label {
   visibility: visible;
+}
+/* Am rechten Ende steht die Beschriftung bündig, sonst ragt sie hinaus. */
+.energy-option:last-child .target-label {
+  left: auto;
+  right: 0;
+  transform: none;
 }
 .energy-results {
   display: grid;
@@ -1117,7 +1154,7 @@ body {
   }
   .energy-result .energy-unit,
   .energy-result p {
-    font-size: 12px;
+    font-size: 13px;
   }
   .energy-scale {
     gap: 4px;
@@ -1129,9 +1166,21 @@ body {
   .energy-option input {
     height: 48px;
   }
-  .energy-option .baseline-label,
-  .energy-option .target-label {
-    font-size: 10px;
+}
+/* Schmal: H und G sind keine wählbaren Ziele und treten zurück, damit die
+   sieben wählbaren Klassen breitere Tippflächen bekommen. */
+@media (max-width: 480px) {
+  .energy-scale {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .energy-option:has(input[disabled]) {
+    display: none;
+  }
+  /* F steht jetzt ganz links: "Bestand" bündig darüber. */
+  .energy-option .baseline-label {
+    left: 0;
+    transform: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1808,6 +1857,11 @@ body {
 @media (max-width: 560px) {
   .succession-page .succession-options {
     margin-top: 32px;
+  }
+  /* Ablauf wie auf den übrigen Leistungsseiten, ohne die Lücke der
+     Wechsel-Seite */
+  .detail-page .succession-page .detail-section .steps-plain {
+    gap: 0;
   }
 }
 

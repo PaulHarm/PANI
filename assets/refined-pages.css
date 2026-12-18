@@ -25,137 +25,245 @@ body:not(.home-page) .brand-sub {
   font-size: 8px;
 }
 
-/* Titelbereich der Leistungsseiten: das Foto randlos über die ganze Breite
-   und grün getönt, darauf Brotkrumen und Titel; Einleitung und Schaltfläche
-   stehen darunter auf Weiß. Die Hülle .hero-content löst sich auf
-   (display: contents), damit ihre Kinder im Raster des Abschnitts stehen.
-   --edge ist der Rand, den sonst .wrap hält. Das Foto ist 60 Prozent der
-   Fensterhöhe hoch, höchstens 640 px; ist der Titel höher, wächst es mit.
-   Der sichtbare Ausschnitt folgt object-position am Bild. */
-.detail-page .detail-hero {
+/* Foto-Kopf der Leistungsseiten, gebaut wie das Titelbild der Startseite:
+   das Foto randlos über die ganze Breite und unter der durchsichtigen
+   Kopfzeile (data-hero, Regeln in site.css), grün getönt. Oben die
+   Brotkrumen, unten links der Titel, rechts daneben Einleitung und
+   Schaltfläche. Die Hülle .hero-content löst sich auf (display: contents),
+   damit ihre Kinder im Raster des Abschnitts stehen; --edge ist der Rand,
+   den sonst .wrap hält. Ab 1101 px ist der Kopf 78 Prozent der Fensterhöhe
+   hoch (560 bis 880 px), ein längerer Text lässt ihn wachsen. Schmaler
+   stehen Einleitung und Schaltfläche unter dem Foto auf Weiß. Der sichtbare
+   Ausschnitt folgt object-position am Bild. Jede Seite kann diesen Kopf mit
+   <section class="detail-hero" data-hero> und demselben Inhalt nutzen. */
+.detail-hero {
   --edge: max(var(--gutter), calc((100% - var(--width)) / 2));
+  --hero-foot: clamp(48px, 4.6vw, 68px);
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns:
     [full-start] var(--edge) [text-start] minmax(0, 1fr)
-    [side-start] auto [text-end] var(--edge) [full-end];
-  grid-template-rows: auto auto auto;
-  align-items: start;
-  height: auto;
-  min-height: 0;
-  max-height: none;
-  background: #fff;
-  color: var(--ink);
-}
-
-.detail-page .detail-hero::after {
-  display: none;
-}
-
-.detail-page .detail-hero picture {
-  grid-column: full;
-  grid-row: 1 / 3;
-  align-self: stretch;
-  position: relative;
-  display: block;
-  min-height: clamp(360px, 60vh, 640px);
+    [side-start] minmax(300px, 440px) [text-end] var(--edge) [full-end];
+  grid-template-rows: auto 1fr auto auto var(--hero-foot);
+  column-gap: 0;
+  min-height: clamp(560px, 78svh, 880px);
   background: var(--green-dark);
+  color: #fff;
 }
 
-.detail-page .detail-hero .hero-photo {
+.detail-hero picture {
+  grid-column: full;
+  grid-row: 1 / -1;
+  position: relative;
+  z-index: -1;
+  display: block;
+  /* reicht unter die Kopfzeile, in den Innenabstand des Abschnitts */
+  margin-top: calc(-1 * var(--header-height));
+  background: var(--green-dark);
+  overflow: hidden;
+}
+
+.detail-hero .hero-photo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  z-index: 0;
 }
 
-.detail-page .detail-hero picture::after {
+/* Oben ein Band für Kopfzeile und Brotkrumen, unten der Verlauf unter Titel
+   und Einleitung; dazwischen bleibt das Foto offen. */
+.detail-hero picture::after {
   content: "";
   position: absolute;
   inset: 0;
-  /* Oben ein festes Band für die Brotkrumen (auch zweizeilig), unten der
-     Verlauf unter dem Titel. */
   background:
     linear-gradient(
       to bottom,
-      rgba(16, 40, 31, 0.74) 0,
-      rgba(16, 40, 31, 0.5) 72px,
-      rgba(16, 40, 31, 0) 168px
+      rgba(16, 40, 31, 0.72) 0,
+      rgba(16, 40, 31, 0.64) calc(var(--header-height) + 56px),
+      rgba(16, 40, 31, 0) calc(var(--header-height) + 230px)
     ),
     linear-gradient(
       to top,
-      rgba(16, 40, 31, 0.9) 0%,
-      rgba(16, 40, 31, 0.6) 32%,
-      rgba(16, 40, 31, 0.14) 62%
+      rgba(16, 40, 31, 0.92) 0%,
+      rgba(16, 40, 31, 0.74) max(38%, 300px),
+      rgba(16, 40, 31, 0.3) max(64%, 460px),
+      rgba(16, 40, 31, 0) max(84%, 580px)
+    ),
+    radial-gradient(
+      ellipse 64% 82% at 100% 100%,
+      rgba(16, 40, 31, 0.56),
+      rgba(16, 40, 31, 0.4) 55%,
+      rgba(16, 40, 31, 0)
     );
 }
 
-.detail-page .detail-hero .hero-content {
+.detail-hero .hero-content {
   display: contents;
 }
 
-.detail-page .detail-hero .breadcrumbs,
-.detail-page .detail-hero h1 {
-  grid-column: text;
-  position: relative;
-  z-index: 1;
-}
-
-.detail-page .detail-hero .breadcrumbs {
+.detail-hero .breadcrumbs {
+  grid-column: text-start / text-end;
   grid-row: 1;
   margin: 0;
-  padding-top: 14px;
-  color: #ffffffd9;
-}
-
-.detail-page .detail-hero .breadcrumbs a {
+  padding-top: 6px;
   color: #fff;
-  text-decoration-color: #ffffff80;
 }
 
-.detail-page .detail-hero h1 {
-  grid-row: 2;
+/* Tippfläche auch bei kurzen Wörtern wie "Home" 44 px breit, ohne dass
+   sich die Abstände verschieben. */
+.detail-hero .breadcrumbs a {
+  margin-inline: -4px;
+  padding-inline: 4px;
+  color: #fff;
+  text-decoration-color: #ffffff8c;
+}
+
+/* Der Titel reicht in die freie Zeile hinauf: Ist er höher als Einleitung
+   und Schaltfläche, wächst diese Zeile, und beide bleiben beisammen. */
+.detail-hero h1 {
+  grid-column: text-start / side-start;
+  grid-row: 2 / 5;
   align-self: end;
-  max-width: min(15em, 100% - 300px);
-  padding-block: 40px clamp(30px, 4vw, 56px);
+  max-width: 13.5em;
+  margin: 0;
+  padding: 48px clamp(40px, 5vw, 80px) 0 0;
   color: #fff;
   font-size: var(--heading-page);
   line-height: 1.04;
+  text-wrap: balance;
 }
 
-.detail-page .detail-hero p {
-  grid-column: text-start / side-start;
-  grid-row: 3;
-  max-width: 680px;
-  margin: 0;
-  padding-block: clamp(30px, 3.4vw, 48px);
-  color: var(--muted);
-  font-size: var(--text-lead);
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-
-.detail-page .detail-hero .hero-actions {
+.detail-hero p {
   grid-column: side-start / text-end;
   grid-row: 3;
   margin: 0;
-  padding: clamp(30px, 3.4vw, 48px) 0 0 64px;
+  padding-top: 48px;
+  color: #ffffffeb;
+  font-size: var(--text-lead);
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
-/* Bildnachweis unten rechts auf dem Foto, auf Höhe der letzten Titelzeile. */
-.detail-page .detail-hero .hero-caption {
-  grid-column: text;
-  grid-row: 2;
-  align-self: end;
+.detail-hero .hero-actions {
+  grid-column: side-start / text-end;
+  grid-row: 4;
+  margin: 24px 0 0;
+}
+
+/* Auf dem Foto die helle Schaltfläche wie auf der Startseite. */
+.detail-hero .hero-actions .button {
+  background: #fff;
+  border-color: #fff;
+  color: var(--green);
+}
+
+.detail-hero .hero-actions .button:hover {
+  background: #e5ede6;
+  border-color: #e5ede6;
+}
+
+/* Bildnachweis unten rechts auf dem Foto, unter der Schaltfläche. */
+.detail-hero .hero-caption {
+  grid-column: text-start / text-end;
+  grid-row: 5;
+  align-self: center;
   justify-self: end;
-  position: relative;
-  inset: auto;
-  z-index: 1;
-  padding: 0 0 clamp(30px, 4vw, 56px);
-  background: none;
-  color: #ffffffcc;
+  color: #ffffffc2;
   font-size: var(--text-label);
+  line-height: 1.4;
+}
+
+/* Schmaler: das Foto mit Brotkrumen und Titel, darunter auf Weiß
+   Bildnachweis, Einleitung und Schaltfläche. Neben dem Titel bliebe für die
+   Einleitung nur eine schmale, hohe Spalte, die das Foto verdecken würde. */
+@media (max-width: 1100px) {
+  .detail-hero {
+    grid-template-columns:
+      [full-start] var(--edge) [text-start side-start] minmax(0, 1fr)
+      [text-end] var(--edge) [full-end];
+    grid-template-rows: auto 1fr auto auto auto auto;
+    min-height: 0;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  /* Auf dem Foto stehen nur Brotkrumen und Titel. */
+  .detail-hero picture::after {
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(16, 40, 31, 0.74) 0,
+        rgba(16, 40, 31, 0.68) calc(var(--header-height) + 60px),
+        rgba(16, 40, 31, 0) calc(var(--header-height) + 200px)
+      ),
+      linear-gradient(
+        to top,
+        rgba(16, 40, 31, 0.9) 0%,
+        rgba(16, 40, 31, 0.7) 34%,
+        rgba(16, 40, 31, 0.2) 62%,
+        rgba(16, 40, 31, 0) 78%
+      );
+  }
+
+  .detail-hero picture {
+    grid-row: 1 / 4;
+    /* Höhe samt Kopfzeile, die im negativen Rand liegt */
+    min-height: clamp(380px, 58svh, 560px);
+  }
+
+  .detail-hero h1 {
+    grid-column: text;
+    grid-row: 3;
+    max-width: 14em;
+    padding: 40px 0 28px;
+  }
+
+  .detail-hero .hero-caption {
+    grid-row: 4;
+    justify-self: start;
+    padding-top: 10px;
+    color: var(--muted);
+  }
+
+  .detail-hero p {
+    grid-column: text;
+    grid-row: 5;
+    max-width: 38em;
+    padding-top: 20px;
+    color: var(--muted);
+  }
+
+  .detail-hero .hero-actions {
+    grid-column: text;
+    grid-row: 6;
+    margin: 0;
+    padding: 24px 0 36px;
+  }
+
+  .detail-hero .hero-actions .button {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+
+  .detail-hero .hero-actions .button:hover {
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+  }
+}
+
+@media (max-width: 560px) {
+  .detail-hero .hero-actions {
+    display: block;
+  }
+
+  .detail-hero .hero-actions .button {
+    width: 100%;
+    justify-content: space-between;
+  }
 }
 
 .detail-page .detail-nav {
@@ -919,45 +1027,6 @@ body:not(.home-page) .field select option {
 
   body:not(.home-page) .brand-sub {
     font-size: 6px;
-  }
-
-  /* Schmal: Foto mit Titel, darunter Bildnachweis, Einleitung und
-     Schaltfläche in voller Breite. */
-  .detail-page .detail-hero {
-    grid-template-rows: auto auto auto auto auto;
-  }
-
-  .detail-page .detail-hero picture {
-    min-height: clamp(280px, 46vh, 420px);
-  }
-
-  .detail-page .detail-hero h1 {
-    max-width: none;
-    padding-block: 28px 26px;
-  }
-
-  .detail-page .detail-hero .hero-caption {
-    grid-row: 3;
-    justify-self: start;
-    padding: 10px 0 0;
-    color: var(--muted);
-  }
-
-  .detail-page .detail-hero p {
-    grid-column: text;
-    grid-row: 4;
-    padding-block: 22px 0;
-  }
-
-  .detail-page .detail-hero .hero-actions {
-    grid-column: text;
-    grid-row: 5;
-    padding: 22px 0 30px;
-  }
-
-  .detail-page .detail-hero .hero-actions .button {
-    width: 100%;
-    justify-content: space-between;
   }
 }
 
