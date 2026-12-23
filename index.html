@@ -3,62 +3,161 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>PANI Hausverwaltung</title>
-    <meta name="description" content="PANI Hausverwaltung befindet sich in Gründung. Diese Website wird derzeit vorbereitet.">
+    <title>PANI Hausverwaltung | Hier wird noch gebaut</title>
+    <meta name="description" content="Hier wird noch gebaut. PANI Hausverwaltung befindet sich in Gründung, diese Website wird vorbereitet.">
     <link rel="canonical" href="https://www.pani-hv.de/">
     <meta name="theme-color" content="#19382d">
-    <link rel="icon" href="/favicon.ico" sizes="32x32">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
     <style>
-      @font-face { font-family: Fraunces; src: url("/assets/fonts/fraunces-latin.woff2") format("woff2"); font-weight: 300 600; font-display: swap; }
-      @font-face { font-family: Plex; src: url("/assets/fonts/plex-latin.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
+      @font-face { font-family: Fraunces; src: url("assets/fonts/fraunces-latin.woff2") format("woff2"); font-weight: 300 600; font-display: swap; }
+      @font-face { font-family: Plex; src: url("assets/fonts/plex-latin.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
       * { box-sizing: border-box; }
-      body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font: 1rem/1.6 Plex, Arial, sans-serif; color: #202d28; background: #fff; }
-      main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-      .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 72px 24px; }
-      svg { display: block; height: 64px; width: auto; margin-bottom: 32px; fill: #254b3e; }
-      h1 { margin: 0 0 20px; font: 400 clamp(2rem, 7vw, 3rem)/1.15 Fraunces, Georgia, serif; color: #19382d; }
-      h2 { margin: 0 0 8px; font: 400 1.25rem/1.3 Fraunces, Georgia, serif; color: #19382d; }
-      p { margin: 0 0 16px; }
+      body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font: 1rem/1.6 Plex, Arial, sans-serif; color: #202d28; background: #f7f7f5; }
+      .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+      header { padding: 28px 0 0; }
+      .marke { display: flex; align-items: center; gap: 12px; margin: 0; font: 400 1.25rem/1 Fraunces, Georgia, serif; color: #19382d; }
+      .marke svg { height: 40px; width: 24px; fill: #254b3e; }
+      main { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; }
+      h1 { margin: 28px 0 12px; font: 300 clamp(2.1rem, 6vw, 3.5rem)/1.1 Fraunces, Georgia, serif; color: #19382d; }
+      p { margin: 0 0 6px; }
       a { color: #254b3e; text-underline-offset: 3px; }
-      [lang="en"] { color: #5b665f; }
-      footer { border-top: 1px solid #dce2dc; background: #f3f5f2; font-size: .9375rem; }
-      footer .wrap { padding-top: 40px; padding-bottom: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
-      footer p { margin: 0; }
+      .bau { position: relative; margin-top: 12px; }
+      .szene { display: block; width: 100%; height: min(clamp(300px, 54vh, 560px), 62.2vw); }
+      .boden { position: absolute; left: 0; right: 0; bottom: 0; height: 10.72%; background: #dfe6dc; border-top: 2px solid #254b3e; }
+      .szene { position: relative; }
+      button { position: absolute; right: 16px; bottom: 8px; padding: 8px 12px; min-height: 40px; border: 0; background: none; font: inherit; font-size: .8125rem; color: #254b3e; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+      :focus-visible { outline: 2px solid #974f46; outline-offset: 3px; }
+      footer { background: #19382d; color: #e6ece7; font-size: .875rem; }
+      footer .wrap { padding-top: 28px; padding-bottom: 28px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; }
+      footer h2 { margin: 0 0 6px; font: 400 1.125rem/1.3 Fraunces, Georgia, serif; color: #fff; }
+      footer a { color: #fff; }
+      @media (max-width: 640px) { footer .wrap { grid-template-columns: 1fr; gap: 24px; } .bau { padding-bottom: 40px; } .boden { height: calc(6.67vw + 40px); } button { right: 8px; bottom: 0; } }
+      .teil { --wand: #b9cdab; --sockel: #96ae86; }
+      .wand { fill: var(--wand); } .sockel { fill: var(--sockel); }
+      .wand, .sockel, .gesims, .dach, .kamin, .gaube, .tuer { stroke: #254b3e; stroke-width: 2; stroke-linejoin: round; }
+      .gesims, .rahmen { fill: #fbfaf5; } .dach { fill: #4a6257; } .gaube { fill: #fbfaf5; } .kamin { fill: #b0705f; } .tuer { fill: #2f5a4a; }
+      .glas { fill: #54786c; transition: fill .9s; } .fertig .glas { fill: #f6d488; }
+      .sprosse { stroke: #fbfaf5; stroke-width: 2; fill: none; } .fuge { stroke: #254b3e; stroke-opacity: .25; } .gitter { stroke: #254b3e; stroke-width: 2; fill: none; }
+      #haus { transition: opacity .7s; }
+      .kran { fill: none; stroke: #b9853a; stroke-width: 3; stroke-linejoin: round; } .kranfest { fill: #d9a550; stroke: #8a6126; stroke-width: 2; }
+      .seil { stroke: #202d28; stroke-width: 2; fill: none; }
+      .wolke { fill: #fff; stroke: #cfd8d0; stroke-width: 2; } .laub { fill: #9db58d; } .stamm { stroke: #7b6650; stroke-width: 6; }
+      .lkw { fill: #974f46; stroke: #5e2f29; stroke-width: 2; stroke-linejoin: round; } .pritsche { fill: #54635b; stroke: #202d28; stroke-width: 2; } .rad { fill: #202d28; stroke: #cfd8d0; stroke-width: 4; }
     </style>
   </head>
   <body>
+    <header>
+      <div class="wrap"><p class="marke"><svg viewBox="0 0 60 100" aria-hidden="true"><path d="M10.88 99.95C9.99 99.83 8.83 99.38 8.07 98.87C7.04 98.17 3.98 95.48 2.42 93.91C0.78 92.26 0.42 91.79 0.2 91.02C0.02 90.41 -0.05 89.12 0.06 88.72C0.11 88.57 0.18 88.3 0.24 88.1C0.36 87.64 0.57 87.25 1.15 86.33C1.41 85.92 1.72 85.37 1.84 85.11C2.12 84.51 2.48 82.99 2.69 81.56C2.81 80.76 2.81 76.95 2.69 75.94C2.42 73.58 2.39 73.09 2.37 71.2L2.35 69.22L2.09 68.76C1.6 67.92 1.41 67.55 1.23 67.02C1.05 66.52 1.04 66.45 1.04 65.23C1.04 63.85 1.06 63.7 1.52 62.05C1.83 60.96 1.92 60.65 2 60.41C2.13 60.06 3.45 56.02 3.65 55.39C3.75 55.06 3.96 54.38 4.12 53.88C4.82 51.67 5.26 50.14 5.62 48.66C6.15 46.51 6.25 45.99 6.5 44.14C6.72 42.45 6.49 41.08 5.66 39.32C4.68 37.23 4.09 35.56 3.71 33.84C3.56 33.15 3.53 32.81 3.5 31.52C3.45 29.61 3.49 29.27 4.02 26.87C4.11 26.48 4.23 26.07 4.77 24.48L5.16 23.29L5.06 22.94C5 22.75 4.82 22.35 4.65 22.05C3.76 20.47 3.4 19.58 2.94 17.79C2.59 16.47 2.52 15.79 2.56 14.24C2.6 12.56 2.83 11.32 3.39 9.73C3.64 9.01 3.62 8.95 2.95 8.47C1.8 7.66 1.25 6.97 0.94 5.94C0.81 5.53 0.79 5.35 0.82 4.72C0.85 4.02 0.87 3.94 1.12 3.41C1.71 2.17 2.66 1.61 4.15 1.61C4.99 1.61 6.04 1.98 6.86 2.57C7.22 2.83 7.51 2.88 7.74 2.71C8.44 2.22 11.07 0.9 12.05 0.55C13.58 -0.01 15.69 -0.14 17.3 0.21C18.43 0.46 19.46 0.9 20.75 1.7C21.72 2.31 21.73 2.31 23.09 2.47C24.99 2.7 26.3 2.71 27.48 2.52C28.07 2.43 29.03 2.47 29.33 2.61C29.91 2.88 30.28 4.13 30.05 5.05C29.83 5.98 29.72 6.63 29.68 7.4C29.65 7.87 29.59 8.38 29.54 8.53C29.42 8.87 29.43 9.2 29.56 9.31C29.83 9.53 30.09 10.44 30.16 11.42C30.2 12.09 30.12 12.44 29.82 12.8C29.55 13.11 29.54 13.28 29.77 13.64C30.15 14.22 30.25 14.52 30.25 15.05C30.25 15.64 30.12 15.94 29.7 16.29C29.32 16.6 28.94 16.76 28.28 16.9C26.78 17.2 24.89 17.97 24.23 18.54C24.01 18.73 24 18.77 24.01 19.11C24.04 19.86 23.99 19.81 27.09 21.98C27.45 22.23 27.88 22.54 28.05 22.66C28.35 22.89 28.87 23.26 29.31 23.55C29.44 23.64 29.66 23.82 29.8 23.94C29.94 24.06 30.1 24.16 30.15 24.16C30.29 24.16 32.29 23.65 32.73 23.5C32.93 23.43 33.32 23.31 33.6 23.22C33.88 23.14 34.22 23.04 34.37 22.99C34.52 22.94 35 22.79 35.44 22.66C35.88 22.52 36.47 22.34 36.75 22.25C37.78 21.92 39.67 21.36 40.09 21.25C40.33 21.19 40.62 21.12 40.73 21.08C40.84 21.05 41.29 20.91 41.73 20.78C42.92 20.43 43.13 20.37 44.03 20.08C44.48 19.93 44.88 19.81 44.92 19.81C44.97 19.81 45.4 19.62 45.88 19.38C47.86 18.41 48.57 17.22 49.4 13.52C49.75 11.93 49.94 11.29 50.26 10.66C50.91 9.37 51.77 8.65 52.74 8.59C53.07 8.57 53.26 8.51 53.53 8.36C53.93 8.13 54.51 8.04 54.74 8.16C54.85 8.22 54.89 8.3 54.89 8.51C54.89 8.78 54.89 8.78 55.1 8.74C55.9 8.59 56.24 8.61 56.36 8.84C56.41 8.94 56.4 9.02 56.32 9.18C56.15 9.51 56.23 9.6 56.68 9.55C57.36 9.49 57.79 9.82 57.54 10.2C57.41 10.4 57.4 10.69 57.51 10.73C57.56 10.75 57.73 10.75 57.9 10.73C58.13 10.7 58.24 10.73 58.38 10.83C58.64 11.04 58.65 11.2 58.43 11.53C58.32 11.69 58.23 11.86 58.23 11.92C58.23 12.09 58.4 12.19 58.65 12.18C59.09 12.16 59.24 12.18 59.37 12.32C59.58 12.52 59.54 12.75 59.27 12.95C59.14 13.06 58.97 13.29 58.87 13.51C58.77 13.72 58.54 14.05 58.34 14.26C58.15 14.46 57.88 14.77 57.74 14.94C57.47 15.28 56.96 16.21 56.96 16.37C56.96 16.43 56.91 16.56 56.86 16.67C56.8 16.78 56.57 17.59 56.35 18.46C55.89 20.3 55.69 20.9 55.2 21.88C54.82 22.63 54.63 22.93 54 23.76C53.1 24.96 52.43 25.49 50.27 26.7C48.43 27.74 46.59 29.09 45.18 30.43C44.23 31.34 43.14 32.06 41 33.2C40.63 33.39 40.3 33.57 40.26 33.6C40.05 33.75 38.27 34.64 37.71 34.87C37.35 35.02 36.95 35.19 36.84 35.25C36.72 35.31 36.56 35.34 36.47 35.33C36.34 35.31 36.3 35.25 36.23 34.91C35.87 33.27 35.51 32 35.11 31.02C35.05 30.88 34.95 30.64 34.89 30.49C34.66 29.94 33.97 28.66 33.58 28.08C32.67 26.7 31.53 25.5 31.13 25.5C30.95 25.5 30.72 25.68 30.72 25.82C30.72 25.9 31.11 26.5 31.37 26.8C31.78 27.29 32.71 28.79 33.16 29.7C33.72 30.82 33.87 31.23 34.27 32.6C34.42 33.13 34.59 33.72 34.64 33.9C34.76 34.28 34.93 35.24 35 35.85C35.05 36.32 35.12 36.43 35.43 36.55C35.9 36.74 37.87 37.57 38.12 37.69C38.27 37.76 38.42 37.82 38.44 37.82C38.49 37.82 39 38.04 40.5 38.72C40.85 38.87 41.31 39.08 41.53 39.18C43.69 40.11 46.58 41.39 46.97 41.58C47.63 41.92 48.18 42.06 48.65 42.01C49.8 41.91 50.46 41.41 51.89 39.54C52.25 39.07 52.8 38.44 53.1 38.13C53.57 37.66 53.76 37.52 54.35 37.23C55.1 36.86 55.9 36.64 56.27 36.71C56.4 36.74 56.55 36.84 56.66 36.97C56.82 37.18 56.83 37.18 57.43 37.18C57.99 37.18 58.05 37.19 58.17 37.34C58.24 37.43 58.3 37.58 58.3 37.68C58.3 37.92 58.45 38.05 58.67 37.99C59.06 37.89 59.39 38.19 59.23 38.49C59.19 38.57 59.17 38.71 59.18 38.81C59.2 38.97 59.24 38.99 59.52 39.03C60.29 39.14 60.71 39.74 60.18 39.96C59.82 40.11 59.86 40.38 60.25 40.46C60.68 40.56 61.14 41.16 60.96 41.39C60.91 41.44 60.76 41.52 60.62 41.56C60.34 41.65 60.15 41.89 60.19 42.11C60.2 42.22 60.28 42.27 60.54 42.34C61.05 42.47 61.34 42.9 61.07 43.12C61.01 43.17 60.72 43.43 60.41 43.71C59.93 44.15 59.8 44.23 59.3 44.4C58.35 44.72 57.79 45.1 56.59 46.22C55.92 46.85 55.1 47.41 54.11 47.91C53.21 48.36 52.91 48.5 52.48 48.65C52.27 48.73 51.85 48.88 51.54 49C50.56 49.36 49.07 49.84 47.89 50.16C47.27 50.34 46.62 50.52 46.45 50.57C46.29 50.62 45.83 50.72 45.45 50.8C44.5 50.98 43.91 50.92 42.14 50.44C41.77 50.34 41.06 50.2 40.56 50.13C40.07 50.06 39.49 49.97 39.29 49.93C39.09 49.9 38.47 49.79 37.92 49.7C37.37 49.61 36.57 49.48 36.14 49.4C34.48 49.1 34.4 49.1 34.33 49.2C34.3 49.25 34.26 49.43 34.24 49.6C34 51.42 33.54 52.97 32.58 55.19C31.9 56.75 30.58 58.96 29.62 60.14C28.26 61.82 26.05 64.03 24.4 65.35C23.99 65.68 23.63 66.01 23.6 66.08C23.55 66.18 23.57 66.29 23.69 66.51C23.88 66.86 24.06 66.89 24.39 66.63C24.51 66.54 24.63 66.47 24.65 66.47C24.78 66.47 26.66 65.02 27.48 64.29C27.77 64.03 28.15 63.71 28.31 63.57C28.48 63.44 28.87 63.04 29.18 62.69C29.5 62.34 29.79 62.03 29.85 62.01C29.96 61.97 30.13 62.06 31.39 62.8C33.67 64.13 35.34 65.27 36.88 66.55C37.5 67.07 39.27 68.82 39.77 69.41C40.86 70.7 42.09 72.63 42.65 73.93C43.17 75.13 43.45 76.17 43.77 78.05C43.95 79.12 43.81 81.92 43.5 83.63C43.43 84.04 43.31 84.72 43.23 85.14C43.16 85.56 42.98 86.51 42.83 87.23C42.52 88.83 42.5 89.29 42.74 90.06C42.89 90.52 42.96 90.65 43.17 90.82C43.99 91.48 45.66 91.21 48.1 90.03C49.57 89.31 50.04 89.15 50.75 89.11C51.19 89.08 51.39 89.1 51.6 89.18C51.75 89.24 52 89.29 52.16 89.3C52.56 89.3 53.08 89.5 53.23 89.71C53.36 89.87 53.36 89.88 53.24 90.09C53.08 90.36 53.15 90.47 53.58 90.62C54.09 90.79 54.35 91 54.35 91.23C54.35 91.37 54.3 91.46 54.18 91.54C53.96 91.68 53.97 91.92 54.19 92.1C54.29 92.17 54.4 92.24 54.45 92.24C54.49 92.24 54.65 92.34 54.81 92.48C55.15 92.77 55.16 92.95 54.83 93.12C54.44 93.31 54.34 93.44 54.36 93.74C54.38 93.99 54.4 94.02 54.65 94.1C55 94.21 55.22 94.42 55.22 94.65C55.22 94.86 55.13 94.95 54.85 95.02C54.74 95.05 54.5 95.22 54.31 95.41C53.95 95.78 53.89 95.81 53.15 96.09C52.87 96.19 52.55 96.31 52.44 96.36C50.83 97.05 49.42 97.58 48.66 97.79C48.42 97.86 47.97 97.99 47.66 98.08C45.26 98.8 43.85 99.15 42.34 99.4C42.15 99.43 41.43 99.48 40.73 99.5C38.74 99.58 37.75 99.41 36.76 98.85C36.26 98.57 35.49 97.82 35.01 97.16C34.28 96.15 34.17 95.79 34.07 94.14C33.98 92.84 33.51 90.82 32.96 89.42C32.54 88.38 31.22 85.84 30.6 84.91C30.18 84.27 28.63 82.72 27.84 82.15C25.73 80.61 24.66 79.99 22.76 79.23C22.11 78.98 21.53 78.72 21.46 78.66C21.33 78.54 21.33 78.52 21.58 77.73C22.1 76.03 22.37 73.66 22.23 72.06C22.1 70.68 21.75 69 21.51 68.62C21.34 68.35 20.88 68.48 20.69 68.86C20.63 68.97 20.63 69.08 20.68 69.26C20.72 69.4 20.81 69.9 20.89 70.37C21.01 71.11 21.02 71.43 21 72.65C20.96 74.27 20.91 74.73 20.57 76.17C19.99 78.69 19.49 79.98 18.33 82.05C17.13 84.16 15.05 86.42 12.68 88.19C10.91 89.51 10.81 89.67 11.1 90.61C11.24 91.06 11.49 91.45 11.99 92C12.7 92.78 12.97 92.87 14.71 92.94C15.37 92.97 15.95 93.04 16.26 93.11C16.53 93.18 16.8 93.24 16.86 93.24C17.13 93.24 17.79 93.64 18.07 93.97C18.23 94.16 18.46 94.37 18.58 94.44C18.7 94.51 18.85 94.65 18.92 94.75L19.04 94.93L18.79 95.14C18.65 95.25 18.54 95.39 18.54 95.45C18.54 95.5 18.73 95.73 18.95 95.96C19.42 96.43 19.45 96.62 19.07 96.79C18.95 96.84 18.84 96.92 18.83 96.96C18.81 97.01 18.94 97.18 19.11 97.34C19.42 97.66 19.45 97.74 19.35 98.02C19.29 98.16 19.24 98.19 19.02 98.19C18.51 98.19 18.47 98.48 18.94 98.92C19.32 99.28 19.42 99.54 19.25 99.73C19.15 99.83 19.1 99.84 18.91 99.78C18.72 99.72 18.64 99.74 18.41 99.86C18.14 100 18.09 100 14.61 99.99C12.67 99.98 10.99 99.97 10.88 99.95ZM24.19 12.51C24.45 12.44 24.94 12.3 25.27 12.21C26.88 11.75 27.98 11.4 28.23 11.25C28.5 11.08 28.56 10.85 28.45 10.41C28.34 9.95 28.21 9.77 28.01 9.77C27.92 9.77 27.43 9.88 26.92 10C26.42 10.13 25.79 10.28 25.54 10.34C23.91 10.73 23.3 11.2 23.27 12.08C23.26 12.39 23.28 12.48 23.39 12.56C23.56 12.68 23.62 12.68 24.19 12.51ZM18.69 5.75C19.08 5.51 19.19 5.48 19.53 5.48C20.21 5.49 20.41 5.2 19.98 4.83C19.53 4.43 18.75 4.38 18.03 4.72C17.59 4.91 17.37 5.1 17.23 5.37C17.11 5.59 17.16 5.71 17.44 5.89C17.77 6.11 18.16 6.07 18.69 5.75Z"/></svg>PANI Hausverwaltung</p></div>
+    </header>
     <main>
       <div class="wrap">
-        <svg viewBox="0 0 60 100" aria-hidden="true"><path d="M10.88 99.95C9.99 99.83 8.83 99.38 8.07 98.87C7.04 98.17 3.98 95.48 2.42 93.91C0.78 92.26 0.42 91.79 0.2 91.02C0.02 90.41 -0.05 89.12 0.06 88.72C0.11 88.57 0.18 88.3 0.24 88.1C0.36 87.64 0.57 87.25 1.15 86.33C1.41 85.92 1.72 85.37 1.84 85.11C2.12 84.51 2.48 82.99 2.69 81.56C2.81 80.76 2.81 76.95 2.69 75.94C2.42 73.58 2.39 73.09 2.37 71.2L2.35 69.22L2.09 68.76C1.6 67.92 1.41 67.55 1.23 67.02C1.05 66.52 1.04 66.45 1.04 65.23C1.04 63.85 1.06 63.7 1.52 62.05C1.83 60.96 1.92 60.65 2 60.41C2.13 60.06 3.45 56.02 3.65 55.39C3.75 55.06 3.96 54.38 4.12 53.88C4.82 51.67 5.26 50.14 5.62 48.66C6.15 46.51 6.25 45.99 6.5 44.14C6.72 42.45 6.49 41.08 5.66 39.32C4.68 37.23 4.09 35.56 3.71 33.84C3.56 33.15 3.53 32.81 3.5 31.52C3.45 29.61 3.49 29.27 4.02 26.87C4.11 26.48 4.23 26.07 4.77 24.48L5.16 23.29L5.06 22.94C5 22.75 4.82 22.35 4.65 22.05C3.76 20.47 3.4 19.58 2.94 17.79C2.59 16.47 2.52 15.79 2.56 14.24C2.6 12.56 2.83 11.32 3.39 9.73C3.64 9.01 3.62 8.95 2.95 8.47C1.8 7.66 1.25 6.97 0.94 5.94C0.81 5.53 0.79 5.35 0.82 4.72C0.85 4.02 0.87 3.94 1.12 3.41C1.71 2.17 2.66 1.61 4.15 1.61C4.99 1.61 6.04 1.98 6.86 2.57C7.22 2.83 7.51 2.88 7.74 2.71C8.44 2.22 11.07 0.9 12.05 0.55C13.58 -0.01 15.69 -0.14 17.3 0.21C18.43 0.46 19.46 0.9 20.75 1.7C21.72 2.31 21.73 2.31 23.09 2.47C24.99 2.7 26.3 2.71 27.48 2.52C28.07 2.43 29.03 2.47 29.33 2.61C29.91 2.88 30.28 4.13 30.05 5.05C29.83 5.98 29.72 6.63 29.68 7.4C29.65 7.87 29.59 8.38 29.54 8.53C29.42 8.87 29.43 9.2 29.56 9.31C29.83 9.53 30.09 10.44 30.16 11.42C30.2 12.09 30.12 12.44 29.82 12.8C29.55 13.11 29.54 13.28 29.77 13.64C30.15 14.22 30.25 14.52 30.25 15.05C30.25 15.64 30.12 15.94 29.7 16.29C29.32 16.6 28.94 16.76 28.28 16.9C26.78 17.2 24.89 17.97 24.23 18.54C24.01 18.73 24 18.77 24.01 19.11C24.04 19.86 23.99 19.81 27.09 21.98C27.45 22.23 27.88 22.54 28.05 22.66C28.35 22.89 28.87 23.26 29.31 23.55C29.44 23.64 29.66 23.82 29.8 23.94C29.94 24.06 30.1 24.16 30.15 24.16C30.29 24.16 32.29 23.65 32.73 23.5C32.93 23.43 33.32 23.31 33.6 23.22C33.88 23.14 34.22 23.04 34.37 22.99C34.52 22.94 35 22.79 35.44 22.66C35.88 22.52 36.47 22.34 36.75 22.25C37.78 21.92 39.67 21.36 40.09 21.25C40.33 21.19 40.62 21.12 40.73 21.08C40.84 21.05 41.29 20.91 41.73 20.78C42.92 20.43 43.13 20.37 44.03 20.08C44.48 19.93 44.88 19.81 44.92 19.81C44.97 19.81 45.4 19.62 45.88 19.38C47.86 18.41 48.57 17.22 49.4 13.52C49.75 11.93 49.94 11.29 50.26 10.66C50.91 9.37 51.77 8.65 52.74 8.59C53.07 8.57 53.26 8.51 53.53 8.36C53.93 8.13 54.51 8.04 54.74 8.16C54.85 8.22 54.89 8.3 54.89 8.51C54.89 8.78 54.89 8.78 55.1 8.74C55.9 8.59 56.24 8.61 56.36 8.84C56.41 8.94 56.4 9.02 56.32 9.18C56.15 9.51 56.23 9.6 56.68 9.55C57.36 9.49 57.79 9.82 57.54 10.2C57.41 10.4 57.4 10.69 57.51 10.73C57.56 10.75 57.73 10.75 57.9 10.73C58.13 10.7 58.24 10.73 58.38 10.83C58.64 11.04 58.65 11.2 58.43 11.53C58.32 11.69 58.23 11.86 58.23 11.92C58.23 12.09 58.4 12.19 58.65 12.18C59.09 12.16 59.24 12.18 59.37 12.32C59.58 12.52 59.54 12.75 59.27 12.95C59.14 13.06 58.97 13.29 58.87 13.51C58.77 13.72 58.54 14.05 58.34 14.26C58.15 14.46 57.88 14.77 57.74 14.94C57.47 15.28 56.96 16.21 56.96 16.37C56.96 16.43 56.91 16.56 56.86 16.67C56.8 16.78 56.57 17.59 56.35 18.46C55.89 20.3 55.69 20.9 55.2 21.88C54.82 22.63 54.63 22.93 54 23.76C53.1 24.96 52.43 25.49 50.27 26.7C48.43 27.74 46.59 29.09 45.18 30.43C44.23 31.34 43.14 32.06 41 33.2C40.63 33.39 40.3 33.57 40.26 33.6C40.05 33.75 38.27 34.64 37.71 34.87C37.35 35.02 36.95 35.19 36.84 35.25C36.72 35.31 36.56 35.34 36.47 35.33C36.34 35.31 36.3 35.25 36.23 34.91C35.87 33.27 35.51 32 35.11 31.02C35.05 30.88 34.95 30.64 34.89 30.49C34.66 29.94 33.97 28.66 33.58 28.08C32.67 26.7 31.53 25.5 31.13 25.5C30.95 25.5 30.72 25.68 30.72 25.82C30.72 25.9 31.11 26.5 31.37 26.8C31.78 27.29 32.71 28.79 33.16 29.7C33.72 30.82 33.87 31.23 34.27 32.6C34.42 33.13 34.59 33.72 34.64 33.9C34.76 34.28 34.93 35.24 35 35.85C35.05 36.32 35.12 36.43 35.43 36.55C35.9 36.74 37.87 37.57 38.12 37.69C38.27 37.76 38.42 37.82 38.44 37.82C38.49 37.82 39 38.04 40.5 38.72C40.85 38.87 41.31 39.08 41.53 39.18C43.69 40.11 46.58 41.39 46.97 41.58C47.63 41.92 48.18 42.06 48.65 42.01C49.8 41.91 50.46 41.41 51.89 39.54C52.25 39.07 52.8 38.44 53.1 38.13C53.57 37.66 53.76 37.52 54.35 37.23C55.1 36.86 55.9 36.64 56.27 36.71C56.4 36.74 56.55 36.84 56.66 36.97C56.82 37.18 56.83 37.18 57.43 37.18C57.99 37.18 58.05 37.19 58.17 37.34C58.24 37.43 58.3 37.58 58.3 37.68C58.3 37.92 58.45 38.05 58.67 37.99C59.06 37.89 59.39 38.19 59.23 38.49C59.19 38.57 59.17 38.71 59.18 38.81C59.2 38.97 59.24 38.99 59.52 39.03C60.29 39.14 60.71 39.74 60.18 39.96C59.82 40.11 59.86 40.38 60.25 40.46C60.68 40.56 61.14 41.16 60.96 41.39C60.91 41.44 60.76 41.52 60.62 41.56C60.34 41.65 60.15 41.89 60.19 42.11C60.2 42.22 60.28 42.27 60.54 42.34C61.05 42.47 61.34 42.9 61.07 43.12C61.01 43.17 60.72 43.43 60.41 43.71C59.93 44.15 59.8 44.23 59.3 44.4C58.35 44.72 57.79 45.1 56.59 46.22C55.92 46.85 55.1 47.41 54.11 47.91C53.21 48.36 52.91 48.5 52.48 48.65C52.27 48.73 51.85 48.88 51.54 49C50.56 49.36 49.07 49.84 47.89 50.16C47.27 50.34 46.62 50.52 46.45 50.57C46.29 50.62 45.83 50.72 45.45 50.8C44.5 50.98 43.91 50.92 42.14 50.44C41.77 50.34 41.06 50.2 40.56 50.13C40.07 50.06 39.49 49.97 39.29 49.93C39.09 49.9 38.47 49.79 37.92 49.7C37.37 49.61 36.57 49.48 36.14 49.4C34.48 49.1 34.4 49.1 34.33 49.2C34.3 49.25 34.26 49.43 34.24 49.6C34 51.42 33.54 52.97 32.58 55.19C31.9 56.75 30.58 58.96 29.62 60.14C28.26 61.82 26.05 64.03 24.4 65.35C23.99 65.68 23.63 66.01 23.6 66.08C23.55 66.18 23.57 66.29 23.69 66.51C23.88 66.86 24.06 66.89 24.39 66.63C24.51 66.54 24.63 66.47 24.65 66.47C24.78 66.47 26.66 65.02 27.48 64.29C27.77 64.03 28.15 63.71 28.31 63.57C28.48 63.44 28.87 63.04 29.18 62.69C29.5 62.34 29.79 62.03 29.85 62.01C29.96 61.97 30.13 62.06 31.39 62.8C33.67 64.13 35.34 65.27 36.88 66.55C37.5 67.07 39.27 68.82 39.77 69.41C40.86 70.7 42.09 72.63 42.65 73.93C43.17 75.13 43.45 76.17 43.77 78.05C43.95 79.12 43.81 81.92 43.5 83.63C43.43 84.04 43.31 84.72 43.23 85.14C43.16 85.56 42.98 86.51 42.83 87.23C42.52 88.83 42.5 89.29 42.74 90.06C42.89 90.52 42.96 90.65 43.17 90.82C43.99 91.48 45.66 91.21 48.1 90.03C49.57 89.31 50.04 89.15 50.75 89.11C51.19 89.08 51.39 89.1 51.6 89.18C51.75 89.24 52 89.29 52.16 89.3C52.56 89.3 53.08 89.5 53.23 89.71C53.36 89.87 53.36 89.88 53.24 90.09C53.08 90.36 53.15 90.47 53.58 90.62C54.09 90.79 54.35 91 54.35 91.23C54.35 91.37 54.3 91.46 54.18 91.54C53.96 91.68 53.97 91.92 54.19 92.1C54.29 92.17 54.4 92.24 54.45 92.24C54.49 92.24 54.65 92.34 54.81 92.48C55.15 92.77 55.16 92.95 54.83 93.12C54.44 93.31 54.34 93.44 54.36 93.74C54.38 93.99 54.4 94.02 54.65 94.1C55 94.21 55.22 94.42 55.22 94.65C55.22 94.86 55.13 94.95 54.85 95.02C54.74 95.05 54.5 95.22 54.31 95.41C53.95 95.78 53.89 95.81 53.15 96.09C52.87 96.19 52.55 96.31 52.44 96.36C50.83 97.05 49.42 97.58 48.66 97.79C48.42 97.86 47.97 97.99 47.66 98.08C45.26 98.8 43.85 99.15 42.34 99.4C42.15 99.43 41.43 99.48 40.73 99.5C38.74 99.58 37.75 99.41 36.76 98.85C36.26 98.57 35.49 97.82 35.01 97.16C34.28 96.15 34.17 95.79 34.07 94.14C33.98 92.84 33.51 90.82 32.96 89.42C32.54 88.38 31.22 85.84 30.6 84.91C30.18 84.27 28.63 82.72 27.84 82.15C25.73 80.61 24.66 79.99 22.76 79.23C22.11 78.98 21.53 78.72 21.46 78.66C21.33 78.54 21.33 78.52 21.58 77.73C22.1 76.03 22.37 73.66 22.23 72.06C22.1 70.68 21.75 69 21.51 68.62C21.34 68.35 20.88 68.48 20.69 68.86C20.63 68.97 20.63 69.08 20.68 69.26C20.72 69.4 20.81 69.9 20.89 70.37C21.01 71.11 21.02 71.43 21 72.65C20.96 74.27 20.91 74.73 20.57 76.17C19.99 78.69 19.49 79.98 18.33 82.05C17.13 84.16 15.05 86.42 12.68 88.19C10.91 89.51 10.81 89.67 11.1 90.61C11.24 91.06 11.49 91.45 11.99 92C12.7 92.78 12.97 92.87 14.71 92.94C15.37 92.97 15.95 93.04 16.26 93.11C16.53 93.18 16.8 93.24 16.86 93.24C17.13 93.24 17.79 93.64 18.07 93.97C18.23 94.16 18.46 94.37 18.58 94.44C18.7 94.51 18.85 94.65 18.92 94.75L19.04 94.93L18.79 95.14C18.65 95.25 18.54 95.39 18.54 95.45C18.54 95.5 18.73 95.73 18.95 95.96C19.42 96.43 19.45 96.62 19.07 96.79C18.95 96.84 18.84 96.92 18.83 96.96C18.81 97.01 18.94 97.18 19.11 97.34C19.42 97.66 19.45 97.74 19.35 98.02C19.29 98.16 19.24 98.19 19.02 98.19C18.51 98.19 18.47 98.48 18.94 98.92C19.32 99.28 19.42 99.54 19.25 99.73C19.15 99.83 19.1 99.84 18.91 99.78C18.72 99.72 18.64 99.74 18.41 99.86C18.14 100 18.09 100 14.61 99.99C12.67 99.98 10.99 99.97 10.88 99.95ZM24.19 12.51C24.45 12.44 24.94 12.3 25.27 12.21C26.88 11.75 27.98 11.4 28.23 11.25C28.5 11.08 28.56 10.85 28.45 10.41C28.34 9.95 28.21 9.77 28.01 9.77C27.92 9.77 27.43 9.88 26.92 10C26.42 10.13 25.79 10.28 25.54 10.34C23.91 10.73 23.3 11.2 23.27 12.08C23.26 12.39 23.28 12.48 23.39 12.56C23.56 12.68 23.62 12.68 24.19 12.51ZM18.69 5.75C19.08 5.51 19.19 5.48 19.53 5.48C20.21 5.49 20.41 5.2 19.98 4.83C19.53 4.43 18.75 4.38 18.03 4.72C17.59 4.91 17.37 5.1 17.23 5.37C17.11 5.59 17.16 5.71 17.44 5.89C17.77 6.11 18.16 6.07 18.69 5.75Z"/></svg>
-        <h1>PANI Hausverwaltung</h1>
-        <p>Wir befinden uns in Gründung. Diese Website wird derzeit vorbereitet.</p>
-        <p>Kontakt: <a href="mailto:info@pani-hv.de">info@pani-hv.de</a></p>
-        <p lang="en">We are in the process of being founded. This website is being prepared.</p>
+        <h1>Hier wird noch gebaut.</h1>
+        <p>PANI befindet sich in Gründung. Diese Website wird gerade vorbereitet.</p>
+        <p><a href="mailto:info@pani-hv.de">info@pani-hv.de</a></p>
+      </div>
+      <div class="bau">
+        <div class="boden"></div>
+        <svg class="szene" viewBox="0 0 900 560" role="img" aria-label="Zeichnung: Ein Kran setzt Stockwerk für Stockwerk ein Berliner Wohnhaus zusammen.">
+          <g transform="translate(60 170)"><path class="wolke" d="M0 0h92a17 17 0 0 0-8-32a26 26 0 0 0-48-8a20 20 0 0 0-30 16a13 13 0 0 0-6 24z"/></g><g transform="translate(790 230) scale(.8)"><path class="wolke" d="M0 0h92a17 17 0 0 0-8-32a26 26 0 0 0-48-8a20 20 0 0 0-30 16a13 13 0 0 0-6 24z"/></g>
+          <g transform="translate(835 500) scale(1)"><path class="stamm" d="M0 0v-44"/><circle class="laub" cx="0" cy="-66" r="30"/><circle class="laub" cx="-17" cy="-50" r="19"/><circle class="laub" cx="18" cy="-50" r="20"/></g><g transform="translate(872 500) scale(0.75)"><path class="stamm" d="M0 0v-44"/><circle class="laub" cx="0" cy="-66" r="30"/><circle class="laub" cx="-17" cy="-50" r="19"/><circle class="laub" cx="18" cy="-50" r="20"/></g><g transform="translate(664 500) scale(0.6)"><path class="stamm" d="M0 0v-44"/><circle class="laub" cx="0" cy="-66" r="30"/><circle class="laub" cx="-17" cy="-50" r="19"/><circle class="laub" cx="18" cy="-50" r="20"/></g>
+          <path class="kran" d="M736 500V60M764 500V60M736 500L764 472M764 500L736 472M736 500H764M736 472L764 444M764 472L736 444M736 472H764M736 444L764 416M764 444L736 416M736 444H764M736 416L764 388M764 416L736 388M736 416H764M736 388L764 360M764 388L736 360M736 388H764M736 360L764 332M764 360L736 332M736 360H764M736 332L764 304M764 332L736 304M736 332H764M736 304L764 276M764 304L736 276M736 304H764M736 276L764 248M764 276L736 248M736 276H764M736 248L764 220M764 248L736 220M736 248H764M736 220L764 192M764 220L736 192M736 220H764M736 192L764 164M764 192L736 164M736 192H764M736 164L764 136M764 164L736 136M736 164H764M736 136L764 108M764 136L736 108M736 136H764M736 108L764 80M764 108L736 80M736 108H764M140 78H840M140 78L150 60M140 78L152 60L164 78M164 78L176 60L188 78M188 78L200 60L212 78M212 78L224 60L236 78M236 78L248 60L260 78M260 78L272 60L284 78M284 78L296 60L308 78M308 78L320 60L332 78M332 78L344 60L356 78M356 78L368 60L380 78M380 78L392 60L404 78M404 78L416 60L428 78M428 78L440 60L452 78M452 78L464 60L476 78M476 78L488 60L500 78M500 78L512 60L524 78M524 78L536 60L548 78M548 78L560 60L572 78M572 78L584 60L596 78M596 78L608 60L620 78M620 78L632 60L644 78M644 78L656 60L668 78M668 78L680 60L692 78M692 78L704 60L716 78M716 78L728 60L740 78M150 60H736M750 18L200 60M750 18L832 78M736 60L750 18L764 60"/>
+          <rect class="kranfest" x="722" y="488" width="56" height="12"/><rect class="kranfest" x="796" y="76" width="42" height="34"/>
+          <path class="kranfest" d="M722 82h28v32h-20l-8 -10z"/>
+          <g id="haus" class="fertig">
+          <g class="teil" transform="translate(500 500)"><rect class="sockel" x="-130" y="-78" width="260" height="78"/><path class="fuge" d="M-130 -58h260M-130 -38h260M-130 -18h260"/><rect class="rahmen" x="-117.0" y="-66" width="34" height="48"/><rect class="glas" x="-113.0" y="-62" width="26" height="40"/><path class="sprosse" d="M-100 -62v40M-113.0 -49h26"/><rect class="rahmen" x="-67.0" y="-66" width="34" height="48"/><rect class="glas" x="-63.0" y="-62" width="26" height="40"/><path class="sprosse" d="M-50 -62v40M-63.0 -49h26"/><rect class="rahmen" x="33.0" y="-66" width="34" height="48"/><rect class="glas" x="37.0" y="-62" width="26" height="40"/><path class="sprosse" d="M50 -62v40M37.0 -49h26"/><rect class="rahmen" x="83.0" y="-66" width="34" height="48"/><rect class="glas" x="87.0" y="-62" width="26" height="40"/><path class="sprosse" d="M100 -62v40M87.0 -49h26"/><path class="tuer" d="M-17 0v-48a17 17 0 0 1 34 0v48z"/><path class="sprosse" d="M0 0v-65"/><rect class="gesims" x="-135" y="-82" width="270" height="7"/></g>
+          <g class="teil" transform="translate(500 422)"><rect class="wand" x="-130" y="-66" width="260" height="66"/><rect class="rahmen" x="-117.0" y="-58" width="34" height="48"/><rect class="glas" x="-113.0" y="-54" width="26" height="40"/><path class="sprosse" d="M-100 -54v40M-113.0 -41h26"/><rect class="rahmen" x="-67.0" y="-58" width="34" height="48"/><rect class="glas" x="-63.0" y="-54" width="26" height="40"/><path class="sprosse" d="M-50 -54v40M-63.0 -41h26"/><rect class="rahmen" x="-17.0" y="-58" width="34" height="48"/><rect class="glas" x="-13.0" y="-54" width="26" height="40"/><path class="sprosse" d="M0 -54v40M-13.0 -41h26"/><rect class="rahmen" x="33.0" y="-58" width="34" height="48"/><rect class="glas" x="37.0" y="-54" width="26" height="40"/><path class="sprosse" d="M50 -54v40M37.0 -41h26"/><rect class="rahmen" x="83.0" y="-58" width="34" height="48"/><rect class="glas" x="87.0" y="-54" width="26" height="40"/><path class="sprosse" d="M100 -54v40M87.0 -41h26"/><rect class="gesims" x="-133" y="-68" width="266" height="4"/></g>
+          <g class="teil" transform="translate(500 356)"><rect class="wand" x="-130" y="-66" width="260" height="66"/><rect class="rahmen" x="-117.0" y="-58" width="34" height="48"/><rect class="glas" x="-113.0" y="-54" width="26" height="40"/><path class="sprosse" d="M-100 -54v40M-113.0 -41h26"/><rect class="rahmen" x="-67.0" y="-58" width="34" height="48"/><rect class="glas" x="-63.0" y="-54" width="26" height="40"/><path class="sprosse" d="M-50 -54v40M-63.0 -41h26"/><rect class="rahmen" x="-17.0" y="-58" width="34" height="48"/><rect class="glas" x="-13.0" y="-54" width="26" height="40"/><path class="sprosse" d="M0 -54v40M-13.0 -41h26"/><rect class="rahmen" x="33.0" y="-58" width="34" height="48"/><rect class="glas" x="37.0" y="-54" width="26" height="40"/><path class="sprosse" d="M50 -54v40M37.0 -41h26"/><rect class="rahmen" x="83.0" y="-58" width="34" height="48"/><rect class="glas" x="87.0" y="-54" width="26" height="40"/><path class="sprosse" d="M100 -54v40M87.0 -41h26"/><rect class="gesims" x="-133" y="-68" width="266" height="4"/><path class="gitter" d="M-24 -10h48M-24 -10v10M-16 -10v10M-8 -10v10M0 -10v10M8 -10v10M16 -10v10M24 -10v10"/><rect class="gesims" x="-28" y="-2" width="56" height="5"/></g>
+          <g class="teil" transform="translate(500 290)"><rect class="wand" x="-130" y="-66" width="260" height="66"/><rect class="rahmen" x="-117.0" y="-58" width="34" height="48"/><rect class="glas" x="-113.0" y="-54" width="26" height="40"/><path class="sprosse" d="M-100 -54v40M-113.0 -41h26"/><rect class="rahmen" x="-67.0" y="-58" width="34" height="48"/><rect class="glas" x="-63.0" y="-54" width="26" height="40"/><path class="sprosse" d="M-50 -54v40M-63.0 -41h26"/><rect class="rahmen" x="-17.0" y="-58" width="34" height="48"/><rect class="glas" x="-13.0" y="-54" width="26" height="40"/><path class="sprosse" d="M0 -54v40M-13.0 -41h26"/><rect class="rahmen" x="33.0" y="-58" width="34" height="48"/><rect class="glas" x="37.0" y="-54" width="26" height="40"/><path class="sprosse" d="M50 -54v40M37.0 -41h26"/><rect class="rahmen" x="83.0" y="-58" width="34" height="48"/><rect class="glas" x="87.0" y="-54" width="26" height="40"/><path class="sprosse" d="M100 -54v40M87.0 -41h26"/><rect class="gesims" x="-133" y="-68" width="266" height="4"/></g>
+          <g class="teil" transform="translate(500 224)"><rect class="kamin" x="-84" y="-84" width="16" height="30"/><rect class="kamin" x="66" y="-84" width="16" height="30"/><path class="dach" d="M-134 0L-112 -66H112L134 0Z"/><path class="gaube" d="M-87 -10v-30l19 -14l19 14v30z"/><rect class="glas" x="-78" y="-38" width="20" height="24"/><path class="sprosse" d="M-68 -38v24"/><path class="gaube" d="M-19 -10v-30l19 -14l19 14v30z"/><rect class="glas" x="-10" y="-38" width="20" height="24"/><path class="sprosse" d="M0 -38v24"/><path class="gaube" d="M49 -10v-30l19 -14l19 14v30z"/><rect class="glas" x="58" y="-38" width="20" height="24"/><path class="sprosse" d="M68 -38v24"/><rect class="gesims" x="-139" y="-5" width="278" height="8"/></g>
+          </g>
+          <g id="lkw" transform="translate(-420 0)">
+            <rect class="pritsche" x="42" y="462" width="276" height="12"/>
+            <path class="lkw" d="M318 484v-50h26l16 24v26z"/><path d="M326 441h14l10 16h-24z" fill="#dfe6dc"/>
+            <circle class="rad" cx="86" cy="486" r="12"/><circle class="rad" cx="118" cy="486" r="12"/><circle class="rad" cx="268" cy="486" r="12"/><circle class="rad" cx="336" cy="486" r="12"/>
+          </g>
+          <path class="seil" id="gehaenge" d=""/>
+          <g id="katze" transform="translate(300 0)"><rect class="kranfest" x="-14" y="76" width="28" height="10"/></g>
+          <path class="seil" id="seil" d="M300 86V120"/>
+          <path class="kranfest" id="haken" d="M-7 -8h14v10l-7 7l-7 -7z" transform="translate(300 126)"/>
+        </svg>
+        <button type="button" id="pause" hidden>Animation anhalten</button>
       </div>
     </main>
     <footer>
       <div class="wrap">
         <section id="impressum">
           <h2>Impressum</h2>
-          <p>
-            Niclas Paprocki und Paul Harm<br>Westfälische Straße 62<br>10709 Berlin<br>
-            E-Mail: info@pani-hv.de
-          </p>
+          Niclas Paprocki und Paul Harm<br>Winterfeldtstraße 33<br>10781 Berlin<br>E-Mail: <a href="mailto:info@pani-hv.de">info@pani-hv.de</a>
         </section>
         <section id="datenschutz">
           <h2>Datenschutz</h2>
-          <p>
-            Diese Seite wird über GitHub Pages bereitgestellt. Beim Aufruf werden
-            technisch notwendige Daten (IP-Adresse, Zeitpunkt, abgerufene Seite)
-            verarbeitet, Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Schreiben
-            Sie uns eine E-Mail, verarbeiten wir Ihre Angaben, um zu antworten.
-            Verantwortlich sind die im Impressum genannten Personen.
-          </p>
+          Diese Seite wird über GitHub Pages bereitgestellt. Beim Aufruf werden technisch notwendige Daten (IP-Adresse, Zeitpunkt, abgerufene Seite) verarbeitet, Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Schreiben Sie uns eine E-Mail, verarbeiten wir Ihre Angaben, um zu antworten. Verantwortlich sind die im Impressum genannten Personen.
         </section>
       </div>
     </footer>
+    <script>
+      (function () {
+        var ruhe = matchMedia("(prefers-reduced-motion: reduce)");
+        var $ = function (id) { return document.getElementById(id); };
+        var haus = $("haus"), teile = haus.querySelectorAll(".teil"), lkw = $("lkw"), katze = $("katze"), seil = $("seil"), haken = $("haken"), gehaenge = $("gehaenge"), knopf = $("pause");
+        var ZIEL = [500, 422, 356, 290, 224], HOCH = [82, 68, 68, 68, 84], BREIT = [100, 100, 100, 100, 75];
+        var FARBEN = [["#b9cdab", "#96ae86"], ["#e6d3a8", "#c9b182"], ["#deb9a8", "#bf9482"], ["#b4c7d3", "#8fa7b6"]];
+        var T = 6, PAUSE = 5, RUNDE = 5 * T + PAUSE, LAGER = 180, BAU = 500, OBEN = 104, LEINE = 26, BETT = 462, WEG = 420;
+        var zeit = T + .2, zuletzt = 0, laeuft = false, runde = -1;
+        function anteil(t, a, b) { var p = Math.min(1, Math.max(0, (t - a) / (b - a))); return p * p * (3 - 2 * p); }
+        function zeichne() {
+          var r = Math.floor(zeit / RUNDE), t = zeit % RUNDE, n = Math.min(5, Math.floor(t / T)), s = t - n * T;
+          if (r !== runde) {
+            runde = r;
+            teile.forEach(function (g) { g.style.setProperty("--wand", FARBEN[r % 4][0]); g.style.setProperty("--sockel", FARBEN[r % 4][1]); });
+          }
+          var x = LAGER, y = OBEN, wagen = -WEG, dran = false;
+          if (n < 5) {
+            var unten = BETT - HOCH[n] - LEINE, ab = ZIEL[n] - HOCH[n] - LEINE;
+            wagen = -WEG + WEG * (anteil(s, 0, 1.2) - anteil(s, 2.6, 3.8));
+            x = LAGER + (BAU - LAGER) * (anteil(s, 2.3, 3.6) - anteil(s, 5, 6));
+            y = OBEN + (unten - OBEN) * (anteil(s, .5, 1.4) - anteil(s, 1.6, 2.5)) + (ab - OBEN) * (anteil(s, 3.5, 4.4) - anteil(s, 4.6, 5.2));
+            dran = s >= 1.5 && s < 4.5;
+          }
+          teile.forEach(function (g, i) {
+            var px = BAU, py = ZIEL[i];
+            g.style.display = i > n ? "none" : "";
+            if (i === n && s < 4.5) {
+              if (dran) { px = x; py = y + LEINE + HOCH[i]; } else { px = LAGER + wagen; py = BETT; }
+            }
+            g.setAttribute("transform", "translate(" + px.toFixed(1) + " " + py.toFixed(1) + ")");
+          });
+          haus.setAttribute("class", n === 5 && s > .3 ? "fertig" : "");
+          haus.style.opacity = n === 5 && s > PAUSE - .8 ? 0 : 1;
+          lkw.setAttribute("transform", "translate(" + wagen.toFixed(1) + " 0)");
+          katze.setAttribute("transform", "translate(" + x.toFixed(1) + " 0)");
+          seil.setAttribute("d", "M" + x.toFixed(1) + " 86V" + y.toFixed(1));
+          haken.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")");
+          gehaenge.setAttribute("d", dran ? "M" + (x - BREIT[n]) + " " + (y + LEINE) + "L" + x + " " + (y + 6) + "L" + (x + BREIT[n]) + " " + (y + LEINE) : "");
+        }
+        function messe() {   // Fahrweg des Lkw bis hinter den Fensterrand
+          var k = haus.ownerSVGElement.getBoundingClientRect(), m = Math.min(k.width / 900, k.height / 560);
+          WEG = Math.max(0, k.width / m - 900) / 2 + 380;
+        }
+        messe(); addEventListener("resize", messe);
+        function bild(jetzt) {
+          if (!laeuft) return;
+          zeit += Math.min(.1, (jetzt - zuletzt) / 1000); zuletzt = jetzt;
+          zeichne(); requestAnimationFrame(bild);
+        }
+        function schalte(an) {
+          if (an === laeuft) return;
+          laeuft = an; knopf.textContent = an ? "Animation anhalten" : "Animation abspielen";
+          if (an) { zuletzt = performance.now(); requestAnimationFrame(bild); }
+        }
+        knopf.hidden = false;
+        knopf.addEventListener("click", function () { schalte(!laeuft); });
+        if (ruhe.matches) knopf.textContent = "Animation abspielen"; else { zeichne(); schalte(true); }
+        window.baustelle = function (t) { schalte(false); zeit = t; zeichne(); };
+      })();
+    </script>
   </body>
 </html>
